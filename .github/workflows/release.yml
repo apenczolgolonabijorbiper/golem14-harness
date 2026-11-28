@@ -16,6 +16,7 @@ concurrency: harness-release-master
 
 jobs:
   build:
+    name: Build validated release ZIP and architecture explorer (Ubuntu)
     if: github.ref == 'refs/heads/master'
     runs-on: ubuntu-latest
     steps:
@@ -60,12 +61,14 @@ jobs:
           if-no-files-found: error
 
   windows:
+    name: Validate release ZIP on Windows
     needs: build
     uses: ./.github/workflows/windows-package.yml
     with:
       artifact: harness-release-package
 
   release:
+    name: Publish versioned ZIP and checksum
     needs: [build, windows]
     runs-on: ubuntu-latest
     permissions:

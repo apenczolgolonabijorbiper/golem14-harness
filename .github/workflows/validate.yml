@@ -10,6 +10,7 @@ permissions:
   contents: read
 jobs:
   changes:
+    name: Select checks from changed files
     runs-on: ubuntu-latest
     outputs:
       platforms: ${{ steps.scope.outputs.platforms }}
@@ -30,6 +31,7 @@ jobs:
         run: python tools/ci/validation-scope.py
 
   portability:
+    name: Verify core specification parity and portable conformance
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
@@ -58,6 +60,7 @@ jobs:
           node tools/portability/conformance.mjs --command '["perl","portability/examples/stats.pl"]' --operations stats
 
   explorer:
+    name: Check architecture explorer, docs and CI routing
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
@@ -81,6 +84,7 @@ jobs:
           node tools/explorer/test-markdown.mjs
 
   package:
+    name: Prepare validation ZIP
     needs: changes
     if: needs.changes.outputs.platforms == 'true'
     uses: ./.github/workflows/build-validation-package.yml
@@ -90,6 +94,7 @@ jobs:
       upload-package: true
 
   validate:
+    name: Validate platform (${{ matrix.os }}, Node ${{ matrix.node }})
     needs: changes
     if: needs.changes.outputs.platforms == 'true'
     strategy:
@@ -106,12 +111,14 @@ jobs:
       node: ${{ matrix.node }}
 
   windows:
+    name: Validate Linux-built ZIP on Windows
     needs: package
     uses: ./.github/workflows/windows-package.yml
     with:
       artifact: harness-validation-package
 
   capacity:
+    name: Measure memory capacity and batch cycle performance
     needs: changes
     if: needs.changes.outputs.platforms == 'true'
     timeout-minutes: 20
@@ -134,6 +141,7 @@ jobs:
         run: node tools/benchmark-cycle.mjs 5,10,20 3
 
   validation-result:
+    name: Require all selected validation checks to pass
     if: always()
     needs: [changes, explorer, portability, package, validate, windows, capacity]
     runs-on: ubuntu-latest
