@@ -11,6 +11,7 @@ permissions:
   contents: read
 jobs:
   qualify:
+    name: Verify Windows distribution reliability (Node 24, Python ${{ matrix.python }})
     runs-on: windows-latest
     timeout-minutes: 35
     strategy:
