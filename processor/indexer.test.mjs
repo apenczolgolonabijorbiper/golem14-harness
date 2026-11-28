@@ -81,3 +81,14 @@ test('fresh initializer and index CLI work without Python on PATH',async t=>{
   const init=spawnSync(process.execPath,[path.join(processor,'init-instance.mjs'),'--root',root],{env,encoding:'utf8'});assert.equal(init.status,0,init.stderr);note(root);
   const result=spawnSync(process.execPath,[path.join(processor,'process.mjs'),'--root',root],{env,encoding:'utf8'});assert.equal(result.status,0,result.stderr);assert.match(result.stdout,/Indexed:/);
 });
+
+test('inaccessible contender register fails closed as busy, including Windows delete-pending files',async t=>{
+  const {root}=await fixture(t),directory=path.join(root,'.golem-indexer-locks');fs.mkdirSync(directory,{recursive:true});
+  const register=path.join(directory,`${process.pid}-00000000-0000-4000-8000-000000000001`);fs.writeFileSync(register,'1\n');
+  const original=fs.readFileSync;
+  for(const code of ['EPERM','EACCES']){
+    fs.readFileSync=function(p,...args){if(p===register)throw Object.assign(Error('synthetic inaccessible register'),{code});return original.call(this,p,...args);};
+    try{assert.throws(()=>indexerLock(root),/Indexer busy:/);assert.deepEqual(fs.readdirSync(directory),[path.basename(register)]);}finally{fs.readFileSync=original;}
+  }
+  fs.unlinkSync(register);const release=indexerLock(root);release();assert.deepEqual(fs.readdirSync(directory),[]);
+});

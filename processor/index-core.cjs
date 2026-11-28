@@ -22,11 +22,11 @@ function indexerLock(root){
     for(const name of fs.readdirSync(directory)){
       if(!/^\d+-[a-f0-9-]{36}$/.test(name))throw Error('Invalid indexer lock register');
       const pid=Number(name.split('-')[0]),file=path.join(directory,name);
-      try{process.kill(pid,0);}catch(e){if(e.code==='ESRCH'){try{fs.unlinkSync(file);}catch(x){if(x.code!=='ENOENT')throw x;}continue;}if(e.code!=='EPERM')throw e;}
+      try{process.kill(pid,0);}catch(e){if(e.code==='ESRCH'){try{fs.unlinkSync(file);}catch(x){if(x.code==='EPERM'||x.code==='EACCES')throw busy();if(x.code!=='ENOENT')throw x;}continue;}if(e.code!=='EPERM')throw e;}
       try{
         const text=fs.readFileSync(file,'utf8');
         rows.push({name,ticket:/^[1-9][0-9]*\n$/.test(text)?BigInt(text.trim()):null});
-      }catch(e){if(e.code!=='ENOENT')throw e;}
+      }catch(e){if(e.code==='EPERM'||e.code==='EACCES')throw busy();if(e.code!=='ENOENT')throw e;}
     }
     return rows;
   }

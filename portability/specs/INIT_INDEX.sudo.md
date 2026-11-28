@@ -52,7 +52,9 @@ integer ticket followed by LF, then refuse while another live register is
 choosing or has a lower (ticket, register-name) pair. On refusal remove only
 one's own register. On completion remove only one's own register. Treat incomplete
 register reads as choosing. Probe PID liveness; remove an individually identified
-dead register only on ESRCH. EPERM and PID reuse fail closed. No shared lock inode
+dead register only on ESRCH. EPERM and PID reuse fail closed. Inaccessible register reads/dead-register
+removals (EPERM/EACCES, including Windows delete-pending handles) return busy;
+never treat an unreadable register as absent. No shared lock inode
 is replaced or stolen. A killed owner leaves a dead register recovered by the next
 contender. This requires a local filesystem and one OS PID namespace/identity;
 network filesystems and mixed Python/Node indexers on the same instance are not

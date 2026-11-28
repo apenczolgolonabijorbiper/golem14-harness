@@ -69,7 +69,7 @@
       "node_runtime": {
         "initialize": "processor/init-instance.mjs",
         "index": "processor/process.mjs",
-        "lock": "private PID/UUID ticket registers; dead-owner recovery; old Python indexers unsupported",
+        "lock": "private PID/UUID ticket registers; dead-owner recovery; inaccessible Windows registers return busy; old Python indexers unsupported",
         "fault_suite": "processor/indexer.test.mjs"
       }
     },
