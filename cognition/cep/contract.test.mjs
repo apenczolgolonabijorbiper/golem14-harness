@@ -87,9 +87,26 @@ test('exact UTF-8 vectors retain line endings, Unicode and submission hash cover
     const bytes=vector.output_payloads[output.path];
     assert.equal(hash(bytes),output.sha256);assert.equal(Buffer.byteLength(bytes),output.byte_length);
   }
+  const sortedOutputs=[...vector.outputs].sort((a,b)=>a.path<b.path?-1:a.path>b.path?1:0);
+  assert.deepEqual(vector.values.slice(13),[
+    String(sortedOutputs.length),
+    ...sortedOutputs.flatMap(o=>[o.slot_id,o.path,String(o.revision),o.sha256,String(o.byte_length)]),
+  ],'submission vector must bind all actual output metadata in ASCII path order');
   for(let i=0;i<vector.values.length;i++){
     const changed=[...vector.values];changed[i]+='x';assert.notEqual(hash(netstrings(changed)),vector.sha256,'field '+i);
   }
+});
+
+test('recovery usage can report elapsed time above the finite deadline budget',()=>{
+  const limit=common.$defs.limits.properties.elapsed_ms.maximum;
+  const sample=fixtures.valid_shapes.find(s=>s.id==='status-after-downtime');
+  assert.ok(sample.value.usage.elapsed_ms>limit);
+  assert.equal(sample.value.cep_state,'interrupted');
+  assert.equal(sample.value.stop_reason,'expired');
+  assert.deepEqual(schemaErrors(sample.value,bundle(sample.schema)),[]);
+  const unsafe=structuredClone(sample.value);
+  unsafe.usage.elapsed_ms=Number.MAX_SAFE_INTEGER+1;
+  assert.ok(schemaErrors(unsafe,bundle(sample.schema)).length);
 });
 
 test('transition table covers every stage, bounded return and stop event without runnable claims',()=>{

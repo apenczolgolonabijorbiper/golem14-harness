@@ -24,9 +24,11 @@ CEP(task, host, executor) {
   Accept Orientation(deliveredPurposeCapabilitiesMemoryGapsCoverage)
   Accept IntentFormation(originalMessages, objective, expectedFulfillment, criteria)
   While host.authorized && within cumulative limits {
-    Begin bounded base round; use existing context/source/receipt operations
+    Atomically charge/open bounded base round before any read or inference
+    Use existing context/source/receipt operations
     Inspect support, contradictions, temporal scope, actual coverage and uncertainty
-    Accept Investigation(conciseFindings, realEvidenceReferences, coverage)
+    Accept Investigation(actualRoundNumber, conciseFindings, realEvidenceReferences, coverage)
+    // Interrupted rounds remain charged; an accepted milestone closes this round
     If materialIntentChange && intentRevisionBudgetRemaining {
       Accept superseding IntentFormation(reason, replacementCommitment)
       Require host invalidates old dependent assessments; Continue

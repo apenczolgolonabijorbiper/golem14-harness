@@ -243,16 +243,28 @@ cost measurements remain null in existing model/usage metadata.
 | milestone_bytes | cumulative raw milestone UTF-8 bytes received for distinct requests, including rejected payloads; enforce input cap before allocation |
 | orientation_records, orientation_bytes | total records and exact complete orientation artifact bytes delivered; retransmission under a new delivery identity counts again |
 | intent_revisions | accepted IntentFormation count, including the initial commitment |
-| investigation_rounds | accepted Investigation events; each starts a new bounded base round; base rounds/read caps also remain enforced |
+| investigation_rounds | new bounded base rounds opened after intent acceptance, including rounds interrupted before their Investigation milestone; base rounds/read caps also remain enforced |
 | reflection_bytes | sum of exact full Reflection milestone bytes for accepted reflections, including invalidated ones |
 | report_bytes | maximum exact final execution.json bytes (not a running sum of repairs); this is an output-size counter |
 | candidate_bytes | aggregate exact bytes of all separate candidate artifacts referenced by the final report; size counter |
-| elapsed_ms | host-measured elapsed since original assignment, including retries, renewals, downtime and inference |
+| elapsed_ms | host-measured elapsed since original assignment, including retries, renewals, downtime and inference; status may exceed the finite elapsed limit after interruption/recovery |
+
+Each Investigation milestone closes exactly one previously opened base round and
+names its actual round number. Opening the round atomically charges both the
+base round budget and CEP investigation_rounds, before any read or inference.
+A failed/interrupted round is still charged; duplicate milestones cannot reuse
+its round number. Open investigative rounds only after the current IntentFormation
+or Investigation; reads after Execution require an allowed intent return first.
+Intent supersession does not reset either round count.
 
 Before consuming a new request/body, reserve remaining request/byte capacity
 atomically and enforce transport limits before allocation. If no reservation
 fits, interrupt at budget; do not read more payloads or increment counters beyond
-the hard ceilings. Distinct in-budget requests that later fail validation retain
+the hard ceilings. Elapsed time is an observation rather than reservable capacity:
+its usage has a safe-integer representation ceiling, independently of the finite
+descriptor limit. After downtime or a delayed deadline check, retain actual
+elapsed time even above that limit and refuse further work; never clamp it to
+fabricate an in-budget episode. Distinct in-budget requests that later fail validation retain
 their actual charged bytes and request count. After terminal exhaustion, new IDs
 receive the terminal refusal without growing an unbounded replay store.
 Host rejection accounting must itself be durable before replying when counters

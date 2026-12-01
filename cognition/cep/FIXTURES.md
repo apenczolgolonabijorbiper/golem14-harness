@@ -12,6 +12,9 @@ only), seven milestones, allowed not_applicable, supersession, empty interrupted
 prefix, negotiation outcomes and both receipt kinds. Values deliberately use
 synthetic IDs/digests and incomplete delivery inventories; they assert JSON shape,
 not real host existence, authorized scope or a complete runnable conversation.
+A recovery status sample records elapsed time beyond the descriptor limit:
+time cannot be clamped after downtime. Future round-accounting tests must count
+opened rounds even when interruption prevents an accepted milestone.
 `invalid_shapes` rejects nested unknown keys, forged authority fields, forbidden
 stage dispositions, unbounded counters, action receipts, undeclared slots and
 self-referential report outputs. Existing `schemaErrors` is used only by the
