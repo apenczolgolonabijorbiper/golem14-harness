@@ -1,5 +1,10 @@
 # Golem XIV Harness 0.16.0
 
+Unreleased specification addition: CEP-01 contract 1.0.0 defines versioned
+descriptor/orientation/milestone/report/receipt/candidate schemas, stage rules,
+portable prescriptions and fixture design. Capability remains inactive; no
+consuming runtime or strict base v1 schema is changed.
+
 Node-only installation and deployed runtime. Python remains maintainer tooling.
 
 - Replace `processor/init-instance.py` and `processor/process.py` with Node entry

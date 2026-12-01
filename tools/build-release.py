@@ -27,6 +27,7 @@ FILES = (
     'processor/cognitive-tool.mjs', 'integration/COGNITIVE_TASK.sudo.md',
     'server/cognitive-evaluation.test.mjs',
     'docs/COGNITIVE_TASKS.md', 'docs/COGNITIVE_CONFORMANCE.md',
+    'docs/COGNITIVE_EXECUTION.md', 'docs/adr/0001-cognitive-execution.md',
     'schemas/cognitive-task.schema.json', 'schemas/cognitive-result.schema.json',
     'schemas/cognitive-learning.schema.json', 'schemas/cognitive-context.schema.json',
     'cognition/conformance/cases.mjs', 'cognition/conformance/vendor-evaluation.json', 'cognition/conformance/vendor-input.json', 'tools/evaluate-cognition.mjs',
@@ -103,10 +104,12 @@ def release_entries():
     entries = {name: (ROOT / name).read_bytes() for name in FILES}
     # Ship the complete portable contract and its verifier; hashes cover every
     # normative input and the checks run again from the extracted package.
-    for directory in ['portability', 'tools/portability']:
+    for directory in ['portability', 'tools/portability', 'cognition/cep']:
         for path in sorted((ROOT / directory).rglob('*')):
             if path.is_file() and '__pycache__' not in path.parts:
                 entries[path.relative_to(ROOT).as_posix()] = path.read_bytes()
+    for schema in sorted((ROOT / 'schemas').glob('cep-*.schema.json')):
+        entries[schema.relative_to(ROOT).as_posix()] = schema.read_bytes()
     entries['AGENTS.md'] = (ROOT / 'integration/AGENTS.distribution.md').read_bytes()
     return entries
 
@@ -145,7 +148,7 @@ def build(output):
         subprocess.run(['node', '--test', 'tools/portability/scenarios.test.mjs'], cwd=stage, check=True,
                        env={**os.environ, 'GOLEM_PYTHON': os.environ.get('GOLEM_PYTHON', sys.executable)})
         subprocess.run(['node', '--test', 'processor/indexer.test.mjs', 'server/memory-core.test.mjs', 'server/cognitive-task.test.mjs',
-                        'server/cognitive-evaluation.test.mjs', 'server/application-source.test.mjs', 'server/processed-transfer.test.mjs',
+                        'server/cognitive-evaluation.test.mjs', 'cognition/cep/contract.test.mjs', 'server/application-source.test.mjs', 'server/processed-transfer.test.mjs',
                         'server/profile-inspection.test.mjs',
                         'server/software-development-template.test.mjs',
                         'server/purpose-guidance.test.mjs',

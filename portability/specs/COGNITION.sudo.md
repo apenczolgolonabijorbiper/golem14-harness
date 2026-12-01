@@ -77,3 +77,13 @@ source/receipt/finish calls route to one session, each line <=1 MiB. Initial
 result contains binding/guidance; later task-only initialization returns binding.
 Per-line error output does not reset session or authorize writes. Reviewed learning
 publication is a separate trusted adapter operation in TRANSACTIONS.
+
+CEP-01 specification boundary (no local operation added):
+  cognition/cep/contract.json pins a separately versioned, inactive design package.
+  docs/COGNITIVE_EXECUTION.md, its ADR, strict cep-* schemas, transitions and
+  portable constitution/procedure define future cognitive-execution-v1.
+  Current capabilities and strict base v1 validation stay exactly as above.
+  Do not advertise/run cep-status or cep-milestone from this specification alone.
+  New CEP counters are separate from base usage; episode references are not claims.
+  Shape/byte samples are not state-machine enforcement or semantic acceptance.
+  CEP-02 supplies executable validators and matching portable cases before activation.

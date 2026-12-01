@@ -56,3 +56,13 @@ Conversation {
   A reply may address several questions; a question may need several replies
   On continuation include referenced parent messages within the bounded transcript
 }
+
+OptionalExecutionProtocol {
+  This base implementation does not advertise cognitive-execution-v1
+  Never add CEP keys to strict task/context/result/learning v1
+  Only after explicit implemented support and negotiation:
+    Compose cognition/cep/CONSTITUTION.sudo.md + EXECUTION.sudo.md + this task rule
+    Follow docs/COGNITIVE_EXECUTION.md with separate descriptor/orientation/slots
+  Unsupported required CEP => refuse before assignment
+  Optional base fallback => require caller authorization and retained choice
+}

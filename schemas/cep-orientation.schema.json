@@ -1,0 +1,138 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://golem14.invalid/schemas/cep-orientation.schema.json",
+  "title": "CEP 1.0.0 orientation",
+  "type": "object",
+  "properties": {
+    "protocol_version": {
+      "const": 1
+    },
+    "scope": {
+      "$ref": "cep-common.schema.json#/$defs/scope"
+    },
+    "orientation_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 200
+    },
+    "descriptor_sha256": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "purpose": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 4000
+    },
+    "current_capabilities": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 200
+      },
+      "maxItems": 128,
+      "minItems": 0,
+      "uniqueItems": true
+    },
+    "constraints": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 4000
+      },
+      "maxItems": 64,
+      "minItems": 0,
+      "uniqueItems": true
+    },
+    "profile_references": {
+      "$ref": "cep-common.schema.json#/$defs/references"
+    },
+    "records": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "reference": {
+            "$ref": "cep-common.schema.json#/$defs/reference"
+          },
+          "role": {
+            "enum": [
+              "semantic",
+              "episodic",
+              "reflective",
+              "objective"
+            ]
+          },
+          "summary": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 4000
+          }
+        },
+        "required": [
+          "reference",
+          "role",
+          "summary"
+        ],
+        "additionalProperties": false
+      },
+      "maxItems": 128,
+      "minItems": 0,
+      "uniqueItems": true
+    },
+    "memory_state": {
+      "enum": [
+        "available",
+        "empty",
+        "unavailable"
+      ]
+    },
+    "memory_required": {
+      "type": "boolean"
+    },
+    "truncated": {
+      "type": "boolean"
+    },
+    "coverage_notes": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 4000
+      },
+      "maxItems": 32,
+      "minItems": 0,
+      "uniqueItems": true
+    },
+    "open_objectives": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 4000
+      },
+      "maxItems": 32,
+      "minItems": 0,
+      "uniqueItems": true
+    }
+  },
+  "required": [
+    "protocol_version",
+    "scope",
+    "orientation_id",
+    "descriptor_sha256",
+    "purpose",
+    "current_capabilities",
+    "constraints",
+    "profile_references",
+    "records",
+    "memory_state",
+    "memory_required",
+    "truncated",
+    "coverage_notes",
+    "open_objectives"
+  ],
+  "additionalProperties": false
+}

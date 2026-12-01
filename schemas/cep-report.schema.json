@@ -1,0 +1,208 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://golem14.invalid/schemas/cep-report.schema.json",
+  "title": "CEP 1.0.0 report",
+  "type": "object",
+  "properties": {
+    "protocol_version": {
+      "const": 1
+    },
+    "scope": {
+      "$ref": "cep-common.schema.json#/$defs/scope"
+    },
+    "report_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 200
+    },
+    "descriptor_sha256": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "orientation_sha256": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "accepted_receipts": {
+      "type": "array",
+      "items": {
+        "$ref": "cep-common.schema.json#/$defs/reference"
+      },
+      "maxItems": 128,
+      "minItems": 0,
+      "uniqueItems": true
+    },
+    "current_intent": {
+      "anyOf": [
+        {
+          "$ref": "cep-common.schema.json#/$defs/reference"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "intent_revision": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 8
+    },
+    "cep_state": {
+      "enum": [
+        "completed",
+        "interrupted"
+      ]
+    },
+    "stop_reason": {
+      "$ref": "cep-common.schema.json#/$defs/stop"
+    },
+    "fulfillment": {
+      "enum": [
+        "fulfilled",
+        "partial",
+        "unfulfilled",
+        "unknown"
+      ]
+    },
+    "assessments": {
+      "type": "array",
+      "items": {
+        "$ref": "cep-common.schema.json#/$defs/assessment"
+      },
+      "maxItems": 32,
+      "minItems": 0,
+      "uniqueItems": true
+    },
+    "impediments": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 4000
+      },
+      "maxItems": 32,
+      "minItems": 0,
+      "uniqueItems": true
+    },
+    "lesson_use": {
+      "type": "array",
+      "items": {
+        "$ref": "cep-common.schema.json#/$defs/lesson_use"
+      },
+      "maxItems": 64,
+      "minItems": 0,
+      "uniqueItems": true
+    },
+    "reflection": {
+      "anyOf": [
+        {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 4000
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "follow_ups": {
+      "type": "array",
+      "items": {
+        "$ref": "cep-common.schema.json#/$defs/follow_up"
+      },
+      "maxItems": 32,
+      "minItems": 0,
+      "uniqueItems": true
+    },
+    "candidates": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "candidate_id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200
+          },
+          "sha256": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          }
+        },
+        "required": [
+          "candidate_id",
+          "sha256"
+        ],
+        "additionalProperties": false
+      },
+      "maxItems": 32,
+      "minItems": 0,
+      "uniqueItems": true
+    },
+    "outputs": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "slot_id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200
+          },
+          "path": {
+            "enum": [
+              "result.json",
+              "learning.json"
+            ]
+          },
+          "revision": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100
+          },
+          "sha256": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          },
+          "byte_length": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 10485760
+          }
+        },
+        "required": [
+          "slot_id",
+          "path",
+          "revision",
+          "sha256",
+          "byte_length"
+        ],
+        "additionalProperties": false
+      },
+      "maxItems": 2,
+      "minItems": 1,
+      "uniqueItems": true
+    }
+  },
+  "required": [
+    "protocol_version",
+    "scope",
+    "report_id",
+    "descriptor_sha256",
+    "orientation_sha256",
+    "accepted_receipts",
+    "current_intent",
+    "intent_revision",
+    "cep_state",
+    "stop_reason",
+    "fulfillment",
+    "assessments",
+    "impediments",
+    "lesson_use",
+    "reflection",
+    "follow_ups",
+    "candidates",
+    "outputs"
+  ],
+  "additionalProperties": false
+}

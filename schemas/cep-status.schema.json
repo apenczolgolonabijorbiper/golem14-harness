@@ -1,0 +1,97 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://golem14.invalid/schemas/cep-status.schema.json",
+  "title": "CEP 1.0.0 status",
+  "type": "object",
+  "properties": {
+    "protocol_version": {
+      "const": 1
+    },
+    "scope": {
+      "$ref": "cep-common.schema.json#/$defs/scope"
+    },
+    "descriptor_sha256": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "revision": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 128
+    },
+    "cep_state": {
+      "$ref": "cep-common.schema.json#/$defs/state"
+    },
+    "stop_reason": {
+      "anyOf": [
+        {
+          "$ref": "cep-common.schema.json#/$defs/stop"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "current_intent": {
+      "anyOf": [
+        {
+          "$ref": "cep-common.schema.json#/$defs/reference"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "intent_revision": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 8
+    },
+    "accepted_receipts": {
+      "type": "array",
+      "items": {
+        "$ref": "cep-common.schema.json#/$defs/reference"
+      },
+      "maxItems": 128,
+      "minItems": 0,
+      "uniqueItems": true
+    },
+    "invalidated_receipts": {
+      "type": "array",
+      "items": {
+        "$ref": "cep-common.schema.json#/$defs/reference"
+      },
+      "maxItems": 128,
+      "minItems": 0,
+      "uniqueItems": true
+    },
+    "usage": {
+      "$ref": "cep-common.schema.json#/$defs/usage"
+    },
+    "final_receipt": {
+      "anyOf": [
+        {
+          "$ref": "cep-common.schema.json#/$defs/reference"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    }
+  },
+  "required": [
+    "protocol_version",
+    "scope",
+    "descriptor_sha256",
+    "revision",
+    "cep_state",
+    "stop_reason",
+    "current_intent",
+    "intent_revision",
+    "accepted_receipts",
+    "invalidated_receipts",
+    "usage",
+    "final_receipt"
+  ],
+  "additionalProperties": false
+}
