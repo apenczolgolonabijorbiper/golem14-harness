@@ -17,6 +17,10 @@ No credentials or instance data ship.
 See [the architecture mapping](docs/ARCHITECTURE_MAPPING.md) for the connection
 to Xemantic’s Golem XIV.
 
+The [CEP-01 contract](docs/COGNITIVE_EXECUTION.md) specifies seven-stage cognitive
+execution as a separate, inactive extension. It does not enable CEP runtime
+operations or change strict base cognition v1.
+
 ## Logical memory integration
 
 Hosts can use the [public memory-provider contract](docs/MEMORY_PROVIDERS.md)

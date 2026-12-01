@@ -1,0 +1,225 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://golem14.invalid/schemas/cep-receipt.schema.json",
+  "title": "CEP 1.0.0 receipt",
+  "anyOf": [
+    {
+      "type": "object",
+      "properties": {
+        "protocol_version": {
+          "const": 1
+        },
+        "scope": {
+          "$ref": "cep-common.schema.json#/$defs/scope"
+        },
+        "receipt_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "revision": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 128
+        },
+        "previous_receipt": {
+          "anyOf": [
+            {
+              "$ref": "cep-common.schema.json#/$defs/reference"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "descriptor_sha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "accepted_at": {
+          "type": "string",
+          "format": "date-time",
+          "pattern": "^\\d{4}-\\d\\d-\\d\\dT\\d\\d:\\d\\d:\\d\\d(?:\\.\\d{1,3})?Z$"
+        },
+        "usage": {
+          "$ref": "cep-common.schema.json#/$defs/usage"
+        },
+        "kind": {
+          "const": "milestone"
+        },
+        "request_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "payload_sha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "milestone_sha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "stage": {
+          "$ref": "cep-common.schema.json#/$defs/stage"
+        },
+        "intent_revision": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 8
+        },
+        "invalidated_receipts": {
+          "type": "array",
+          "items": {
+            "$ref": "cep-common.schema.json#/$defs/reference"
+          },
+          "maxItems": 128,
+          "minItems": 0,
+          "uniqueItems": true
+        }
+      },
+      "required": [
+        "protocol_version",
+        "scope",
+        "receipt_id",
+        "revision",
+        "previous_receipt",
+        "descriptor_sha256",
+        "accepted_at",
+        "usage",
+        "kind",
+        "request_id",
+        "payload_sha256",
+        "milestone_sha256",
+        "stage",
+        "intent_revision",
+        "invalidated_receipts"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "protocol_version": {
+          "const": 1
+        },
+        "scope": {
+          "$ref": "cep-common.schema.json#/$defs/scope"
+        },
+        "receipt_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "revision": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 128
+        },
+        "previous_receipt": {
+          "anyOf": [
+            {
+              "$ref": "cep-common.schema.json#/$defs/reference"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "descriptor_sha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "accepted_at": {
+          "type": "string",
+          "format": "date-time",
+          "pattern": "^\\d{4}-\\d\\d-\\d\\dT\\d\\d:\\d\\d:\\d\\d(?:\\.\\d{1,3})?Z$"
+        },
+        "usage": {
+          "$ref": "cep-common.schema.json#/$defs/usage"
+        },
+        "kind": {
+          "const": "execution"
+        },
+        "submission_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "submission_digest": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "outputs": {
+          "type": "array",
+          "items": {
+            "$ref": "cep-common.schema.json#/$defs/output"
+          },
+          "maxItems": 3,
+          "minItems": 2,
+          "uniqueItems": true
+        },
+        "read_receipts": {
+          "$ref": "cep-common.schema.json#/$defs/references"
+        },
+        "cep_state": {
+          "enum": [
+            "completed",
+            "interrupted",
+            "abandoned",
+            "refused"
+          ]
+        },
+        "stop_reason": {
+          "$ref": "cep-common.schema.json#/$defs/stop"
+        },
+        "task_state": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "learning_state": {
+          "enum": [
+            "none",
+            "pending",
+            "rejected",
+            "blocked",
+            "committed"
+          ]
+        },
+        "evaluation_state": {
+          "enum": [
+            "not_evaluated",
+            "pending",
+            "reviewed"
+          ]
+        },
+        "checkpoint_state": {
+          "const": "retained_episode"
+        }
+      },
+      "required": [
+        "protocol_version",
+        "scope",
+        "receipt_id",
+        "revision",
+        "previous_receipt",
+        "descriptor_sha256",
+        "accepted_at",
+        "usage",
+        "kind",
+        "submission_id",
+        "submission_digest",
+        "outputs",
+        "read_receipts",
+        "cep_state",
+        "stop_reason",
+        "task_state",
+        "learning_state",
+        "evaluation_state",
+        "checkpoint_state"
+      ],
+      "additionalProperties": false
+    }
+  ]
+}

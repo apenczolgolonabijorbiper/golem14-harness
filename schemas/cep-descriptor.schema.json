@@ -1,0 +1,128 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://golem14.invalid/schemas/cep-descriptor.schema.json",
+  "title": "CEP 1.0.0 descriptor",
+  "type": "object",
+  "properties": {
+    "protocol_version": {
+      "const": 1
+    },
+    "contract_version": {
+      "const": "1.0.0"
+    },
+    "capability": {
+      "const": "cognitive-execution-v1"
+    },
+    "scope": {
+      "$ref": "cep-common.schema.json#/$defs/scope"
+    },
+    "cognitive_system_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 200
+    },
+    "parent_episode": {
+      "anyOf": [
+        {
+          "$ref": "cep-common.schema.json#/$defs/reference"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "mode": {
+      "enum": [
+        "read_only",
+        "propose_learning"
+      ]
+    },
+    "negotiation": {
+      "$ref": "cep-common.schema.json#/$defs/reference"
+    },
+    "protocol_files": {
+      "type": "array",
+      "items": {
+        "$ref": "cep-common.schema.json#/$defs/protocol_file"
+      },
+      "maxItems": 64,
+      "minItems": 1,
+      "uniqueItems": true
+    },
+    "required_stages": {
+      "type": "array",
+      "items": {
+        "enum": [
+          "Orientation",
+          "IntentFormation",
+          "Investigation",
+          "Execution",
+          "Evaluation",
+          "Reflection",
+          "Consolidation"
+        ]
+      },
+      "minItems": 7,
+      "maxItems": 7,
+      "uniqueItems": true
+    },
+    "limits": {
+      "$ref": "cep-common.schema.json#/$defs/limits"
+    },
+    "operations": {
+      "type": "array",
+      "items": {
+        "enum": [
+          "cep-status",
+          "cep-milestone"
+        ]
+      },
+      "minItems": 2,
+      "maxItems": 2,
+      "uniqueItems": true
+    },
+    "issued_slots": {
+      "type": "array",
+      "items": {
+        "$ref": "cep-common.schema.json#/$defs/slot"
+      },
+      "maxItems": 3,
+      "minItems": 2,
+      "uniqueItems": true
+    },
+    "authority_reference": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 200
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time",
+      "pattern": "^\\d{4}-\\d\\d-\\d\\dT\\d\\d:\\d\\d:\\d\\d(?:\\.\\d{1,3})?Z$"
+    },
+    "deadline": {
+      "type": "string",
+      "format": "date-time",
+      "pattern": "^\\d{4}-\\d\\d-\\d\\dT\\d\\d:\\d\\d:\\d\\d(?:\\.\\d{1,3})?Z$"
+    }
+  },
+  "required": [
+    "protocol_version",
+    "contract_version",
+    "capability",
+    "scope",
+    "cognitive_system_id",
+    "parent_episode",
+    "mode",
+    "negotiation",
+    "protocol_files",
+    "required_stages",
+    "limits",
+    "operations",
+    "issued_slots",
+    "authority_reference",
+    "created_at",
+    "deadline"
+  ],
+  "additionalProperties": false
+}

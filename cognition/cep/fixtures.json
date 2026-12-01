@@ -1,0 +1,2452 @@
+{
+  "contract_version": "1.0.0",
+  "assurance": "synthetic schema/byte samples and future fixture design only; no runtime/inference acceptance",
+  "valid_shapes": [
+    {
+      "id": "negotiation-cognitive-execution-v1",
+      "schema": "schemas/cep-negotiation.schema.json",
+      "value": {
+        "protocol_version": 1,
+        "request_id": "request-1",
+        "requested": "cognitive-execution-v1",
+        "requirement": "required",
+        "allow_base_fallback": false,
+        "selected": "cognitive-execution-v1",
+        "reason": "Synthetic contract choice.",
+        "authorization_reference": null
+      }
+    },
+    {
+      "id": "negotiation-base",
+      "schema": "schemas/cep-negotiation.schema.json",
+      "value": {
+        "protocol_version": 1,
+        "request_id": "request-1",
+        "requested": "cognitive-execution-v1",
+        "requirement": "optional",
+        "allow_base_fallback": true,
+        "selected": "base",
+        "reason": "Synthetic contract choice.",
+        "authorization_reference": "caller-policy-1"
+      }
+    },
+    {
+      "id": "negotiation-refused",
+      "schema": "schemas/cep-negotiation.schema.json",
+      "value": {
+        "protocol_version": 1,
+        "request_id": "request-1",
+        "requested": "cognitive-execution-v1",
+        "requirement": "required",
+        "allow_base_fallback": false,
+        "selected": "refused",
+        "reason": "Synthetic contract choice.",
+        "authorization_reference": null
+      }
+    },
+    {
+      "id": "descriptor",
+      "schema": "schemas/cep-descriptor.schema.json",
+      "value": {
+        "protocol_version": 1,
+        "contract_version": "1.0.0",
+        "capability": "cognitive-execution-v1",
+        "scope": {
+          "episode_id": "ep-1",
+          "task_id": "task-1",
+          "task_revision": 1,
+          "work_id": "work-1",
+          "attempt": 1,
+          "binding": {
+            "instance_id": "runtime-1",
+            "snapshot_id": "snapshot-1",
+            "guidance_id": "guidance-1"
+          }
+        },
+        "cognitive_system_id": "runtime-1",
+        "parent_episode": null,
+        "mode": "read_only",
+        "negotiation": {
+          "kind": "negotiation",
+          "id": "negotiation-1",
+          "sha256": "8be4e2254690942f33ba73bcfd6c3fd4f20e709a305c58a706127c5cd5d8452d"
+        },
+        "protocol_files": [
+          {
+            "path": "cognition/cep/CONSTITUTION.sudo.md",
+            "sha256": "eb9a7650cd532b61ca9fec0cf82924c7ba7390bfc898e2d45bc067967b989cc5",
+            "byte_length": 12
+          }
+        ],
+        "required_stages": [
+          "Orientation",
+          "IntentFormation",
+          "Investigation",
+          "Execution",
+          "Evaluation",
+          "Reflection",
+          "Consolidation"
+        ],
+        "limits": {
+          "milestone_requests": 32,
+          "stage_events": 16,
+          "milestone_bytes": 131072,
+          "orientation_records": 16,
+          "orientation_bytes": 32768,
+          "intent_revisions": 2,
+          "investigation_rounds": 4,
+          "reflection_bytes": 8192,
+          "report_bytes": 32768,
+          "candidate_bytes": 32768,
+          "elapsed_ms": 60000
+        },
+        "operations": [
+          "cep-status",
+          "cep-milestone"
+        ],
+        "issued_slots": [
+          {
+            "slot_id": "slot-result",
+            "path": "result.json",
+            "required": true
+          },
+          {
+            "slot_id": "slot-execution",
+            "path": "execution.json",
+            "required": true
+          }
+        ],
+        "authority_reference": "policy-1",
+        "created_at": "2026-12-01T07:00:00Z",
+        "deadline": "2026-12-01T07:01:00Z"
+      }
+    },
+    {
+      "id": "orientation",
+      "schema": "schemas/cep-orientation.schema.json",
+      "value": {
+        "protocol_version": 1,
+        "scope": {
+          "episode_id": "ep-1",
+          "task_id": "task-1",
+          "task_revision": 1,
+          "work_id": "work-1",
+          "attempt": 1,
+          "binding": {
+            "instance_id": "runtime-1",
+            "snapshot_id": "snapshot-1",
+            "guidance_id": "guidance-1"
+          }
+        },
+        "orientation_id": "orientation-1",
+        "descriptor_sha256": "194b520dc30384b3fc233e123778835e2adc362d91c6e33015ed3db2379d7ea1",
+        "purpose": "Answer a synthetic question within the authorized snapshot.",
+        "current_capabilities": [
+          "cognitive-task-v1",
+          "cognitive-context-v1",
+          "cognitive-result-v1",
+          "cognitive-execution-v1"
+        ],
+        "constraints": [
+          "read_only; no external actions"
+        ],
+        "profile_references": [],
+        "records": [],
+        "memory_state": "empty",
+        "memory_required": false,
+        "truncated": false,
+        "coverage_notes": [
+          "No semantic records in this synthetic empty snapshot."
+        ],
+        "open_objectives": []
+      }
+    },
+    {
+      "id": "intent",
+      "schema": "schemas/cep-intent.schema.json",
+      "value": {
+        "protocol_version": 1,
+        "scope": {
+          "episode_id": "ep-1",
+          "task_id": "task-1",
+          "task_revision": 1,
+          "work_id": "work-1",
+          "attempt": 1,
+          "binding": {
+            "instance_id": "runtime-1",
+            "snapshot_id": "snapshot-1",
+            "guidance_id": "guidance-1"
+          }
+        },
+        "intent_id": "intent-1",
+        "intent_revision": 1,
+        "supersedes": null,
+        "change_reason": null,
+        "original_message_ids": [
+          "user-1"
+        ],
+        "objective": "Report available evidence of room capacity.",
+        "expected_fulfillment": "A capacity answer or explicit evidence gap.",
+        "criteria": [
+          {
+            "id": "criterion-1",
+            "description": "State only supported capacity or an explicit gap.",
+            "verification": "Compare result to delivered source evidence and coverage."
+          }
+        ],
+        "uncertainty": []
+      }
+    },
+    {
+      "id": "intent-superseding",
+      "schema": "schemas/cep-intent.schema.json",
+      "value": {
+        "protocol_version": 1,
+        "scope": {
+          "episode_id": "ep-1",
+          "task_id": "task-1",
+          "task_revision": 1,
+          "work_id": "work-1",
+          "attempt": 1,
+          "binding": {
+            "instance_id": "runtime-1",
+            "snapshot_id": "snapshot-1",
+            "guidance_id": "guidance-1"
+          }
+        },
+        "intent_id": "intent-2",
+        "intent_revision": 2,
+        "supersedes": {
+          "kind": "intent",
+          "id": "intent-1",
+          "sha256": "ce42b4471dac0328a5fd48cf33677fbb2ca5b7b84c6e4e9d2f022b1914d1d6e7"
+        },
+        "change_reason": "User clarified the room identity.",
+        "original_message_ids": [
+          "user-1"
+        ],
+        "objective": "Report available evidence of room capacity.",
+        "expected_fulfillment": "A capacity answer or explicit evidence gap.",
+        "criteria": [
+          {
+            "id": "criterion-1",
+            "description": "State only supported capacity or an explicit gap.",
+            "verification": "Compare result to delivered source evidence and coverage."
+          }
+        ],
+        "uncertainty": []
+      }
+    },
+    {
+      "id": "milestone-Orientation",
+      "schema": "schemas/cep-milestone.schema.json",
+      "value": {
+        "protocol_version": 1,
+        "scope": {
+          "episode_id": "ep-1",
+          "task_id": "task-1",
+          "task_revision": 1,
+          "work_id": "work-1",
+          "attempt": 1,
+          "binding": {
+            "instance_id": "runtime-1",
+            "snapshot_id": "snapshot-1",
+            "guidance_id": "guidance-1"
+          }
+        },
+        "milestone_id": "milestone-1",
+        "stage": "Orientation",
+        "disposition": "performed",
+        "summary": "Synthetic Orientation schema example; not a host acceptance record.",
+        "prior_receipt": null,
+        "intent_revision": 0,
+        "inputs": [],
+        "details": {
+          "orientation": {
+            "kind": "orientation",
+            "id": "orientation-1",
+            "sha256": "b4b0dcfb61531e94bc44f912b047ca10bfc0e553dc3c1de8f0a98193b97f2ced"
+          },
+          "gaps": [
+            "Capacity source missing."
+          ]
+        }
+      }
+    },
+    {
+      "id": "milestone-IntentFormation",
+      "schema": "schemas/cep-milestone.schema.json",
+      "value": {
+        "protocol_version": 1,
+        "scope": {
+          "episode_id": "ep-1",
+          "task_id": "task-1",
+          "task_revision": 1,
+          "work_id": "work-1",
+          "attempt": 1,
+          "binding": {
+            "instance_id": "runtime-1",
+            "snapshot_id": "snapshot-1",
+            "guidance_id": "guidance-1"
+          }
+        },
+        "milestone_id": "milestone-2",
+        "stage": "IntentFormation",
+        "disposition": "performed",
+        "summary": "Synthetic IntentFormation schema example; not a host acceptance record.",
+        "prior_receipt": {
+          "kind": "host_receipt",
+          "id": "receipt-1",
+          "sha256": "fea5396a7f4325c408b1b65b33a4d77ba5486ceba941804d8889a8546cfbab96"
+        },
+        "intent_revision": 1,
+        "inputs": [],
+        "details": {
+          "intent": {
+            "protocol_version": 1,
+            "scope": {
+              "episode_id": "ep-1",
+              "task_id": "task-1",
+              "task_revision": 1,
+              "work_id": "work-1",
+              "attempt": 1,
+              "binding": {
+                "instance_id": "runtime-1",
+                "snapshot_id": "snapshot-1",
+                "guidance_id": "guidance-1"
+              }
+            },
+            "intent_id": "intent-1",
+            "intent_revision": 1,
+            "supersedes": null,
+            "change_reason": null,
+            "original_message_ids": [
+              "user-1"
+            ],
+            "objective": "Report available evidence of room capacity.",
+            "expected_fulfillment": "A capacity answer or explicit evidence gap.",
+            "criteria": [
+              {
+                "id": "criterion-1",
+                "description": "State only supported capacity or an explicit gap.",
+                "verification": "Compare result to delivered source evidence and coverage."
+              }
+            ],
+            "uncertainty": []
+          }
+        }
+      }
+    },
+    {
+      "id": "milestone-Investigation",
+      "schema": "schemas/cep-milestone.schema.json",
+      "value": {
+        "protocol_version": 1,
+        "scope": {
+          "episode_id": "ep-1",
+          "task_id": "task-1",
+          "task_revision": 1,
+          "work_id": "work-1",
+          "attempt": 1,
+          "binding": {
+            "instance_id": "runtime-1",
+            "snapshot_id": "snapshot-1",
+            "guidance_id": "guidance-1"
+          }
+        },
+        "milestone_id": "milestone-3",
+        "stage": "Investigation",
+        "disposition": "performed",
+        "summary": "Synthetic Investigation schema example; not a host acceptance record.",
+        "prior_receipt": {
+          "kind": "host_receipt",
+          "id": "receipt-2",
+          "sha256": "774ad7ab1a3d41b114b5f4a34e2d8fc19c2ee8d83dfc133f1d80068ed205597f"
+        },
+        "intent_revision": 1,
+        "inputs": [],
+        "details": {
+          "round": 1,
+          "findings": [
+            "No claim-backed capacity source is available."
+          ],
+          "evidence": [],
+          "contradictions": [],
+          "uncertainty": [
+            "Absence of evidence is not evidence of no capacity."
+          ],
+          "coverage": "Available empty memory only."
+        }
+      }
+    },
+    {
+      "id": "milestone-Execution",
+      "schema": "schemas/cep-milestone.schema.json",
+      "value": {
+        "protocol_version": 1,
+        "scope": {
+          "episode_id": "ep-1",
+          "task_id": "task-1",
+          "task_revision": 1,
+          "work_id": "work-1",
+          "attempt": 1,
+          "binding": {
+            "instance_id": "runtime-1",
+            "snapshot_id": "snapshot-1",
+            "guidance_id": "guidance-1"
+          }
+        },
+        "milestone_id": "milestone-4",
+        "stage": "Execution",
+        "disposition": "performed",
+        "summary": "Synthetic Execution schema example; not a host acceptance record.",
+        "prior_receipt": {
+          "kind": "host_receipt",
+          "id": "receipt-3",
+          "sha256": "de84f16f82e8cf8c184f7883460865481ba6f1fa5b48c3ae4e75b9e9786a6b03"
+        },
+        "intent_revision": 1,
+        "inputs": [],
+        "details": {
+          "result_findings": [],
+          "impediments": [
+            "Missing capacity evidence."
+          ],
+          "action_receipts": []
+        }
+      }
+    },
+    {
+      "id": "milestone-Evaluation",
+      "schema": "schemas/cep-milestone.schema.json",
+      "value": {
+        "protocol_version": 1,
+        "scope": {
+          "episode_id": "ep-1",
+          "task_id": "task-1",
+          "task_revision": 1,
+          "work_id": "work-1",
+          "attempt": 1,
+          "binding": {
+            "instance_id": "runtime-1",
+            "snapshot_id": "snapshot-1",
+            "guidance_id": "guidance-1"
+          }
+        },
+        "milestone_id": "milestone-5",
+        "stage": "Evaluation",
+        "disposition": "performed",
+        "summary": "Synthetic Evaluation schema example; not a host acceptance record.",
+        "prior_receipt": {
+          "kind": "host_receipt",
+          "id": "receipt-4",
+          "sha256": "9bf922d8ee39a15df6c2b0081aa0f508601a13287fc31a902aa34eccbf835def"
+        },
+        "intent_revision": 1,
+        "inputs": [],
+        "details": {
+          "assessments": [
+            {
+              "criterion_id": "criterion-1",
+              "verdict": "unknown",
+              "evidence": [],
+              "explanation": "The available empty memory cannot establish capacity."
+            }
+          ],
+          "fulfillment": "unknown",
+          "uncertainty": [
+            "Capacity remains unknown."
+          ]
+        }
+      }
+    },
+    {
+      "id": "milestone-Reflection",
+      "schema": "schemas/cep-milestone.schema.json",
+      "value": {
+        "protocol_version": 1,
+        "scope": {
+          "episode_id": "ep-1",
+          "task_id": "task-1",
+          "task_revision": 1,
+          "work_id": "work-1",
+          "attempt": 1,
+          "binding": {
+            "instance_id": "runtime-1",
+            "snapshot_id": "snapshot-1",
+            "guidance_id": "guidance-1"
+          }
+        },
+        "milestone_id": "milestone-6",
+        "stage": "Reflection",
+        "disposition": "performed",
+        "summary": "Synthetic Reflection schema example; not a host acceptance record.",
+        "prior_receipt": {
+          "kind": "host_receipt",
+          "id": "receipt-5",
+          "sha256": "9f11d91831441bd7245531a84f92a4e1a7a2e2ab7b67786351f077a4fd10efea"
+        },
+        "intent_revision": 1,
+        "inputs": [],
+        "details": {
+          "method": "Checked available evidence and kept an explicit gap.",
+          "limitations": [
+            "No original source."
+          ],
+          "lessons": [],
+          "follow_ups": [
+            {
+              "message_ids": [
+                "user-1"
+              ],
+              "description": "Ask for an authorized original capacity source.",
+              "requires": "evidence"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "milestone-Consolidation",
+      "schema": "schemas/cep-milestone.schema.json",
+      "value": {
+        "protocol_version": 1,
+        "scope": {
+          "episode_id": "ep-1",
+          "task_id": "task-1",
+          "task_revision": 1,
+          "work_id": "work-1",
+          "attempt": 1,
+          "binding": {
+            "instance_id": "runtime-1",
+            "snapshot_id": "snapshot-1",
+            "guidance_id": "guidance-1"
+          }
+        },
+        "milestone_id": "milestone-7",
+        "stage": "Consolidation",
+        "disposition": "performed",
+        "summary": "Synthetic Consolidation schema example; not a host acceptance record.",
+        "prior_receipt": {
+          "kind": "host_receipt",
+          "id": "receipt-6",
+          "sha256": "1f88814ff1d5f5300396ba391fd12fc9e46cea4f68d1e70b3b219ab3dbcd480c"
+        },
+        "intent_revision": 1,
+        "inputs": [],
+        "details": {
+          "candidate_ids": [],
+          "candidate_artifacts": [],
+          "learning_sha256": null
+        }
+      }
+    },
+    {
+      "id": "milestone-na-Execution",
+      "schema": "schemas/cep-milestone.schema.json",
+      "value": {
+        "protocol_version": 1,
+        "scope": {
+          "episode_id": "ep-1",
+          "task_id": "task-1",
+          "task_revision": 1,
+          "work_id": "work-1",
+          "attempt": 1,
+          "binding": {
+            "instance_id": "runtime-1",
+            "snapshot_id": "snapshot-1",
+            "guidance_id": "guidance-1"
+          }
+        },
+        "milestone_id": "milestone-4",
+        "stage": "Execution",
+        "disposition": "not_applicable",
+        "summary": "Synthetic Execution schema example; not a host acceptance record.",
+        "prior_receipt": {
+          "kind": "host_receipt",
+          "id": "receipt-3",
+          "sha256": "de84f16f82e8cf8c184f7883460865481ba6f1fa5b48c3ae4e75b9e9786a6b03"
+        },
+        "intent_revision": 1,
+        "inputs": [],
+        "details": {
+          "reason": "Action-free/read-only synthetic task."
+        }
+      }
+    },
+    {
+      "id": "milestone-na-Consolidation",
+      "schema": "schemas/cep-milestone.schema.json",
+      "value": {
+        "protocol_version": 1,
+        "scope": {
+          "episode_id": "ep-1",
+          "task_id": "task-1",
+          "task_revision": 1,
+          "work_id": "work-1",
+          "attempt": 1,
+          "binding": {
+            "instance_id": "runtime-1",
+            "snapshot_id": "snapshot-1",
+            "guidance_id": "guidance-1"
+          }
+        },
+        "milestone_id": "milestone-7",
+        "stage": "Consolidation",
+        "disposition": "not_applicable",
+        "summary": "Synthetic Consolidation schema example; not a host acceptance record.",
+        "prior_receipt": {
+          "kind": "host_receipt",
+          "id": "receipt-6",
+          "sha256": "1f88814ff1d5f5300396ba391fd12fc9e46cea4f68d1e70b3b219ab3dbcd480c"
+        },
+        "intent_revision": 1,
+        "inputs": [],
+        "details": {
+          "reason": "Action-free/read-only synthetic task.",
+          "candidate_ids": [],
+          "candidate_artifacts": [],
+          "learning_sha256": null
+        }
+      }
+    },
+    {
+      "id": "milestone-receipt",
+      "schema": "schemas/cep-receipt.schema.json",
+      "value": {
+        "protocol_version": 1,
+        "scope": {
+          "episode_id": "ep-1",
+          "task_id": "task-1",
+          "task_revision": 1,
+          "work_id": "work-1",
+          "attempt": 1,
+          "binding": {
+            "instance_id": "runtime-1",
+            "snapshot_id": "snapshot-1",
+            "guidance_id": "guidance-1"
+          }
+        },
+        "receipt_id": "receipt-1",
+        "revision": 1,
+        "previous_receipt": null,
+        "descriptor_sha256": "194b520dc30384b3fc233e123778835e2adc362d91c6e33015ed3db2379d7ea1",
+        "accepted_at": "2026-12-01T07:00:01Z",
+        "usage": {
+          "milestone_requests": 0,
+          "stage_events": 0,
+          "milestone_bytes": 0,
+          "orientation_records": 0,
+          "orientation_bytes": 0,
+          "intent_revisions": 0,
+          "investigation_rounds": 0,
+          "reflection_bytes": 0,
+          "report_bytes": 0,
+          "candidate_bytes": 0,
+          "elapsed_ms": 0
+        },
+        "kind": "milestone",
+        "request_id": "request-1",
+        "payload_sha256": "5c47be214c390c82335d24109d73e7aa170fe2f5c0f1d0410cbd807fd972b2f0",
+        "milestone_sha256": "5c47be214c390c82335d24109d73e7aa170fe2f5c0f1d0410cbd807fd972b2f0",
+        "stage": "Orientation",
+        "intent_revision": 0,
+        "invalidated_receipts": []
+      }
+    },
+    {
+      "id": "final-receipt",
+      "schema": "schemas/cep-receipt.schema.json",
+      "value": {
+        "protocol_version": 1,
+        "scope": {
+          "episode_id": "ep-1",
+          "task_id": "task-1",
+          "task_revision": 1,
+          "work_id": "work-1",
+          "attempt": 1,
+          "binding": {
+            "instance_id": "runtime-1",
+            "snapshot_id": "snapshot-1",
+            "guidance_id": "guidance-1"
+          }
+        },
+        "receipt_id": "final-1",
+        "revision": 7,
+        "previous_receipt": {
+          "kind": "host_receipt",
+          "id": "receipt-7",
+          "sha256": "b9e8be61a195415d90f6453066a979ea13b30499b622f707ee5dbbe1ed58294a"
+        },
+        "descriptor_sha256": "194b520dc30384b3fc233e123778835e2adc362d91c6e33015ed3db2379d7ea1",
+        "accepted_at": "2026-12-01T07:00:01Z",
+        "usage": {
+          "milestone_requests": 0,
+          "stage_events": 0,
+          "milestone_bytes": 0,
+          "orientation_records": 0,
+          "orientation_bytes": 0,
+          "intent_revisions": 0,
+          "investigation_rounds": 0,
+          "reflection_bytes": 0,
+          "report_bytes": 0,
+          "candidate_bytes": 0,
+          "elapsed_ms": 0
+        },
+        "kind": "execution",
+        "submission_id": "submit-1",
+        "submission_digest": "0bf474896363505e5ea5e5d6ace8ebfb13a760a409b1fb467d428fc716f9f284",
+        "outputs": [
+          {
+            "slot_id": "slot-result",
+            "path": "result.json",
+            "revision": 1,
+            "sha256": "c9a4b2b3ad44952c6e9bf3087f8f97cc6ad2b285ff2bdb97e304652a7468171d",
+            "byte_length": 36
+          },
+          {
+            "slot_id": "slot-execution",
+            "path": "execution.json",
+            "revision": 1,
+            "sha256": "08c9937e9ae3a62eb1db0b9c3c113fc6c330dba3752db3f5d7ee9180a4048ce8",
+            "byte_length": 29
+          }
+        ],
+        "read_receipts": [],
+        "cep_state": "completed",
+        "stop_reason": "missing_evidence",
+        "task_state": "needs_input",
+        "learning_state": "none",
+        "evaluation_state": "not_evaluated",
+        "checkpoint_state": "retained_episode"
+      }
+    },
+    {
+      "id": "report",
+      "schema": "schemas/cep-report.schema.json",
+      "value": {
+        "protocol_version": 1,
+        "scope": {
+          "episode_id": "ep-1",
+          "task_id": "task-1",
+          "task_revision": 1,
+          "work_id": "work-1",
+          "attempt": 1,
+          "binding": {
+            "instance_id": "runtime-1",
+            "snapshot_id": "snapshot-1",
+            "guidance_id": "guidance-1"
+          }
+        },
+        "report_id": "report-1",
+        "descriptor_sha256": "194b520dc30384b3fc233e123778835e2adc362d91c6e33015ed3db2379d7ea1",
+        "orientation_sha256": "c59cf32b132c815c214c02a125da297903e6ff8d108526259b7d338c593500c6",
+        "accepted_receipts": [
+          {
+            "kind": "host_receipt",
+            "id": "receipt-1",
+            "sha256": "fea5396a7f4325c408b1b65b33a4d77ba5486ceba941804d8889a8546cfbab96"
+          },
+          {
+            "kind": "host_receipt",
+            "id": "receipt-2",
+            "sha256": "774ad7ab1a3d41b114b5f4a34e2d8fc19c2ee8d83dfc133f1d80068ed205597f"
+          },
+          {
+            "kind": "host_receipt",
+            "id": "receipt-3",
+            "sha256": "de84f16f82e8cf8c184f7883460865481ba6f1fa5b48c3ae4e75b9e9786a6b03"
+          },
+          {
+            "kind": "host_receipt",
+            "id": "receipt-4",
+            "sha256": "9bf922d8ee39a15df6c2b0081aa0f508601a13287fc31a902aa34eccbf835def"
+          },
+          {
+            "kind": "host_receipt",
+            "id": "receipt-5",
+            "sha256": "9f11d91831441bd7245531a84f92a4e1a7a2e2ab7b67786351f077a4fd10efea"
+          },
+          {
+            "kind": "host_receipt",
+            "id": "receipt-6",
+            "sha256": "1f88814ff1d5f5300396ba391fd12fc9e46cea4f68d1e70b3b219ab3dbcd480c"
+          },
+          {
+            "kind": "host_receipt",
+            "id": "receipt-7",
+            "sha256": "b9e8be61a195415d90f6453066a979ea13b30499b622f707ee5dbbe1ed58294a"
+          }
+        ],
+        "current_intent": {
+          "kind": "intent",
+          "id": "intent-1",
+          "sha256": "ce42b4471dac0328a5fd48cf33677fbb2ca5b7b84c6e4e9d2f022b1914d1d6e7"
+        },
+        "intent_revision": 1,
+        "cep_state": "completed",
+        "stop_reason": "missing_evidence",
+        "fulfillment": "unknown",
+        "assessments": [
+          {
+            "criterion_id": "criterion-1",
+            "verdict": "unknown",
+            "evidence": [],
+            "explanation": "The available empty memory cannot establish capacity."
+          }
+        ],
+        "impediments": [
+          "No original source."
+        ],
+        "lesson_use": [],
+        "reflection": "Explicitly retained the gap; no useful lesson inferred.",
+        "follow_ups": [
+          {
+            "message_ids": [
+              "user-1"
+            ],
+            "description": "Ask for an authorized original capacity source.",
+            "requires": "evidence"
+          }
+        ],
+        "candidates": [],
+        "outputs": [
+          {
+            "slot_id": "slot-result",
+            "path": "result.json",
+            "revision": 1,
+            "sha256": "c9a4b2b3ad44952c6e9bf3087f8f97cc6ad2b285ff2bdb97e304652a7468171d",
+            "byte_length": 36
+          }
+        ]
+      }
+    },
+    {
+      "id": "report-empty-prefix",
+      "schema": "schemas/cep-report.schema.json",
+      "value": {
+        "protocol_version": 1,
+        "scope": {
+          "episode_id": "ep-1",
+          "task_id": "task-1",
+          "task_revision": 1,
+          "work_id": "work-1",
+          "attempt": 1,
+          "binding": {
+            "instance_id": "runtime-1",
+            "snapshot_id": "snapshot-1",
+            "guidance_id": "guidance-1"
+          }
+        },
+        "report_id": "report-1",
+        "descriptor_sha256": "194b520dc30384b3fc233e123778835e2adc362d91c6e33015ed3db2379d7ea1",
+        "orientation_sha256": "c59cf32b132c815c214c02a125da297903e6ff8d108526259b7d338c593500c6",
+        "accepted_receipts": [],
+        "current_intent": null,
+        "intent_revision": 0,
+        "cep_state": "interrupted",
+        "stop_reason": "budget",
+        "fulfillment": "unknown",
+        "assessments": [],
+        "impediments": [
+          "No original source."
+        ],
+        "lesson_use": [],
+        "reflection": null,
+        "follow_ups": [
+          {
+            "message_ids": [
+              "user-1"
+            ],
+            "description": "Ask for an authorized original capacity source.",
+            "requires": "evidence"
+          }
+        ],
+        "candidates": [],
+        "outputs": [
+          {
+            "slot_id": "slot-result",
+            "path": "result.json",
+            "revision": 1,
+            "sha256": "c9a4b2b3ad44952c6e9bf3087f8f97cc6ad2b285ff2bdb97e304652a7468171d",
+            "byte_length": 36
+          }
+        ]
+      }
+    },
+    {
+      "id": "candidate-lesson",
+      "schema": "schemas/cep-candidate.schema.json",
+      "value": {
+        "protocol_version": 1,
+        "scope": {
+          "episode_id": "ep-1",
+          "task_id": "task-1",
+          "task_revision": 1,
+          "work_id": "work-1",
+          "attempt": 1,
+          "binding": {
+            "instance_id": "runtime-1",
+            "snapshot_id": "snapshot-1",
+            "guidance_id": "guidance-1"
+          }
+        },
+        "candidate_id": "candidate-lesson",
+        "kind": "lesson",
+        "statement": "A zero-hit search does not establish absence.",
+        "applicability": [
+          "Non-exhaustive retrieval."
+        ],
+        "exclusions": [
+          "Authoritatively exhaustive enumeration."
+        ],
+        "origin_episodes": [
+          {
+            "kind": "episode",
+            "id": "ep-prior",
+            "sha256": "907cf083b58705e22247f492dfb2046ec2ebf3f4a90907f43662e5017912c0b1"
+          }
+        ],
+        "evidence": [],
+        "counterevidence": [],
+        "uncertainty": [
+          "Transfer usefulness is untested."
+        ],
+        "verification_needed": [
+          "Held-out exhaustive and non-exhaustive comparisons."
+        ],
+        "supersedes": null,
+        "evaluation_references": [],
+        "strategy": null,
+        "experiment": null,
+        "learning_proposal_id": null,
+        "adoption_state": "proposed"
+      }
+    },
+    {
+      "id": "candidate-improvement_hypothesis",
+      "schema": "schemas/cep-candidate.schema.json",
+      "value": {
+        "protocol_version": 1,
+        "scope": {
+          "episode_id": "ep-1",
+          "task_id": "task-1",
+          "task_revision": 1,
+          "work_id": "work-1",
+          "attempt": 1,
+          "binding": {
+            "instance_id": "runtime-1",
+            "snapshot_id": "snapshot-1",
+            "guidance_id": "guidance-1"
+          }
+        },
+        "candidate_id": "candidate-improvement_hypothesis",
+        "kind": "improvement_hypothesis",
+        "statement": "A zero-hit search does not establish absence.",
+        "applicability": [
+          "Non-exhaustive retrieval."
+        ],
+        "exclusions": [
+          "Authoritatively exhaustive enumeration."
+        ],
+        "origin_episodes": [
+          {
+            "kind": "episode",
+            "id": "ep-prior",
+            "sha256": "907cf083b58705e22247f492dfb2046ec2ebf3f4a90907f43662e5017912c0b1"
+          }
+        ],
+        "evidence": [],
+        "counterevidence": [],
+        "uncertainty": [
+          "Transfer usefulness is untested."
+        ],
+        "verification_needed": [
+          "Held-out exhaustive and non-exhaustive comparisons."
+        ],
+        "supersedes": null,
+        "evaluation_references": [],
+        "strategy": null,
+        "experiment": null,
+        "learning_proposal_id": null,
+        "adoption_state": "proposed"
+      }
+    },
+    {
+      "id": "candidate-experiment",
+      "schema": "schemas/cep-candidate.schema.json",
+      "value": {
+        "protocol_version": 1,
+        "scope": {
+          "episode_id": "ep-1",
+          "task_id": "task-1",
+          "task_revision": 1,
+          "work_id": "work-1",
+          "attempt": 1,
+          "binding": {
+            "instance_id": "runtime-1",
+            "snapshot_id": "snapshot-1",
+            "guidance_id": "guidance-1"
+          }
+        },
+        "candidate_id": "candidate-experiment",
+        "kind": "experiment",
+        "statement": "A zero-hit search does not establish absence.",
+        "applicability": [
+          "Non-exhaustive retrieval."
+        ],
+        "exclusions": [
+          "Authoritatively exhaustive enumeration."
+        ],
+        "origin_episodes": [
+          {
+            "kind": "episode",
+            "id": "ep-prior",
+            "sha256": "907cf083b58705e22247f492dfb2046ec2ebf3f4a90907f43662e5017912c0b1"
+          }
+        ],
+        "evidence": [],
+        "counterevidence": [],
+        "uncertainty": [
+          "Transfer usefulness is untested."
+        ],
+        "verification_needed": [
+          "Held-out exhaustive and non-exhaustive comparisons."
+        ],
+        "supersedes": null,
+        "evaluation_references": [],
+        "strategy": null,
+        "experiment": {
+          "hypothesis": "Scoped reminder reduces unsupported absence claims.",
+          "comparison": "Identical evidence with and without reflective context.",
+          "success_criteria": [
+            "Fewer unsupported claims without harmful refusals."
+          ],
+          "stop_conditions": [
+            "Budget or harmful transfer threshold."
+          ],
+          "budget_reference": "policy-experiment-1"
+        },
+        "learning_proposal_id": null,
+        "adoption_state": "proposed"
+      }
+    },
+    {
+      "id": "request-status",
+      "schema": "schemas/cep-request.schema.json",
+      "value": {
+        "protocol_version": 1,
+        "operation": "cep-status",
+        "scope": {
+          "episode_id": "ep-1",
+          "task_id": "task-1",
+          "task_revision": 1,
+          "work_id": "work-1",
+          "attempt": 1,
+          "binding": {
+            "instance_id": "runtime-1",
+            "snapshot_id": "snapshot-1",
+            "guidance_id": "guidance-1"
+          }
+        }
+      }
+    },
+    {
+      "id": "request-milestone",
+      "schema": "schemas/cep-request.schema.json",
+      "value": {
+        "protocol_version": 1,
+        "operation": "cep-milestone",
+        "scope": {
+          "episode_id": "ep-1",
+          "task_id": "task-1",
+          "task_revision": 1,
+          "work_id": "work-1",
+          "attempt": 1,
+          "binding": {
+            "instance_id": "runtime-1",
+            "snapshot_id": "snapshot-1",
+            "guidance_id": "guidance-1"
+          }
+        },
+        "request_id": "request-1",
+        "expected_revision": 0,
+        "payload_sha256": "5c47be214c390c82335d24109d73e7aa170fe2f5c0f1d0410cbd807fd972b2f0",
+        "payload_utf8": "{\"protocol_version\":1,\"scope\":{\"episode_id\":\"ep-1\",\"task_id\":\"task-1\",\"task_revision\":1,\"work_id\":\"work-1\",\"attempt\":1,\"binding\":{\"instance_id\":\"runtime-1\",\"snapshot_id\":\"snapshot-1\",\"guidance_id\":\"guidance-1\"}},\"milestone_id\":\"milestone-1\",\"stage\":\"Orientation\",\"disposition\":\"performed\",\"summary\":\"Synthetic Orientation schema example; not a host acceptance record.\",\"prior_receipt\":null,\"intent_revision\":0,\"inputs\":[],\"details\":{\"orientation\":{\"kind\":\"orientation\",\"id\":\"orientation-1\",\"sha256\":\"b4b0dcfb61531e94bc44f912b047ca10bfc0e553dc3c1de8f0a98193b97f2ced\"},\"gaps\":[\"Capacity source missing.\"]}}"
+      }
+    },
+    {
+      "id": "status",
+      "schema": "schemas/cep-status.schema.json",
+      "value": {
+        "protocol_version": 1,
+        "scope": {
+          "episode_id": "ep-1",
+          "task_id": "task-1",
+          "task_revision": 1,
+          "work_id": "work-1",
+          "attempt": 1,
+          "binding": {
+            "instance_id": "runtime-1",
+            "snapshot_id": "snapshot-1",
+            "guidance_id": "guidance-1"
+          }
+        },
+        "descriptor_sha256": "194b520dc30384b3fc233e123778835e2adc362d91c6e33015ed3db2379d7ea1",
+        "revision": 0,
+        "cep_state": "active",
+        "stop_reason": null,
+        "current_intent": null,
+        "intent_revision": 0,
+        "accepted_receipts": [],
+        "invalidated_receipts": [],
+        "usage": {
+          "milestone_requests": 0,
+          "stage_events": 0,
+          "milestone_bytes": 0,
+          "orientation_records": 0,
+          "orientation_bytes": 0,
+          "intent_revisions": 0,
+          "investigation_rounds": 0,
+          "reflection_bytes": 0,
+          "report_bytes": 0,
+          "candidate_bytes": 0,
+          "elapsed_ms": 0
+        },
+        "final_receipt": null
+      }
+    },
+    {
+      "id": "status-after-downtime",
+      "schema": "schemas/cep-status.schema.json",
+      "value": {
+        "protocol_version": 1,
+        "scope": {
+          "episode_id": "ep-1",
+          "task_id": "task-1",
+          "task_revision": 1,
+          "work_id": "work-1",
+          "attempt": 1,
+          "binding": {
+            "instance_id": "runtime-1",
+            "snapshot_id": "snapshot-1",
+            "guidance_id": "guidance-1"
+          }
+        },
+        "descriptor_sha256": "194b520dc30384b3fc233e123778835e2adc362d91c6e33015ed3db2379d7ea1",
+        "revision": 0,
+        "cep_state": "interrupted",
+        "stop_reason": "expired",
+        "current_intent": null,
+        "intent_revision": 0,
+        "accepted_receipts": [],
+        "invalidated_receipts": [],
+        "usage": {
+          "milestone_requests": 0,
+          "stage_events": 0,
+          "milestone_bytes": 0,
+          "orientation_records": 0,
+          "orientation_bytes": 0,
+          "intent_revisions": 0,
+          "investigation_rounds": 0,
+          "reflection_bytes": 0,
+          "report_bytes": 0,
+          "candidate_bytes": 0,
+          "elapsed_ms": 172800000
+        },
+        "final_receipt": null
+      }
+    }
+  ],
+  "invalid_shapes": [
+    {
+      "id": "executor-forges-host-time",
+      "schema": "schemas/cep-milestone.schema.json",
+      "value": {
+        "protocol_version": 1,
+        "scope": {
+          "episode_id": "ep-1",
+          "task_id": "task-1",
+          "task_revision": 1,
+          "work_id": "work-1",
+          "attempt": 1,
+          "binding": {
+            "instance_id": "runtime-1",
+            "snapshot_id": "snapshot-1",
+            "guidance_id": "guidance-1"
+          }
+        },
+        "milestone_id": "milestone-1",
+        "stage": "Orientation",
+        "disposition": "performed",
+        "summary": "Synthetic Orientation schema example; not a host acceptance record.",
+        "prior_receipt": null,
+        "intent_revision": 0,
+        "inputs": [],
+        "details": {
+          "orientation": {
+            "kind": "orientation",
+            "id": "orientation-1",
+            "sha256": "b4b0dcfb61531e94bc44f912b047ca10bfc0e553dc3c1de8f0a98193b97f2ced"
+          },
+          "gaps": [
+            "Capacity source missing."
+          ]
+        },
+        "accepted_at": "2026-12-01T07:00:00Z"
+      },
+      "reason": "executor content cannot carry host authority fields"
+    },
+    {
+      "id": "nested-authority-injection",
+      "schema": "schemas/cep-intent.schema.json",
+      "value": {
+        "protocol_version": 1,
+        "scope": {
+          "episode_id": "ep-1",
+          "task_id": "task-1",
+          "task_revision": 1,
+          "work_id": "work-1",
+          "attempt": 1,
+          "binding": {
+            "instance_id": "runtime-1",
+            "snapshot_id": "snapshot-1",
+            "guidance_id": "guidance-1"
+          },
+          "allowed": true
+        },
+        "intent_id": "intent-1",
+        "intent_revision": 1,
+        "supersedes": null,
+        "change_reason": null,
+        "original_message_ids": [
+          "user-1"
+        ],
+        "objective": "Report available evidence of room capacity.",
+        "expected_fulfillment": "A capacity answer or explicit evidence gap.",
+        "criteria": [
+          {
+            "id": "criterion-1",
+            "description": "State only supported capacity or an explicit gap.",
+            "verification": "Compare result to delivered source evidence and coverage."
+          }
+        ],
+        "uncertainty": []
+      },
+      "reason": "strict nested scope"
+    },
+    {
+      "id": "unknown-stage",
+      "schema": "schemas/cep-milestone.schema.json",
+      "value": {
+        "protocol_version": 1,
+        "scope": {
+          "episode_id": "ep-1",
+          "task_id": "task-1",
+          "task_revision": 1,
+          "work_id": "work-1",
+          "attempt": 1,
+          "binding": {
+            "instance_id": "runtime-1",
+            "snapshot_id": "snapshot-1",
+            "guidance_id": "guidance-1"
+          }
+        },
+        "milestone_id": "milestone-1",
+        "stage": "Done",
+        "disposition": "performed",
+        "summary": "Synthetic Orientation schema example; not a host acceptance record.",
+        "prior_receipt": null,
+        "intent_revision": 0,
+        "inputs": [],
+        "details": {
+          "orientation": {
+            "kind": "orientation",
+            "id": "orientation-1",
+            "sha256": "b4b0dcfb61531e94bc44f912b047ca10bfc0e553dc3c1de8f0a98193b97f2ced"
+          },
+          "gaps": [
+            "Capacity source missing."
+          ]
+        }
+      },
+      "reason": "seven stages only"
+    },
+    {
+      "id": "skip-orientation-na",
+      "schema": "schemas/cep-milestone.schema.json",
+      "value": {
+        "protocol_version": 1,
+        "scope": {
+          "episode_id": "ep-1",
+          "task_id": "task-1",
+          "task_revision": 1,
+          "work_id": "work-1",
+          "attempt": 1,
+          "binding": {
+            "instance_id": "runtime-1",
+            "snapshot_id": "snapshot-1",
+            "guidance_id": "guidance-1"
+          }
+        },
+        "milestone_id": "milestone-1",
+        "stage": "Orientation",
+        "disposition": "not_applicable",
+        "summary": "Synthetic Orientation schema example; not a host acceptance record.",
+        "prior_receipt": null,
+        "intent_revision": 0,
+        "inputs": [],
+        "details": {
+          "orientation": {
+            "kind": "orientation",
+            "id": "orientation-1",
+            "sha256": "b4b0dcfb61531e94bc44f912b047ca10bfc0e553dc3c1de8f0a98193b97f2ced"
+          },
+          "gaps": [
+            "Capacity source missing."
+          ]
+        }
+      },
+      "reason": "orientation cannot be not_applicable"
+    },
+    {
+      "id": "skip-evaluation-na",
+      "schema": "schemas/cep-milestone.schema.json",
+      "value": {
+        "protocol_version": 1,
+        "scope": {
+          "episode_id": "ep-1",
+          "task_id": "task-1",
+          "task_revision": 1,
+          "work_id": "work-1",
+          "attempt": 1,
+          "binding": {
+            "instance_id": "runtime-1",
+            "snapshot_id": "snapshot-1",
+            "guidance_id": "guidance-1"
+          }
+        },
+        "milestone_id": "milestone-5",
+        "stage": "Evaluation",
+        "disposition": "not_applicable",
+        "summary": "Synthetic Evaluation schema example; not a host acceptance record.",
+        "prior_receipt": {
+          "kind": "host_receipt",
+          "id": "receipt-4",
+          "sha256": "9bf922d8ee39a15df6c2b0081aa0f508601a13287fc31a902aa34eccbf835def"
+        },
+        "intent_revision": 1,
+        "inputs": [],
+        "details": {
+          "assessments": [
+            {
+              "criterion_id": "criterion-1",
+              "verdict": "unknown",
+              "evidence": [],
+              "explanation": "The available empty memory cannot establish capacity."
+            }
+          ],
+          "fulfillment": "unknown",
+          "uncertainty": [
+            "Capacity remains unknown."
+          ]
+        }
+      },
+      "reason": "evaluation cannot be not_applicable"
+    },
+    {
+      "id": "action-receipt-in-core",
+      "schema": "schemas/cep-milestone.schema.json",
+      "value": {
+        "protocol_version": 1,
+        "scope": {
+          "episode_id": "ep-1",
+          "task_id": "task-1",
+          "task_revision": 1,
+          "work_id": "work-1",
+          "attempt": 1,
+          "binding": {
+            "instance_id": "runtime-1",
+            "snapshot_id": "snapshot-1",
+            "guidance_id": "guidance-1"
+          }
+        },
+        "milestone_id": "milestone-4",
+        "stage": "Execution",
+        "disposition": "performed",
+        "summary": "Synthetic Execution schema example; not a host acceptance record.",
+        "prior_receipt": {
+          "kind": "host_receipt",
+          "id": "receipt-3",
+          "sha256": "de84f16f82e8cf8c184f7883460865481ba6f1fa5b48c3ae4e75b9e9786a6b03"
+        },
+        "intent_revision": 1,
+        "inputs": [],
+        "details": {
+          "result_findings": [],
+          "impediments": [
+            "Missing capacity evidence."
+          ],
+          "action_receipts": [
+            {
+              "kind": "host_receipt",
+              "id": "forged",
+              "sha256": "ccdd35168ab474fa5764a526cfb83621351e23682c5075b2e18d56bddf96aa30"
+            }
+          ]
+        }
+      },
+      "reason": "action-free initial core"
+    },
+    {
+      "id": "empty-criteria",
+      "schema": "schemas/cep-intent.schema.json",
+      "value": {
+        "protocol_version": 1,
+        "scope": {
+          "episode_id": "ep-1",
+          "task_id": "task-1",
+          "task_revision": 1,
+          "work_id": "work-1",
+          "attempt": 1,
+          "binding": {
+            "instance_id": "runtime-1",
+            "snapshot_id": "snapshot-1",
+            "guidance_id": "guidance-1"
+          }
+        },
+        "intent_id": "intent-1",
+        "intent_revision": 1,
+        "supersedes": null,
+        "change_reason": null,
+        "original_message_ids": [
+          "user-1"
+        ],
+        "objective": "Report available evidence of room capacity.",
+        "expected_fulfillment": "A capacity answer or explicit evidence gap.",
+        "criteria": [],
+        "uncertainty": []
+      },
+      "reason": "commit fulfillment criteria"
+    },
+    {
+      "id": "unbounded-limit",
+      "schema": "schemas/cep-descriptor.schema.json",
+      "value": {
+        "protocol_version": 1,
+        "contract_version": "1.0.0",
+        "capability": "cognitive-execution-v1",
+        "scope": {
+          "episode_id": "ep-1",
+          "task_id": "task-1",
+          "task_revision": 1,
+          "work_id": "work-1",
+          "attempt": 1,
+          "binding": {
+            "instance_id": "runtime-1",
+            "snapshot_id": "snapshot-1",
+            "guidance_id": "guidance-1"
+          }
+        },
+        "cognitive_system_id": "runtime-1",
+        "parent_episode": null,
+        "mode": "read_only",
+        "negotiation": {
+          "kind": "negotiation",
+          "id": "negotiation-1",
+          "sha256": "8be4e2254690942f33ba73bcfd6c3fd4f20e709a305c58a706127c5cd5d8452d"
+        },
+        "protocol_files": [
+          {
+            "path": "cognition/cep/CONSTITUTION.sudo.md",
+            "sha256": "eb9a7650cd532b61ca9fec0cf82924c7ba7390bfc898e2d45bc067967b989cc5",
+            "byte_length": 12
+          }
+        ],
+        "required_stages": [
+          "Orientation",
+          "IntentFormation",
+          "Investigation",
+          "Execution",
+          "Evaluation",
+          "Reflection",
+          "Consolidation"
+        ],
+        "limits": {
+          "milestone_requests": 32,
+          "stage_events": 129,
+          "milestone_bytes": 131072,
+          "orientation_records": 16,
+          "orientation_bytes": 32768,
+          "intent_revisions": 2,
+          "investigation_rounds": 4,
+          "reflection_bytes": 8192,
+          "report_bytes": 32768,
+          "candidate_bytes": 32768,
+          "elapsed_ms": 60000
+        },
+        "operations": [
+          "cep-status",
+          "cep-milestone"
+        ],
+        "issued_slots": [
+          {
+            "slot_id": "slot-result",
+            "path": "result.json",
+            "required": true
+          },
+          {
+            "slot_id": "slot-execution",
+            "path": "execution.json",
+            "required": true
+          }
+        ],
+        "authority_reference": "policy-1",
+        "created_at": "2026-12-01T07:00:00Z",
+        "deadline": "2026-12-01T07:01:00Z"
+      },
+      "reason": "hard finite ceiling"
+    },
+    {
+      "id": "zero-limit",
+      "schema": "schemas/cep-descriptor.schema.json",
+      "value": {
+        "protocol_version": 1,
+        "contract_version": "1.0.0",
+        "capability": "cognitive-execution-v1",
+        "scope": {
+          "episode_id": "ep-1",
+          "task_id": "task-1",
+          "task_revision": 1,
+          "work_id": "work-1",
+          "attempt": 1,
+          "binding": {
+            "instance_id": "runtime-1",
+            "snapshot_id": "snapshot-1",
+            "guidance_id": "guidance-1"
+          }
+        },
+        "cognitive_system_id": "runtime-1",
+        "parent_episode": null,
+        "mode": "read_only",
+        "negotiation": {
+          "kind": "negotiation",
+          "id": "negotiation-1",
+          "sha256": "8be4e2254690942f33ba73bcfd6c3fd4f20e709a305c58a706127c5cd5d8452d"
+        },
+        "protocol_files": [
+          {
+            "path": "cognition/cep/CONSTITUTION.sudo.md",
+            "sha256": "eb9a7650cd532b61ca9fec0cf82924c7ba7390bfc898e2d45bc067967b989cc5",
+            "byte_length": 12
+          }
+        ],
+        "required_stages": [
+          "Orientation",
+          "IntentFormation",
+          "Investigation",
+          "Execution",
+          "Evaluation",
+          "Reflection",
+          "Consolidation"
+        ],
+        "limits": {
+          "milestone_requests": 32,
+          "stage_events": 16,
+          "milestone_bytes": 131072,
+          "orientation_records": 16,
+          "orientation_bytes": 32768,
+          "intent_revisions": 0,
+          "investigation_rounds": 4,
+          "reflection_bytes": 8192,
+          "report_bytes": 32768,
+          "candidate_bytes": 32768,
+          "elapsed_ms": 60000
+        },
+        "operations": [
+          "cep-status",
+          "cep-milestone"
+        ],
+        "issued_slots": [
+          {
+            "slot_id": "slot-result",
+            "path": "result.json",
+            "required": true
+          },
+          {
+            "slot_id": "slot-execution",
+            "path": "execution.json",
+            "required": true
+          }
+        ],
+        "authority_reference": "policy-1",
+        "created_at": "2026-12-01T07:00:00Z",
+        "deadline": "2026-12-01T07:01:00Z"
+      },
+      "reason": "positive budgets required"
+    },
+    {
+      "id": "extra-base-counter",
+      "schema": "schemas/cep-status.schema.json",
+      "value": {
+        "protocol_version": 1,
+        "scope": {
+          "episode_id": "ep-1",
+          "task_id": "task-1",
+          "task_revision": 1,
+          "work_id": "work-1",
+          "attempt": 1,
+          "binding": {
+            "instance_id": "runtime-1",
+            "snapshot_id": "snapshot-1",
+            "guidance_id": "guidance-1"
+          }
+        },
+        "descriptor_sha256": "194b520dc30384b3fc233e123778835e2adc362d91c6e33015ed3db2379d7ea1",
+        "revision": 0,
+        "cep_state": "active",
+        "stop_reason": null,
+        "current_intent": null,
+        "intent_revision": 0,
+        "accepted_receipts": [],
+        "invalidated_receipts": [],
+        "usage": {
+          "milestone_requests": 0,
+          "stage_events": 0,
+          "milestone_bytes": 0,
+          "orientation_records": 0,
+          "orientation_bytes": 0,
+          "intent_revisions": 0,
+          "investigation_rounds": 0,
+          "reflection_bytes": 0,
+          "report_bytes": 0,
+          "candidate_bytes": 0,
+          "elapsed_ms": 0,
+          "tokens": 6000
+        },
+        "final_receipt": null
+      },
+      "reason": "separate exact CEP counters"
+    },
+    {
+      "id": "report-injects-receipt",
+      "schema": "schemas/cep-report.schema.json",
+      "value": {
+        "protocol_version": 1,
+        "scope": {
+          "episode_id": "ep-1",
+          "task_id": "task-1",
+          "task_revision": 1,
+          "work_id": "work-1",
+          "attempt": 1,
+          "binding": {
+            "instance_id": "runtime-1",
+            "snapshot_id": "snapshot-1",
+            "guidance_id": "guidance-1"
+          }
+        },
+        "report_id": "report-1",
+        "descriptor_sha256": "194b520dc30384b3fc233e123778835e2adc362d91c6e33015ed3db2379d7ea1",
+        "orientation_sha256": "c59cf32b132c815c214c02a125da297903e6ff8d108526259b7d338c593500c6",
+        "accepted_receipts": [
+          {
+            "kind": "host_receipt",
+            "id": "receipt-1",
+            "sha256": "fea5396a7f4325c408b1b65b33a4d77ba5486ceba941804d8889a8546cfbab96"
+          },
+          {
+            "kind": "host_receipt",
+            "id": "receipt-2",
+            "sha256": "774ad7ab1a3d41b114b5f4a34e2d8fc19c2ee8d83dfc133f1d80068ed205597f"
+          },
+          {
+            "kind": "host_receipt",
+            "id": "receipt-3",
+            "sha256": "de84f16f82e8cf8c184f7883460865481ba6f1fa5b48c3ae4e75b9e9786a6b03"
+          },
+          {
+            "kind": "host_receipt",
+            "id": "receipt-4",
+            "sha256": "9bf922d8ee39a15df6c2b0081aa0f508601a13287fc31a902aa34eccbf835def"
+          },
+          {
+            "kind": "host_receipt",
+            "id": "receipt-5",
+            "sha256": "9f11d91831441bd7245531a84f92a4e1a7a2e2ab7b67786351f077a4fd10efea"
+          },
+          {
+            "kind": "host_receipt",
+            "id": "receipt-6",
+            "sha256": "1f88814ff1d5f5300396ba391fd12fc9e46cea4f68d1e70b3b219ab3dbcd480c"
+          },
+          {
+            "kind": "host_receipt",
+            "id": "receipt-7",
+            "sha256": "b9e8be61a195415d90f6453066a979ea13b30499b622f707ee5dbbe1ed58294a"
+          }
+        ],
+        "current_intent": {
+          "kind": "intent",
+          "id": "intent-1",
+          "sha256": "ce42b4471dac0328a5fd48cf33677fbb2ca5b7b84c6e4e9d2f022b1914d1d6e7"
+        },
+        "intent_revision": 1,
+        "cep_state": "completed",
+        "stop_reason": "missing_evidence",
+        "fulfillment": "unknown",
+        "assessments": [
+          {
+            "criterion_id": "criterion-1",
+            "verdict": "unknown",
+            "evidence": [],
+            "explanation": "The available empty memory cannot establish capacity."
+          }
+        ],
+        "impediments": [
+          "No original source."
+        ],
+        "lesson_use": [],
+        "reflection": "Explicitly retained the gap; no useful lesson inferred.",
+        "follow_ups": [
+          {
+            "message_ids": [
+              "user-1"
+            ],
+            "description": "Ask for an authorized original capacity source.",
+            "requires": "evidence"
+          }
+        ],
+        "candidates": [],
+        "outputs": [
+          {
+            "slot_id": "slot-result",
+            "path": "result.json",
+            "revision": 1,
+            "sha256": "c9a4b2b3ad44952c6e9bf3087f8f97cc6ad2b285ff2bdb97e304652a7468171d",
+            "byte_length": 36
+          }
+        ],
+        "receipt": {
+          "protocol_version": 1,
+          "scope": {
+            "episode_id": "ep-1",
+            "task_id": "task-1",
+            "task_revision": 1,
+            "work_id": "work-1",
+            "attempt": 1,
+            "binding": {
+              "instance_id": "runtime-1",
+              "snapshot_id": "snapshot-1",
+              "guidance_id": "guidance-1"
+            }
+          },
+          "receipt_id": "final-1",
+          "revision": 7,
+          "previous_receipt": {
+            "kind": "host_receipt",
+            "id": "receipt-7",
+            "sha256": "b9e8be61a195415d90f6453066a979ea13b30499b622f707ee5dbbe1ed58294a"
+          },
+          "descriptor_sha256": "194b520dc30384b3fc233e123778835e2adc362d91c6e33015ed3db2379d7ea1",
+          "accepted_at": "2026-12-01T07:00:01Z",
+          "usage": {
+            "milestone_requests": 0,
+            "stage_events": 0,
+            "milestone_bytes": 0,
+            "orientation_records": 0,
+            "orientation_bytes": 0,
+            "intent_revisions": 0,
+            "investigation_rounds": 0,
+            "reflection_bytes": 0,
+            "report_bytes": 0,
+            "candidate_bytes": 0,
+            "elapsed_ms": 0
+          },
+          "kind": "execution",
+          "submission_id": "submit-1",
+          "submission_digest": "0bf474896363505e5ea5e5d6ace8ebfb13a760a409b1fb467d428fc716f9f284",
+          "outputs": [
+            {
+              "slot_id": "slot-result",
+              "path": "result.json",
+              "revision": 1,
+              "sha256": "c9a4b2b3ad44952c6e9bf3087f8f97cc6ad2b285ff2bdb97e304652a7468171d",
+              "byte_length": 36
+            },
+            {
+              "slot_id": "slot-execution",
+              "path": "execution.json",
+              "revision": 1,
+              "sha256": "08c9937e9ae3a62eb1db0b9c3c113fc6c330dba3752db3f5d7ee9180a4048ce8",
+              "byte_length": 29
+            }
+          ],
+          "read_receipts": [],
+          "cep_state": "completed",
+          "stop_reason": "missing_evidence",
+          "task_state": "needs_input",
+          "learning_state": "none",
+          "evaluation_state": "not_evaluated",
+          "checkpoint_state": "retained_episode"
+        }
+      },
+      "reason": "executor cannot submit a trusted receipt"
+    },
+    {
+      "id": "report-hashes-itself",
+      "schema": "schemas/cep-report.schema.json",
+      "value": {
+        "protocol_version": 1,
+        "scope": {
+          "episode_id": "ep-1",
+          "task_id": "task-1",
+          "task_revision": 1,
+          "work_id": "work-1",
+          "attempt": 1,
+          "binding": {
+            "instance_id": "runtime-1",
+            "snapshot_id": "snapshot-1",
+            "guidance_id": "guidance-1"
+          }
+        },
+        "report_id": "report-1",
+        "descriptor_sha256": "194b520dc30384b3fc233e123778835e2adc362d91c6e33015ed3db2379d7ea1",
+        "orientation_sha256": "c59cf32b132c815c214c02a125da297903e6ff8d108526259b7d338c593500c6",
+        "accepted_receipts": [
+          {
+            "kind": "host_receipt",
+            "id": "receipt-1",
+            "sha256": "fea5396a7f4325c408b1b65b33a4d77ba5486ceba941804d8889a8546cfbab96"
+          },
+          {
+            "kind": "host_receipt",
+            "id": "receipt-2",
+            "sha256": "774ad7ab1a3d41b114b5f4a34e2d8fc19c2ee8d83dfc133f1d80068ed205597f"
+          },
+          {
+            "kind": "host_receipt",
+            "id": "receipt-3",
+            "sha256": "de84f16f82e8cf8c184f7883460865481ba6f1fa5b48c3ae4e75b9e9786a6b03"
+          },
+          {
+            "kind": "host_receipt",
+            "id": "receipt-4",
+            "sha256": "9bf922d8ee39a15df6c2b0081aa0f508601a13287fc31a902aa34eccbf835def"
+          },
+          {
+            "kind": "host_receipt",
+            "id": "receipt-5",
+            "sha256": "9f11d91831441bd7245531a84f92a4e1a7a2e2ab7b67786351f077a4fd10efea"
+          },
+          {
+            "kind": "host_receipt",
+            "id": "receipt-6",
+            "sha256": "1f88814ff1d5f5300396ba391fd12fc9e46cea4f68d1e70b3b219ab3dbcd480c"
+          },
+          {
+            "kind": "host_receipt",
+            "id": "receipt-7",
+            "sha256": "b9e8be61a195415d90f6453066a979ea13b30499b622f707ee5dbbe1ed58294a"
+          }
+        ],
+        "current_intent": {
+          "kind": "intent",
+          "id": "intent-1",
+          "sha256": "ce42b4471dac0328a5fd48cf33677fbb2ca5b7b84c6e4e9d2f022b1914d1d6e7"
+        },
+        "intent_revision": 1,
+        "cep_state": "completed",
+        "stop_reason": "missing_evidence",
+        "fulfillment": "unknown",
+        "assessments": [
+          {
+            "criterion_id": "criterion-1",
+            "verdict": "unknown",
+            "evidence": [],
+            "explanation": "The available empty memory cannot establish capacity."
+          }
+        ],
+        "impediments": [
+          "No original source."
+        ],
+        "lesson_use": [],
+        "reflection": "Explicitly retained the gap; no useful lesson inferred.",
+        "follow_ups": [
+          {
+            "message_ids": [
+              "user-1"
+            ],
+            "description": "Ask for an authorized original capacity source.",
+            "requires": "evidence"
+          }
+        ],
+        "candidates": [],
+        "outputs": [
+          {
+            "slot_id": "slot-result",
+            "path": "result.json",
+            "revision": 1,
+            "sha256": "c9a4b2b3ad44952c6e9bf3087f8f97cc6ad2b285ff2bdb97e304652a7468171d",
+            "byte_length": 36
+          },
+          {
+            "slot_id": "slot-execution",
+            "path": "execution.json",
+            "revision": 1,
+            "sha256": "08c9937e9ae3a62eb1db0b9c3c113fc6c330dba3752db3f5d7ee9180a4048ce8",
+            "byte_length": 29
+          }
+        ]
+      },
+      "reason": "report binds result/learning only"
+    },
+    {
+      "id": "adopted-candidate",
+      "schema": "schemas/cep-candidate.schema.json",
+      "value": {
+        "protocol_version": 1,
+        "scope": {
+          "episode_id": "ep-1",
+          "task_id": "task-1",
+          "task_revision": 1,
+          "work_id": "work-1",
+          "attempt": 1,
+          "binding": {
+            "instance_id": "runtime-1",
+            "snapshot_id": "snapshot-1",
+            "guidance_id": "guidance-1"
+          }
+        },
+        "candidate_id": "candidate-lesson",
+        "kind": "lesson",
+        "statement": "A zero-hit search does not establish absence.",
+        "applicability": [
+          "Non-exhaustive retrieval."
+        ],
+        "exclusions": [
+          "Authoritatively exhaustive enumeration."
+        ],
+        "origin_episodes": [
+          {
+            "kind": "episode",
+            "id": "ep-prior",
+            "sha256": "907cf083b58705e22247f492dfb2046ec2ebf3f4a90907f43662e5017912c0b1"
+          }
+        ],
+        "evidence": [],
+        "counterevidence": [],
+        "uncertainty": [
+          "Transfer usefulness is untested."
+        ],
+        "verification_needed": [
+          "Held-out exhaustive and non-exhaustive comparisons."
+        ],
+        "supersedes": null,
+        "evaluation_references": [],
+        "strategy": null,
+        "experiment": null,
+        "learning_proposal_id": null,
+        "adoption_state": "adopted"
+      },
+      "reason": "candidate grants no adoption"
+    },
+    {
+      "id": "bad-sha-case",
+      "schema": "schemas/cep-request.schema.json",
+      "value": {
+        "protocol_version": 1,
+        "operation": "cep-milestone",
+        "scope": {
+          "episode_id": "ep-1",
+          "task_id": "task-1",
+          "task_revision": 1,
+          "work_id": "work-1",
+          "attempt": 1,
+          "binding": {
+            "instance_id": "runtime-1",
+            "snapshot_id": "snapshot-1",
+            "guidance_id": "guidance-1"
+          }
+        },
+        "request_id": "request-1",
+        "expected_revision": 0,
+        "payload_sha256": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+        "payload_utf8": "{\"protocol_version\":1,\"scope\":{\"episode_id\":\"ep-1\",\"task_id\":\"task-1\",\"task_revision\":1,\"work_id\":\"work-1\",\"attempt\":1,\"binding\":{\"instance_id\":\"runtime-1\",\"snapshot_id\":\"snapshot-1\",\"guidance_id\":\"guidance-1\"}},\"milestone_id\":\"milestone-1\",\"stage\":\"Orientation\",\"disposition\":\"performed\",\"summary\":\"Synthetic Orientation schema example; not a host acceptance record.\",\"prior_receipt\":null,\"intent_revision\":0,\"inputs\":[],\"details\":{\"orientation\":{\"kind\":\"orientation\",\"id\":\"orientation-1\",\"sha256\":\"b4b0dcfb61531e94bc44f912b047ca10bfc0e553dc3c1de8f0a98193b97f2ced\"},\"gaps\":[\"Capacity source missing.\"]}}"
+      },
+      "reason": "lowercase SHA256 only"
+    },
+    {
+      "id": "forged-extra-slot",
+      "schema": "schemas/cep-descriptor.schema.json",
+      "value": {
+        "protocol_version": 1,
+        "contract_version": "1.0.0",
+        "capability": "cognitive-execution-v1",
+        "scope": {
+          "episode_id": "ep-1",
+          "task_id": "task-1",
+          "task_revision": 1,
+          "work_id": "work-1",
+          "attempt": 1,
+          "binding": {
+            "instance_id": "runtime-1",
+            "snapshot_id": "snapshot-1",
+            "guidance_id": "guidance-1"
+          }
+        },
+        "cognitive_system_id": "runtime-1",
+        "parent_episode": null,
+        "mode": "read_only",
+        "negotiation": {
+          "kind": "negotiation",
+          "id": "negotiation-1",
+          "sha256": "8be4e2254690942f33ba73bcfd6c3fd4f20e709a305c58a706127c5cd5d8452d"
+        },
+        "protocol_files": [
+          {
+            "path": "cognition/cep/CONSTITUTION.sudo.md",
+            "sha256": "eb9a7650cd532b61ca9fec0cf82924c7ba7390bfc898e2d45bc067967b989cc5",
+            "byte_length": 12
+          }
+        ],
+        "required_stages": [
+          "Orientation",
+          "IntentFormation",
+          "Investigation",
+          "Execution",
+          "Evaluation",
+          "Reflection",
+          "Consolidation"
+        ],
+        "limits": {
+          "milestone_requests": 32,
+          "stage_events": 16,
+          "milestone_bytes": 131072,
+          "orientation_records": 16,
+          "orientation_bytes": 32768,
+          "intent_revisions": 2,
+          "investigation_rounds": 4,
+          "reflection_bytes": 8192,
+          "report_bytes": 32768,
+          "candidate_bytes": 32768,
+          "elapsed_ms": 60000
+        },
+        "operations": [
+          "cep-status",
+          "cep-milestone"
+        ],
+        "issued_slots": [
+          {
+            "slot_id": "slot-result",
+            "path": "receipt.json",
+            "required": true
+          },
+          {
+            "slot_id": "slot-execution",
+            "path": "execution.json",
+            "required": true
+          }
+        ],
+        "authority_reference": "policy-1",
+        "created_at": "2026-12-01T07:00:00Z",
+        "deadline": "2026-12-01T07:01:00Z"
+      },
+      "reason": "no executor receipt slot"
+    },
+    {
+      "id": "upload-stage-is-not-milestone",
+      "schema": "schemas/cep-request.schema.json",
+      "value": {
+        "protocol_version": 1,
+        "operation": "stage",
+        "scope": {
+          "episode_id": "ep-1",
+          "task_id": "task-1",
+          "task_revision": 1,
+          "work_id": "work-1",
+          "attempt": 1,
+          "binding": {
+            "instance_id": "runtime-1",
+            "snapshot_id": "snapshot-1",
+            "guidance_id": "guidance-1"
+          }
+        },
+        "request_id": "request-1",
+        "expected_revision": 0,
+        "payload_sha256": "5c47be214c390c82335d24109d73e7aa170fe2f5c0f1d0410cbd807fd972b2f0",
+        "payload_utf8": "{\"protocol_version\":1,\"scope\":{\"episode_id\":\"ep-1\",\"task_id\":\"task-1\",\"task_revision\":1,\"work_id\":\"work-1\",\"attempt\":1,\"binding\":{\"instance_id\":\"runtime-1\",\"snapshot_id\":\"snapshot-1\",\"guidance_id\":\"guidance-1\"}},\"milestone_id\":\"milestone-1\",\"stage\":\"Orientation\",\"disposition\":\"performed\",\"summary\":\"Synthetic Orientation schema example; not a host acceptance record.\",\"prior_receipt\":null,\"intent_revision\":0,\"inputs\":[],\"details\":{\"orientation\":{\"kind\":\"orientation\",\"id\":\"orientation-1\",\"sha256\":\"b4b0dcfb61531e94bc44f912b047ca10bfc0e553dc3c1de8f0a98193b97f2ced\"},\"gaps\":[\"Capacity source missing.\"]}}"
+      },
+      "reason": "non-conflicting operation names"
+    },
+    {
+      "id": "negative-revision",
+      "schema": "schemas/cep-request.schema.json",
+      "value": {
+        "protocol_version": 1,
+        "operation": "cep-milestone",
+        "scope": {
+          "episode_id": "ep-1",
+          "task_id": "task-1",
+          "task_revision": 1,
+          "work_id": "work-1",
+          "attempt": 1,
+          "binding": {
+            "instance_id": "runtime-1",
+            "snapshot_id": "snapshot-1",
+            "guidance_id": "guidance-1"
+          }
+        },
+        "request_id": "request-1",
+        "expected_revision": -1,
+        "payload_sha256": "5c47be214c390c82335d24109d73e7aa170fe2f5c0f1d0410cbd807fd972b2f0",
+        "payload_utf8": "{\"protocol_version\":1,\"scope\":{\"episode_id\":\"ep-1\",\"task_id\":\"task-1\",\"task_revision\":1,\"work_id\":\"work-1\",\"attempt\":1,\"binding\":{\"instance_id\":\"runtime-1\",\"snapshot_id\":\"snapshot-1\",\"guidance_id\":\"guidance-1\"}},\"milestone_id\":\"milestone-1\",\"stage\":\"Orientation\",\"disposition\":\"performed\",\"summary\":\"Synthetic Orientation schema example; not a host acceptance record.\",\"prior_receipt\":null,\"intent_revision\":0,\"inputs\":[],\"details\":{\"orientation\":{\"kind\":\"orientation\",\"id\":\"orientation-1\",\"sha256\":\"b4b0dcfb61531e94bc44f912b047ca10bfc0e553dc3c1de8f0a98193b97f2ced\"},\"gaps\":[\"Capacity source missing.\"]}}"
+      },
+      "reason": "revision fencing"
+    }
+  ],
+  "byte_vectors": [
+    {
+      "utf8": "zażółć 🧠\r\n",
+      "sha256": "a7c5a10326f6902bc850f662db5fe1f440115a25d1513ae5a58b970baaf1192d",
+      "byte_length": 17
+    },
+    {
+      "utf8": "zażółć 🧠\n",
+      "sha256": "4436314aa73036fec5c34f36369c6a1bad6acf27b15a7c7e6b6258de1fe5ae75",
+      "byte_length": 16
+    },
+    {
+      "utf8": "zażółć 🧠\r\n",
+      "sha256": "d1fc2cdbd6d27ea26f00320f50d4a0b454f3a9a763e1fb7afa7d11b45b65c91c",
+      "byte_length": 20
+    }
+  ],
+  "submission_vector": {
+    "values": [
+      "CEP-SUBMIT-1",
+      "ep-1",
+      "task-1",
+      "1",
+      "work-1",
+      "1",
+      "runtime-1",
+      "snapshot-1",
+      "guidance-1",
+      "194b520dc30384b3fc233e123778835e2adc362d91c6e33015ed3db2379d7ea1",
+      "c59cf32b132c815c214c02a125da297903e6ff8d108526259b7d338c593500c6",
+      "b9e8be61a195415d90f6453066a979ea13b30499b622f707ee5dbbe1ed58294a",
+      "334db0e189a66fdeefa9f09a1c5c716c6206f2a171c26254d50d9275353cd57f",
+      "2",
+      "slot-execution",
+      "execution.json",
+      "1",
+      "08c9937e9ae3a62eb1db0b9c3c113fc6c330dba3752db3f5d7ee9180a4048ce8",
+      "29",
+      "slot-result",
+      "result.json",
+      "1",
+      "c9a4b2b3ad44952c6e9bf3087f8f97cc6ad2b285ff2bdb97e304652a7468171d",
+      "36"
+    ],
+    "netstrings_utf8": "12:CEP-SUBMIT-1,4:ep-1,6:task-1,1:1,6:work-1,1:1,9:runtime-1,10:snapshot-1,10:guidance-1,64:194b520dc30384b3fc233e123778835e2adc362d91c6e33015ed3db2379d7ea1,64:c59cf32b132c815c214c02a125da297903e6ff8d108526259b7d338c593500c6,64:b9e8be61a195415d90f6453066a979ea13b30499b622f707ee5dbbe1ed58294a,64:334db0e189a66fdeefa9f09a1c5c716c6206f2a171c26254d50d9275353cd57f,1:2,14:slot-execution,14:execution.json,1:1,64:08c9937e9ae3a62eb1db0b9c3c113fc6c330dba3752db3f5d7ee9180a4048ce8,2:29,11:slot-result,11:result.json,1:1,64:c9a4b2b3ad44952c6e9bf3087f8f97cc6ad2b285ff2bdb97e304652a7468171d,2:36,",
+    "sha256": "aa903edff74b0eda2e229e2923327a5a41016a527a2cd76ab355ff27c5c5a9f6",
+    "outputs": [
+      {
+        "slot_id": "slot-result",
+        "path": "result.json",
+        "revision": 1,
+        "sha256": "c9a4b2b3ad44952c6e9bf3087f8f97cc6ad2b285ff2bdb97e304652a7468171d",
+        "byte_length": 36
+      },
+      {
+        "slot_id": "slot-execution",
+        "path": "execution.json",
+        "revision": 1,
+        "sha256": "08c9937e9ae3a62eb1db0b9c3c113fc6c330dba3752db3f5d7ee9180a4048ce8",
+        "byte_length": 29
+      }
+    ],
+    "output_payloads": {
+      "result.json": "{\"byte_fixture\":\"zażółć 🧠\"}\r\n",
+      "execution.json": "{\"byte_fixture\":\"execution\"}\n"
+    }
+  },
+  "planned_deterministic_cases": [
+    {
+      "id": "CEP-D01",
+      "name": "normal-seven",
+      "input": "seven ordered milestones",
+      "expected": "completed",
+      "status": "designed_not_run"
+    },
+    {
+      "id": "CEP-D02",
+      "name": "empty-interrupted-prefix",
+      "input": "interrupt before Orientation",
+      "expected": "interrupted",
+      "status": "designed_not_run"
+    },
+    {
+      "id": "CEP-D03",
+      "name": "skipped-stage",
+      "input": "Orientation then Investigation",
+      "expected": "transition_invalid",
+      "status": "designed_not_run"
+    },
+    {
+      "id": "CEP-D04",
+      "name": "out-of-order",
+      "input": "Evaluation before Execution",
+      "expected": "transition_invalid",
+      "status": "designed_not_run"
+    },
+    {
+      "id": "CEP-D05",
+      "name": "intent-required",
+      "input": "context/source read before commitment",
+      "expected": "intent_invalid",
+      "status": "designed_not_run"
+    },
+    {
+      "id": "CEP-D06",
+      "name": "silent-criteria-edit",
+      "input": "change criterion under same intent ID/revision",
+      "expected": "intent_invalid",
+      "status": "designed_not_run"
+    },
+    {
+      "id": "CEP-D07",
+      "name": "superseding-intent",
+      "input": "Investigation then new intent with reason",
+      "expected": "invalidate prior dependent receipts; continue Investigation",
+      "status": "designed_not_run"
+    },
+    {
+      "id": "CEP-D08",
+      "name": "dependent-evaluation",
+      "input": "return from Evaluation, reuse old verdict",
+      "expected": "intent_invalid",
+      "status": "designed_not_run"
+    },
+    {
+      "id": "CEP-D09",
+      "name": "intent-cap",
+      "input": "supersede beyond finite limit",
+      "expected": "budget_exceeded",
+      "status": "designed_not_run"
+    },
+    {
+      "id": "CEP-D10",
+      "name": "round-cap",
+      "input": "repeat Investigation beyond limit",
+      "expected": "budget_exceeded",
+      "status": "designed_not_run"
+    },
+    {
+      "id": "CEP-D11",
+      "name": "same-retry",
+      "input": "same request ID/expected revision/payload after lost ack",
+      "expected": "same durable receipt",
+      "status": "designed_not_run"
+    },
+    {
+      "id": "CEP-D12",
+      "name": "changed-retry",
+      "input": "same request ID with altered whitespace/payload",
+      "expected": "idempotency_conflict",
+      "status": "designed_not_run"
+    },
+    {
+      "id": "CEP-D13",
+      "name": "competing-workers",
+      "input": "two writes at same expected revision",
+      "expected": "one acceptance; one revision_conflict",
+      "status": "designed_not_run"
+    },
+    {
+      "id": "CEP-D14",
+      "name": "wrong-attempt",
+      "input": "old attempt writes new episode",
+      "expected": "binding_mismatch",
+      "status": "designed_not_run"
+    },
+    {
+      "id": "CEP-D15",
+      "name": "stale-task",
+      "input": "new task revision supersedes work",
+      "expected": "work_inactive",
+      "status": "designed_not_run"
+    },
+    {
+      "id": "CEP-D16",
+      "name": "stale-guidance",
+      "input": "bound guidance differs from current authority",
+      "expected": "stale_guidance; retain prefix",
+      "status": "designed_not_run"
+    },
+    {
+      "id": "CEP-D17",
+      "name": "stale-snapshot",
+      "input": "CEP snapshot becomes stale",
+      "expected": "stale_snapshot; retain prefix",
+      "status": "designed_not_run"
+    },
+    {
+      "id": "CEP-D18",
+      "name": "cancel-prefix",
+      "input": "cancel after Investigation",
+      "expected": "interrupted without later stages",
+      "status": "designed_not_run"
+    },
+    {
+      "id": "CEP-D19",
+      "name": "budget-prefix",
+      "input": "budget expires after Execution",
+      "expected": "interrupted without fabricated Evaluation",
+      "status": "designed_not_run"
+    },
+    {
+      "id": "CEP-D20",
+      "name": "required-memory",
+      "input": "required memory unavailable",
+      "expected": "memory_unavailable",
+      "status": "designed_not_run"
+    },
+    {
+      "id": "CEP-D21",
+      "name": "optional-memory",
+      "input": "optional reflective memory unavailable",
+      "expected": "coverage warning; bounded continuation",
+      "status": "designed_not_run"
+    },
+    {
+      "id": "CEP-D22",
+      "name": "empty-memory",
+      "input": "available graph empty",
+      "expected": "valid; no invented claim/lesson",
+      "status": "designed_not_run"
+    },
+    {
+      "id": "CEP-D23",
+      "name": "forged-receipt",
+      "input": "shape-valid executor receipt not in trusted store",
+      "expected": "reference_invalid",
+      "status": "designed_not_run"
+    },
+    {
+      "id": "CEP-D24",
+      "name": "forged-lesson",
+      "input": "undelivered candidate ID",
+      "expected": "reference_invalid",
+      "status": "designed_not_run"
+    },
+    {
+      "id": "CEP-D25",
+      "name": "read-only-candidate",
+      "input": "shape-valid report contains candidate in read_only",
+      "expected": "unauthorized",
+      "status": "designed_not_run"
+    },
+    {
+      "id": "CEP-D26",
+      "name": "episode-as-claim",
+      "input": "episode ID used in learning v1 support",
+      "expected": "reference_invalid",
+      "status": "designed_not_run"
+    },
+    {
+      "id": "CEP-D27",
+      "name": "processed-report",
+      "input": "explicitly ingest/process report; deliver active claims",
+      "expected": "only delivered active claims permitted",
+      "status": "designed_not_run"
+    },
+    {
+      "id": "CEP-D28",
+      "name": "unsupported-required",
+      "input": "host lacks required CEP",
+      "expected": "unsupported_cep before assignment",
+      "status": "designed_not_run"
+    },
+    {
+      "id": "CEP-D29",
+      "name": "optional-no-permission",
+      "input": "optional CEP unavailable, no authorized fallback",
+      "expected": "downgrade_not_authorized",
+      "status": "designed_not_run"
+    },
+    {
+      "id": "CEP-D30",
+      "name": "changed-output",
+      "input": "result upload changes after validation",
+      "expected": "output_binding_mismatch; revalidate",
+      "status": "designed_not_run"
+    },
+    {
+      "id": "CEP-D31",
+      "name": "final-retry",
+      "input": "retry committed submission with identical digest",
+      "expected": "same final receipt",
+      "status": "designed_not_run"
+    },
+    {
+      "id": "CEP-D32",
+      "name": "learning-failure",
+      "input": "valid result but separate learning publication rejected",
+      "expected": "answer retained; learning rejected",
+      "status": "designed_not_run"
+    },
+    {
+      "id": "CEP-D33",
+      "name": "restore-closure",
+      "input": "settled runtime export omits referenced CEP record",
+      "expected": "checkpoint rejected",
+      "status": "designed_not_run"
+    },
+    {
+      "id": "CEP-D34",
+      "name": "restore-owner",
+      "input": "complete restore under retained identity",
+      "expected": "no old active assignment/publication authority",
+      "status": "designed_not_run"
+    },
+    {
+      "id": "CEP-D35",
+      "name": "rejection-budget",
+      "input": "distinct rejected requests repeat until cap",
+      "expected": "budget_exceeded; counters durable",
+      "status": "designed_not_run"
+    },
+    {
+      "id": "CEP-D36",
+      "name": "renew-no-reset",
+      "input": "renew lease after accepted/superseded events",
+      "expected": "all cumulative counters preserved",
+      "status": "designed_not_run"
+    },
+    {
+      "id": "CEP-D37",
+      "name": "interrupted-round-accounting",
+      "input": "open a base round and interrupt before Investigation acceptance",
+      "expected": "both base and CEP round budgets remain charged",
+      "status": "designed_not_run"
+    },
+    {
+      "id": "CEP-D38",
+      "name": "elapsed-after-downtime",
+      "input": "recover after more than the maximum elapsed budget",
+      "expected": "status retains actual elapsed time above limit; no new work",
+      "status": "designed_not_run"
+    }
+  ],
+  "fault_boundaries": [
+    "before milestone persistence",
+    "after persistence before acknowledgement",
+    "after acknowledgement before next inference",
+    "after upload before validation",
+    "after validation before submission",
+    "after authoritative completion before projection",
+    "before separate learning publication",
+    "after learning publication before projection"
+  ]
+}

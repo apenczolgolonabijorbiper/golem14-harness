@@ -1987,7 +1987,7 @@
         "tools/portability/scenarios.test.mjs"
       ],
       "reference_digest": "bcd782f0968d2b6e778c0d0ded97cd021740520f7d04d8c58d35d625b107f14c",
-      "spec_digest": "17ddf3795820a8a35555507106ab8733acd576859c2d3cf6fc7c7113b2567982",
+      "spec_digest": "0e837455266b74e4b30dcdaffb63d7434fb88f00faeff479bf30fb140ce48ea5",
       "fixture_digest": "5728552e70c4451aab2854aeae56c7d48c54e53651c5d5f39625c748cad6a839"
     },
     {
@@ -2076,7 +2076,7 @@
         "tools/portability/scenarios.test.mjs"
       ],
       "reference_digest": "bcd782f0968d2b6e778c0d0ded97cd021740520f7d04d8c58d35d625b107f14c",
-      "spec_digest": "17ddf3795820a8a35555507106ab8733acd576859c2d3cf6fc7c7113b2567982",
+      "spec_digest": "0e837455266b74e4b30dcdaffb63d7434fb88f00faeff479bf30fb140ce48ea5",
       "fixture_digest": "5728552e70c4451aab2854aeae56c7d48c54e53651c5d5f39625c748cad6a839"
     },
     {
@@ -2165,7 +2165,7 @@
         "tools/portability/scenarios.test.mjs"
       ],
       "reference_digest": "bcd782f0968d2b6e778c0d0ded97cd021740520f7d04d8c58d35d625b107f14c",
-      "spec_digest": "17ddf3795820a8a35555507106ab8733acd576859c2d3cf6fc7c7113b2567982",
+      "spec_digest": "0e837455266b74e4b30dcdaffb63d7434fb88f00faeff479bf30fb140ce48ea5",
       "fixture_digest": "5728552e70c4451aab2854aeae56c7d48c54e53651c5d5f39625c748cad6a839"
     },
     {
@@ -2254,7 +2254,7 @@
         "tools/portability/scenarios.test.mjs"
       ],
       "reference_digest": "bcd782f0968d2b6e778c0d0ded97cd021740520f7d04d8c58d35d625b107f14c",
-      "spec_digest": "17ddf3795820a8a35555507106ab8733acd576859c2d3cf6fc7c7113b2567982",
+      "spec_digest": "0e837455266b74e4b30dcdaffb63d7434fb88f00faeff479bf30fb140ce48ea5",
       "fixture_digest": "5728552e70c4451aab2854aeae56c7d48c54e53651c5d5f39625c748cad6a839"
     },
     {
@@ -2343,7 +2343,7 @@
         "tools/portability/scenarios.test.mjs"
       ],
       "reference_digest": "bcd782f0968d2b6e778c0d0ded97cd021740520f7d04d8c58d35d625b107f14c",
-      "spec_digest": "17ddf3795820a8a35555507106ab8733acd576859c2d3cf6fc7c7113b2567982",
+      "spec_digest": "0e837455266b74e4b30dcdaffb63d7434fb88f00faeff479bf30fb140ce48ea5",
       "fixture_digest": "5728552e70c4451aab2854aeae56c7d48c54e53651c5d5f39625c748cad6a839"
     },
     {
@@ -2432,7 +2432,7 @@
         "tools/portability/scenarios.test.mjs"
       ],
       "reference_digest": "bcd782f0968d2b6e778c0d0ded97cd021740520f7d04d8c58d35d625b107f14c",
-      "spec_digest": "17ddf3795820a8a35555507106ab8733acd576859c2d3cf6fc7c7113b2567982",
+      "spec_digest": "0e837455266b74e4b30dcdaffb63d7434fb88f00faeff479bf30fb140ce48ea5",
       "fixture_digest": "5728552e70c4451aab2854aeae56c7d48c54e53651c5d5f39625c748cad6a839"
     },
     {
@@ -2521,7 +2521,7 @@
         "tools/portability/scenarios.test.mjs"
       ],
       "reference_digest": "bcd782f0968d2b6e778c0d0ded97cd021740520f7d04d8c58d35d625b107f14c",
-      "spec_digest": "17ddf3795820a8a35555507106ab8733acd576859c2d3cf6fc7c7113b2567982",
+      "spec_digest": "0e837455266b74e4b30dcdaffb63d7434fb88f00faeff479bf30fb140ce48ea5",
       "fixture_digest": "5728552e70c4451aab2854aeae56c7d48c54e53651c5d5f39625c748cad6a839"
     },
     {
@@ -2610,7 +2610,7 @@
         "tools/portability/scenarios.test.mjs"
       ],
       "reference_digest": "bcd782f0968d2b6e778c0d0ded97cd021740520f7d04d8c58d35d625b107f14c",
-      "spec_digest": "17ddf3795820a8a35555507106ab8733acd576859c2d3cf6fc7c7113b2567982",
+      "spec_digest": "0e837455266b74e4b30dcdaffb63d7434fb88f00faeff479bf30fb140ce48ea5",
       "fixture_digest": "5728552e70c4451aab2854aeae56c7d48c54e53651c5d5f39625c748cad6a839"
     },
     {
@@ -2699,7 +2699,7 @@
         "tools/portability/scenarios.test.mjs"
       ],
       "reference_digest": "bcd782f0968d2b6e778c0d0ded97cd021740520f7d04d8c58d35d625b107f14c",
-      "spec_digest": "17ddf3795820a8a35555507106ab8733acd576859c2d3cf6fc7c7113b2567982",
+      "spec_digest": "0e837455266b74e4b30dcdaffb63d7434fb88f00faeff479bf30fb140ce48ea5",
       "fixture_digest": "5728552e70c4451aab2854aeae56c7d48c54e53651c5d5f39625c748cad6a839"
     },
     {
@@ -2788,7 +2788,7 @@
         "tools/portability/scenarios.test.mjs"
       ],
       "reference_digest": "bcd782f0968d2b6e778c0d0ded97cd021740520f7d04d8c58d35d625b107f14c",
-      "spec_digest": "17ddf3795820a8a35555507106ab8733acd576859c2d3cf6fc7c7113b2567982",
+      "spec_digest": "0e837455266b74e4b30dcdaffb63d7434fb88f00faeff479bf30fb140ce48ea5",
       "fixture_digest": "5728552e70c4451aab2854aeae56c7d48c54e53651c5d5f39625c748cad6a839"
     },
     {
@@ -4567,7 +4567,7 @@
         "tools/portability/scenarios.test.mjs"
       ],
       "reference_digest": "03b31f75e0ea0f1bbfaa83f4aa67cb9c3b6ac3d1eab7e38d1e7ecc06509a655f",
-      "spec_digest": "1d401bb2527ccd75102e911fca70c5d14664ef2a5dddc7c58581a5805486900f",
+      "spec_digest": "bdf0b6c08cffe82a3778b475a4841a22e6b0af251bba0118431cf424dd5498b3",
       "fixture_digest": "5728552e70c4451aab2854aeae56c7d48c54e53651c5d5f39625c748cad6a839"
     },
     {
@@ -4654,7 +4654,7 @@
         "tools/portability/scenarios.test.mjs"
       ],
       "reference_digest": "03b31f75e0ea0f1bbfaa83f4aa67cb9c3b6ac3d1eab7e38d1e7ecc06509a655f",
-      "spec_digest": "1d401bb2527ccd75102e911fca70c5d14664ef2a5dddc7c58581a5805486900f",
+      "spec_digest": "bdf0b6c08cffe82a3778b475a4841a22e6b0af251bba0118431cf424dd5498b3",
       "fixture_digest": "5728552e70c4451aab2854aeae56c7d48c54e53651c5d5f39625c748cad6a839"
     },
     {
@@ -4740,7 +4740,7 @@
         "tools/portability/scenarios.test.mjs"
       ],
       "reference_digest": "03b31f75e0ea0f1bbfaa83f4aa67cb9c3b6ac3d1eab7e38d1e7ecc06509a655f",
-      "spec_digest": "1d401bb2527ccd75102e911fca70c5d14664ef2a5dddc7c58581a5805486900f",
+      "spec_digest": "bdf0b6c08cffe82a3778b475a4841a22e6b0af251bba0118431cf424dd5498b3",
       "fixture_digest": "5728552e70c4451aab2854aeae56c7d48c54e53651c5d5f39625c748cad6a839"
     },
     {
@@ -4826,7 +4826,7 @@
         "tools/portability/scenarios.test.mjs"
       ],
       "reference_digest": "03b31f75e0ea0f1bbfaa83f4aa67cb9c3b6ac3d1eab7e38d1e7ecc06509a655f",
-      "spec_digest": "1d401bb2527ccd75102e911fca70c5d14664ef2a5dddc7c58581a5805486900f",
+      "spec_digest": "bdf0b6c08cffe82a3778b475a4841a22e6b0af251bba0118431cf424dd5498b3",
       "fixture_digest": "5728552e70c4451aab2854aeae56c7d48c54e53651c5d5f39625c748cad6a839"
     },
     {
@@ -4912,7 +4912,7 @@
         "tools/portability/scenarios.test.mjs"
       ],
       "reference_digest": "03b31f75e0ea0f1bbfaa83f4aa67cb9c3b6ac3d1eab7e38d1e7ecc06509a655f",
-      "spec_digest": "1d401bb2527ccd75102e911fca70c5d14664ef2a5dddc7c58581a5805486900f",
+      "spec_digest": "bdf0b6c08cffe82a3778b475a4841a22e6b0af251bba0118431cf424dd5498b3",
       "fixture_digest": "5728552e70c4451aab2854aeae56c7d48c54e53651c5d5f39625c748cad6a839"
     },
     {
@@ -4998,7 +4998,7 @@
         "tools/portability/scenarios.test.mjs"
       ],
       "reference_digest": "03b31f75e0ea0f1bbfaa83f4aa67cb9c3b6ac3d1eab7e38d1e7ecc06509a655f",
-      "spec_digest": "1d401bb2527ccd75102e911fca70c5d14664ef2a5dddc7c58581a5805486900f",
+      "spec_digest": "bdf0b6c08cffe82a3778b475a4841a22e6b0af251bba0118431cf424dd5498b3",
       "fixture_digest": "5728552e70c4451aab2854aeae56c7d48c54e53651c5d5f39625c748cad6a839"
     },
     {
@@ -5065,7 +5065,7 @@
         "tools/portability/scenarios.test.mjs"
       ],
       "reference_digest": "692f470a3285b1b10ba8b217d248ee7dad35969d95fe45e355ed0b2dbe342c1a",
-      "spec_digest": "0185fee9d87db68173f3c88a405d811287ac06ab2fa3ef91759638632cd84368",
+      "spec_digest": "15da55771e520b713894eefbf822f458d41b9c583b2d72326f1617aff91260f9",
       "fixture_digest": "5728552e70c4451aab2854aeae56c7d48c54e53651c5d5f39625c748cad6a839"
     },
     {
@@ -5131,7 +5131,7 @@
         "tools/portability/scenarios.test.mjs"
       ],
       "reference_digest": "692f470a3285b1b10ba8b217d248ee7dad35969d95fe45e355ed0b2dbe342c1a",
-      "spec_digest": "0185fee9d87db68173f3c88a405d811287ac06ab2fa3ef91759638632cd84368",
+      "spec_digest": "15da55771e520b713894eefbf822f458d41b9c583b2d72326f1617aff91260f9",
       "fixture_digest": "5728552e70c4451aab2854aeae56c7d48c54e53651c5d5f39625c748cad6a839"
     },
     {
@@ -5198,7 +5198,7 @@
         "tools/portability/scenarios.test.mjs"
       ],
       "reference_digest": "692f470a3285b1b10ba8b217d248ee7dad35969d95fe45e355ed0b2dbe342c1a",
-      "spec_digest": "0185fee9d87db68173f3c88a405d811287ac06ab2fa3ef91759638632cd84368",
+      "spec_digest": "15da55771e520b713894eefbf822f458d41b9c583b2d72326f1617aff91260f9",
       "fixture_digest": "5728552e70c4451aab2854aeae56c7d48c54e53651c5d5f39625c748cad6a839"
     },
     {
@@ -5264,7 +5264,7 @@
         "tools/portability/scenarios.test.mjs"
       ],
       "reference_digest": "692f470a3285b1b10ba8b217d248ee7dad35969d95fe45e355ed0b2dbe342c1a",
-      "spec_digest": "0185fee9d87db68173f3c88a405d811287ac06ab2fa3ef91759638632cd84368",
+      "spec_digest": "15da55771e520b713894eefbf822f458d41b9c583b2d72326f1617aff91260f9",
       "fixture_digest": "5728552e70c4451aab2854aeae56c7d48c54e53651c5d5f39625c748cad6a839"
     },
     {
@@ -5351,7 +5351,7 @@
         "tools/portability/scenarios.test.mjs"
       ],
       "reference_digest": "93b932cf6927a1526bff07923f732adea5b6faa6cd9af09813091bdb026de7f8",
-      "spec_digest": "17ddf3795820a8a35555507106ab8733acd576859c2d3cf6fc7c7113b2567982",
+      "spec_digest": "0e837455266b74e4b30dcdaffb63d7434fb88f00faeff479bf30fb140ce48ea5",
       "fixture_digest": "5728552e70c4451aab2854aeae56c7d48c54e53651c5d5f39625c748cad6a839"
     },
     {
@@ -5720,7 +5720,7 @@
     "docs/APPLICATION_SOURCES.md": "12e1a8d67b1dee4a76aa3c4a1681f512c5330fd1a367e5ba3fa941949fa52ede",
     "docs/CANDIDATE_MERGE.md": "9570d757a7d8f7f62ff3e66299ada4731a07b9d140fa353dd36021e25b77e63d",
     "docs/COGNITIVE_CONFORMANCE.md": "7eae8c196a18c0a190cc1cb0375e48a1975e89ebe4a7cc53b3f801949352339c",
-    "docs/COGNITIVE_TASKS.md": "3d1708337af0cf74290764591efc97e6542df7d2c44336f8f8b81dc3ca1c5918",
+    "docs/COGNITIVE_TASKS.md": "7ea08e0c40015a7b4e0c8f1ecf805cfda2f774991fd32d4f0b089d522560bfd6",
     "docs/INSTANCE_LAYOUT.md": "74c778803761da4de70b24115febdc9a9893819dc2d428b8b74e6017ff5c03bd",
     "docs/INTAKE_PROVENANCE.md": "7e5df8e55343536ff09975f02d81342cf7619a52f1d93f664a195ca4cc262dc9",
     "docs/MEMORY_MODEL.md": "c53b5056f6c6a4964d86e10a831083c6b35cb0d0fa21141b913a6f001f2504c2",
@@ -5729,7 +5729,7 @@
     "docs/PERFORMANCE.md": "d3876a090b700f454476bf4f4fec492ad30ab38ee839829ef53dfe3c8094f295",
     "docs/PROCESSED_TRANSFER.md": "9263cdef863ec9d02dfedd991739f0efa18f5683923f1d4ac2451953ed36c024",
     "docs/PROCESSING.md": "16f1f49fd7622800ca908b0c21fd087d9aaf514b2950689a06de7931fce218d6",
-    "integration/COGNITIVE_TASK.sudo.md": "a42a8cbfcedbcf451c49493d474bab8274ea98fe40b9d5fb33b1eb9adf9e1245",
+    "integration/COGNITIVE_TASK.sudo.md": "c1e7227c702bbe89d20726858f15a5b4198f557df1895695bf6abe898fef88b0",
     "integration/SETUP.profile.md": "f2d8d8a7cc1f6bde4016df99ca2435ce2c5d9a38b4a7f302ac01c6cfb8717aa0",
     "portability/CONFORMANCE.md": "b97d72f15ff312bf1dd8b5f864f0d49b83855787ae9d7637b1e22b35190edb70",
     "portability/GENERATE.sudo.md": "ce163ab38f80c05eda55868f99c336d3ac28b60a60e12e75cfbbb018116e9c36",
@@ -5765,7 +5765,7 @@
     "portability/schemas/implementation.schema.json": "9e79c31c6b8e3e183efb60538124e473ec07f94a74615c5e9450bbc19f7a7f6d",
     "portability/schemas/manifest.schema.json": "c0fed8e422e39974cacb97bf47b973900a8ba4ac463d1c861b48985f0d1231ca",
     "portability/specs/CANDIDATE.sudo.md": "b104ada46a69ab03ca6a5db4dd288e948588a1ff197d4bf874cd3c5df8a3008e",
-    "portability/specs/COGNITION.sudo.md": "0be4e1ae7d7af1e1efcd154813f5a2a0db087e974349a5eac2cc0088afbca968",
+    "portability/specs/COGNITION.sudo.md": "201ffab2904ee57a169912f277af31109a51d2cac70121421066b977972cbab0",
     "portability/specs/COMMON.sudo.md": "7fefef6238d9b4f887a79502e671ceaa70d9118795307439bc8bee83f1dacf4d",
     "portability/specs/INIT_INDEX.sudo.md": "c38c46fc7498bbe8947058ff46b95b9ae04545521519a6e5444a57977221e6f9",
     "portability/specs/MEMORY.sudo.md": "6eb0f112e4542bece539fcd01a3f3e0eae3cd9ba432a113788fba2ca1e2cb35a",
@@ -5779,7 +5779,29 @@
     "schemas/cognitive-task.schema.json": "d09c6f7c19402c5e441c78bf65e959d047a5bae99fcb3b04cec93604c201b8dd",
     "schemas/hypotheses.schema.json": "9cd01f4c86247d7f9273f9a93c15653bb7dc081f783514589944835c5cf2b753",
     "schemas/memory-graph.schema.json": "722a5997ef844971195923301ce6bacf075f6d2d5a557413160ddbfcc5cfc000",
-    "schemas/processed-transfer.schema.json": "0041ae900b1cc652e0e1972984b593732e89eee5c428beb9251d2393b5bff6e1"
+    "schemas/processed-transfer.schema.json": "0041ae900b1cc652e0e1972984b593732e89eee5c428beb9251d2393b5bff6e1",
+    "docs/COGNITIVE_EXECUTION.md": "3ad3edce9ce1270f8befab100e32ccadb582d32ade8abe8f19aeb7be27e294a1",
+    "docs/adr/0001-cognitive-execution.md": "2986891e3212a2c79f5f956c481b7066fb2f3d55d8c0691cff87e45017e41bbf",
+    "cognition/cep/CONSTITUTION.sudo.md": "17232cb1ac877b906a9425d17e717647036ce80c918141610f4d1516e2e5f20f",
+    "cognition/cep/README.md": "ceea83098ffb2073ebea3729de88ae8c909b6c1e697d54c949ade293fc725416",
+    "cognition/cep/FOUNDATIONS.md": "09469786d94787d8ae28de2c611151c757919709edcdd845171b85f15fa5e713",
+    "cognition/cep/EXECUTION.sudo.md": "935c7da8be74449a54880e661280bbf0330d23296061a2bc036301f716efda70",
+    "cognition/cep/transitions.json": "f6563d1c12400eae653ef72d891e664728ff629e98db2bf995150dac752a6b1b",
+    "cognition/cep/FIXTURES.md": "6d994320e80ea86a1d1dd107202c10e81623a6ecb3afeceac4732c23eb1d86ca",
+    "cognition/cep/contract.test.mjs": "e3a195665d84604490ccb74488752d1e8f349b5f63b2926f728430f89d59d635",
+    "cognition/cep/fixtures.json": "5d35d7c5f6b716ead9f74cc3c31581f2b947510048f5699345a03924cb0f1377",
+    "schemas/cep-common.schema.json": "5d80e18a3c81e1c44690d1a7009de8aad2852f079db94c6f96025f962d93782e",
+    "schemas/cep-descriptor.schema.json": "786e098fd75954f620264eb26753ffedeae774a190fb053e2be333b6d1ede289",
+    "schemas/cep-receipt.schema.json": "ac616a7315be37f295e2913665c64dafa2227925e4e2c497b23d0e8b46fdfb5c",
+    "schemas/cep-request.schema.json": "9bb8dd4fdcc7ca90cc407012f99fabf4a259f8965b528fbf04ce6ddfeb209ada",
+    "schemas/cep-status.schema.json": "ee46d7ace76361b24bd04d285067d2efdb086fc142e6bda00f1c3f4633d85fac",
+    "schemas/cep-negotiation.schema.json": "0ddb1b16b0bca69921769616c82474f791c3bfe4dd5a7b8d65ec01cf9a9c24a2",
+    "schemas/cep-report.schema.json": "222d29ce66b99213cbe29000c76672db05429678fab1373a5cdd53340075d8f4",
+    "schemas/cep-milestone.schema.json": "8cebd0be085e268b1835994b2d6a1e4d077a40783e2369258bad7b4980cd8c10",
+    "schemas/cep-orientation.schema.json": "c7be1926b25a31ab2188465ab191e1b395931cd10521101936e5025b6da1dea0",
+    "schemas/cep-candidate.schema.json": "15811fbe78f5cf4658ca64de0a3a932ab5e17b07a39165542c1c9579afd5fe28",
+    "schemas/cep-intent.schema.json": "14623a82a0a43ab7d98bb5d6c1af8a22b451fb5c5317ccf59702507c457d9445",
+    "cognition/cep/contract.json": "949882496d542c333af10a0becf7f2e3fad78108cda7587c2ab4fe4442523a0b"
   },
   "required_checks": [
     "tools/portability/check-parity.py",

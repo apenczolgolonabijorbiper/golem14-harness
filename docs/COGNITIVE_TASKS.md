@@ -200,3 +200,11 @@ validators must not be used for this additive format. This changes no source or
 graph schema and requires no migration/reset of supported memory.
 
 See COGNITIVE_CONFORMANCE.md for vendor tests and honest model-evaluation coverage.
+
+## Separately specified CEP extension
+
+[CEP 1.0.0](COGNITIVE_EXECUTION.md) defines a proposed negotiated execution
+descriptor, seven accepted milestones and execution.json. It is not advertised
+or runnable in this base implementation. Task/context/result/learning v1 schemas
+and operations remain unchanged; unsupported required CEP refuses before work.
+See [ADR 0001](adr/0001-cognitive-execution.md) for traceability and follow-up scope.

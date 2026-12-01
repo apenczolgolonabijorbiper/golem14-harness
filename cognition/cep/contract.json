@@ -1,0 +1,92 @@
+{
+  "contract_version": "1.0.0",
+  "capability": "cognitive-execution-v1",
+  "status": "specified_not_implemented",
+  "issue": 102,
+  "date": "2026-12-01",
+  "files": {
+    "cognition/cep/CONSTITUTION.sudo.md": "17232cb1ac877b906a9425d17e717647036ce80c918141610f4d1516e2e5f20f",
+    "cognition/cep/EXECUTION.sudo.md": "935c7da8be74449a54880e661280bbf0330d23296061a2bc036301f716efda70",
+    "cognition/cep/FIXTURES.md": "6d994320e80ea86a1d1dd107202c10e81623a6ecb3afeceac4732c23eb1d86ca",
+    "cognition/cep/FOUNDATIONS.md": "09469786d94787d8ae28de2c611151c757919709edcdd845171b85f15fa5e713",
+    "cognition/cep/README.md": "ceea83098ffb2073ebea3729de88ae8c909b6c1e697d54c949ade293fc725416",
+    "cognition/cep/contract.test.mjs": "e3a195665d84604490ccb74488752d1e8f349b5f63b2926f728430f89d59d635",
+    "cognition/cep/fixtures.json": "5d35d7c5f6b716ead9f74cc3c31581f2b947510048f5699345a03924cb0f1377",
+    "cognition/cep/transitions.json": "f6563d1c12400eae653ef72d891e664728ff629e98db2bf995150dac752a6b1b",
+    "docs/COGNITIVE_EXECUTION.md": "3ad3edce9ce1270f8befab100e32ccadb582d32ade8abe8f19aeb7be27e294a1",
+    "docs/adr/0001-cognitive-execution.md": "2986891e3212a2c79f5f956c481b7066fb2f3d55d8c0691cff87e45017e41bbf",
+    "integration/COGNITIVE_TASK.sudo.md": "c1e7227c702bbe89d20726858f15a5b4198f557df1895695bf6abe898fef88b0",
+    "portability/specs/COGNITION.sudo.md": "201ffab2904ee57a169912f277af31109a51d2cac70121421066b977972cbab0",
+    "schemas/cep-candidate.schema.json": "15811fbe78f5cf4658ca64de0a3a932ab5e17b07a39165542c1c9579afd5fe28",
+    "schemas/cep-common.schema.json": "5d80e18a3c81e1c44690d1a7009de8aad2852f079db94c6f96025f962d93782e",
+    "schemas/cep-descriptor.schema.json": "786e098fd75954f620264eb26753ffedeae774a190fb053e2be333b6d1ede289",
+    "schemas/cep-intent.schema.json": "14623a82a0a43ab7d98bb5d6c1af8a22b451fb5c5317ccf59702507c457d9445",
+    "schemas/cep-milestone.schema.json": "8cebd0be085e268b1835994b2d6a1e4d077a40783e2369258bad7b4980cd8c10",
+    "schemas/cep-negotiation.schema.json": "0ddb1b16b0bca69921769616c82474f791c3bfe4dd5a7b8d65ec01cf9a9c24a2",
+    "schemas/cep-orientation.schema.json": "c7be1926b25a31ab2188465ab191e1b395931cd10521101936e5025b6da1dea0",
+    "schemas/cep-receipt.schema.json": "ac616a7315be37f295e2913665c64dafa2227925e4e2c497b23d0e8b46fdfb5c",
+    "schemas/cep-report.schema.json": "222d29ce66b99213cbe29000c76672db05429678fab1373a5cdd53340075d8f4",
+    "schemas/cep-request.schema.json": "9bb8dd4fdcc7ca90cc407012f99fabf4a259f8965b528fbf04ce6ddfeb209ada",
+    "schemas/cep-status.schema.json": "ee46d7ace76361b24bd04d285067d2efdb086fc142e6bda00f1c3f4633d85fac"
+  },
+  "base_schema_sha256": {
+    "schemas/cognitive-task.schema.json": "d09c6f7c19402c5e441c78bf65e959d047a5bae99fcb3b04cec93604c201b8dd",
+    "schemas/cognitive-context.schema.json": "56fafd43510b4d832b576036913db8a5f1773e00ddc5d35e2f643888fedc551b",
+    "schemas/cognitive-result.schema.json": "1f6afd74a3764d883aea9b87dfe1d7bf7c9f02e9e74fc852f15e9bdd5e25dc03",
+    "schemas/cognitive-learning.schema.json": "44d0f376bcdc6ba88bee09c377b1a87065509365c1c9f25e8593bd7a3c6c5079"
+  },
+  "reviewed_sources": [
+    {
+      "repository": "apenczolgolonabijorbiper/golem14-harness",
+      "commit": "0c9d855d3e7682fb3ce7d6270f57fb28f3cf3f8c",
+      "basis": "source contract inspection; not release qualification",
+      "files": {
+        "server/cognitive-task.mjs": "9ffcb901a7770924c8b56d879037bc5529eb6e5843763e7e32b76b0fbac6808e",
+        "server/cognitive-reference.mjs": "b9e2552c891fa33563e20c446a63714c55c99286f048f173b8926c77f29c5d33",
+        "schemas/cognitive-task.schema.json": "d09c6f7c19402c5e441c78bf65e959d047a5bae99fcb3b04cec93604c201b8dd",
+        "schemas/cognitive-context.schema.json": "56fafd43510b4d832b576036913db8a5f1773e00ddc5d35e2f643888fedc551b",
+        "schemas/cognitive-result.schema.json": "1f6afd74a3764d883aea9b87dfe1d7bf7c9f02e9e74fc852f15e9bdd5e25dc03",
+        "schemas/cognitive-learning.schema.json": "44d0f376bcdc6ba88bee09c377b1a87065509365c1c9f25e8593bd7a3c6c5079"
+      }
+    },
+    {
+      "repository": "apenczolgolonabijorbiper/chelm-host",
+      "commit": "d72d71e0b73af885e11171bb52f9e9445885878b",
+      "basis": "source contract inspection; not release qualification",
+      "files": {
+        "lib/cognitive.mjs": "de6656005be18b003edccdfac19cd138dea39d9e4560c6503a27e8d867e5266a",
+        "lib/work-artifacts.mjs": "f7386f81efd618c524c0cb4623fa9247c97dc15c23dc41b18cb1fa0f98a10c81",
+        "lib/checkpoint-format.mjs": "206f98ee1bef8949f8c94d52fc3366eaa784417a9bf4ccbf590ecc99a3d0c746",
+        "lib/checkpoint.mjs": "a722ae6763f7f444a825bcfbb00fdb2fd9b7f837b73e87613783cc0c731a4fba"
+      }
+    },
+    {
+      "repository": "apenczolgolonabijorbiper/shem-cognizer",
+      "commit": "71ecc43ee7345ca1b8033d781354e33603b3ecc7",
+      "basis": "source contract inspection; not release qualification",
+      "files": {
+        "src/driver.mjs": "2c012716546aea58ccdedde3585e5223da0a2052bafa4b71ca1f527d16db7d8e",
+        "schemas/step.schema.json": "02bfa79e77b9da385296577a9bc5616b4bf03e6ea110cbc7a666985dea3008f7",
+        "compatibility.json": "6a462a2e9c2a702b358b8494254fab2c1de0dece57ec2b7c2c538cb0f1f07daf",
+        "src/host.mjs": "ececcf908ca1d2770d0070a120d928b57a7e349a8493f124351396f78db37a4b"
+      }
+    }
+  ],
+  "implementation_followups": {
+    "harness": [
+      103,
+      104,
+      105,
+      106,
+      107
+    ],
+    "chelm-host": [
+      78,
+      79
+    ],
+    "shem-cognizer": [
+      22
+    ]
+  },
+  "assurance": "shape/byte design checks only; stage enforcement, inference, semantic usefulness and package qualification pending"
+}

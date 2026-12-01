@@ -1,0 +1,971 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://golem14.invalid/schemas/cep-milestone.schema.json",
+  "title": "CEP 1.0.0 milestone",
+  "anyOf": [
+    {
+      "type": "object",
+      "properties": {
+        "protocol_version": {
+          "const": 1
+        },
+        "scope": {
+          "$ref": "cep-common.schema.json#/$defs/scope"
+        },
+        "milestone_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "stage": {
+          "const": "Orientation"
+        },
+        "disposition": {
+          "const": "performed"
+        },
+        "summary": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 4000
+        },
+        "prior_receipt": {
+          "anyOf": [
+            {
+              "$ref": "cep-common.schema.json#/$defs/reference"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "intent_revision": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 8
+        },
+        "inputs": {
+          "$ref": "cep-common.schema.json#/$defs/references"
+        },
+        "details": {
+          "type": "object",
+          "properties": {
+            "orientation": {
+              "$ref": "cep-common.schema.json#/$defs/reference"
+            },
+            "gaps": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 4000
+              },
+              "maxItems": 32,
+              "minItems": 0,
+              "uniqueItems": true
+            }
+          },
+          "required": [
+            "orientation",
+            "gaps"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "protocol_version",
+        "scope",
+        "milestone_id",
+        "stage",
+        "disposition",
+        "summary",
+        "prior_receipt",
+        "intent_revision",
+        "inputs",
+        "details"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "protocol_version": {
+          "const": 1
+        },
+        "scope": {
+          "$ref": "cep-common.schema.json#/$defs/scope"
+        },
+        "milestone_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "stage": {
+          "const": "IntentFormation"
+        },
+        "disposition": {
+          "const": "performed"
+        },
+        "summary": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 4000
+        },
+        "prior_receipt": {
+          "anyOf": [
+            {
+              "$ref": "cep-common.schema.json#/$defs/reference"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "intent_revision": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 8
+        },
+        "inputs": {
+          "$ref": "cep-common.schema.json#/$defs/references"
+        },
+        "details": {
+          "type": "object",
+          "properties": {
+            "intent": {
+              "type": "object",
+              "properties": {
+                "protocol_version": {
+                  "const": 1
+                },
+                "scope": {
+                  "$ref": "cep-common.schema.json#/$defs/scope"
+                },
+                "intent_id": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 200
+                },
+                "intent_revision": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 8
+                },
+                "supersedes": {
+                  "anyOf": [
+                    {
+                      "$ref": "cep-common.schema.json#/$defs/reference"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "change_reason": {
+                  "anyOf": [
+                    {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 4000
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "original_message_ids": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 200
+                  },
+                  "maxItems": 32,
+                  "minItems": 1,
+                  "uniqueItems": true
+                },
+                "objective": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 4000
+                },
+                "expected_fulfillment": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 4000
+                },
+                "criteria": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "cep-common.schema.json#/$defs/criterion"
+                  },
+                  "maxItems": 32,
+                  "minItems": 1,
+                  "uniqueItems": true
+                },
+                "uncertainty": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 4000
+                  },
+                  "maxItems": 32,
+                  "minItems": 0,
+                  "uniqueItems": true
+                }
+              },
+              "required": [
+                "protocol_version",
+                "scope",
+                "intent_id",
+                "intent_revision",
+                "supersedes",
+                "change_reason",
+                "original_message_ids",
+                "objective",
+                "expected_fulfillment",
+                "criteria",
+                "uncertainty"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "intent"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "protocol_version",
+        "scope",
+        "milestone_id",
+        "stage",
+        "disposition",
+        "summary",
+        "prior_receipt",
+        "intent_revision",
+        "inputs",
+        "details"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "protocol_version": {
+          "const": 1
+        },
+        "scope": {
+          "$ref": "cep-common.schema.json#/$defs/scope"
+        },
+        "milestone_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "stage": {
+          "const": "Investigation"
+        },
+        "disposition": {
+          "const": "performed"
+        },
+        "summary": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 4000
+        },
+        "prior_receipt": {
+          "anyOf": [
+            {
+              "$ref": "cep-common.schema.json#/$defs/reference"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "intent_revision": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 8
+        },
+        "inputs": {
+          "$ref": "cep-common.schema.json#/$defs/references"
+        },
+        "details": {
+          "type": "object",
+          "properties": {
+            "round": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 32
+            },
+            "findings": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 4000
+              },
+              "maxItems": 64,
+              "minItems": 0,
+              "uniqueItems": true
+            },
+            "evidence": {
+              "$ref": "cep-common.schema.json#/$defs/references"
+            },
+            "contradictions": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 4000
+              },
+              "maxItems": 32,
+              "minItems": 0,
+              "uniqueItems": true
+            },
+            "uncertainty": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 4000
+              },
+              "maxItems": 32,
+              "minItems": 0,
+              "uniqueItems": true
+            },
+            "coverage": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 4000
+            }
+          },
+          "required": [
+            "round",
+            "findings",
+            "evidence",
+            "contradictions",
+            "uncertainty",
+            "coverage"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "protocol_version",
+        "scope",
+        "milestone_id",
+        "stage",
+        "disposition",
+        "summary",
+        "prior_receipt",
+        "intent_revision",
+        "inputs",
+        "details"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "protocol_version": {
+          "const": 1
+        },
+        "scope": {
+          "$ref": "cep-common.schema.json#/$defs/scope"
+        },
+        "milestone_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "stage": {
+          "const": "Execution"
+        },
+        "disposition": {
+          "const": "performed"
+        },
+        "summary": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 4000
+        },
+        "prior_receipt": {
+          "anyOf": [
+            {
+              "$ref": "cep-common.schema.json#/$defs/reference"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "intent_revision": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 8
+        },
+        "inputs": {
+          "$ref": "cep-common.schema.json#/$defs/references"
+        },
+        "details": {
+          "type": "object",
+          "properties": {
+            "result_findings": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 200
+              },
+              "maxItems": 128,
+              "minItems": 0,
+              "uniqueItems": true
+            },
+            "impediments": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 4000
+              },
+              "maxItems": 32,
+              "minItems": 0,
+              "uniqueItems": true
+            },
+            "action_receipts": {
+              "type": "array",
+              "maxItems": 0
+            }
+          },
+          "required": [
+            "result_findings",
+            "impediments",
+            "action_receipts"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "protocol_version",
+        "scope",
+        "milestone_id",
+        "stage",
+        "disposition",
+        "summary",
+        "prior_receipt",
+        "intent_revision",
+        "inputs",
+        "details"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "protocol_version": {
+          "const": 1
+        },
+        "scope": {
+          "$ref": "cep-common.schema.json#/$defs/scope"
+        },
+        "milestone_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "stage": {
+          "const": "Execution"
+        },
+        "disposition": {
+          "const": "not_applicable"
+        },
+        "summary": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 4000
+        },
+        "prior_receipt": {
+          "anyOf": [
+            {
+              "$ref": "cep-common.schema.json#/$defs/reference"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "intent_revision": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 8
+        },
+        "inputs": {
+          "$ref": "cep-common.schema.json#/$defs/references"
+        },
+        "details": {
+          "type": "object",
+          "properties": {
+            "reason": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 4000
+            }
+          },
+          "required": [
+            "reason"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "protocol_version",
+        "scope",
+        "milestone_id",
+        "stage",
+        "disposition",
+        "summary",
+        "prior_receipt",
+        "intent_revision",
+        "inputs",
+        "details"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "protocol_version": {
+          "const": 1
+        },
+        "scope": {
+          "$ref": "cep-common.schema.json#/$defs/scope"
+        },
+        "milestone_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "stage": {
+          "const": "Evaluation"
+        },
+        "disposition": {
+          "const": "performed"
+        },
+        "summary": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 4000
+        },
+        "prior_receipt": {
+          "anyOf": [
+            {
+              "$ref": "cep-common.schema.json#/$defs/reference"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "intent_revision": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 8
+        },
+        "inputs": {
+          "$ref": "cep-common.schema.json#/$defs/references"
+        },
+        "details": {
+          "type": "object",
+          "properties": {
+            "assessments": {
+              "type": "array",
+              "items": {
+                "$ref": "cep-common.schema.json#/$defs/assessment"
+              },
+              "maxItems": 32,
+              "minItems": 1,
+              "uniqueItems": true
+            },
+            "fulfillment": {
+              "enum": [
+                "fulfilled",
+                "partial",
+                "unfulfilled",
+                "unknown"
+              ]
+            },
+            "uncertainty": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 4000
+              },
+              "maxItems": 32,
+              "minItems": 0,
+              "uniqueItems": true
+            }
+          },
+          "required": [
+            "assessments",
+            "fulfillment",
+            "uncertainty"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "protocol_version",
+        "scope",
+        "milestone_id",
+        "stage",
+        "disposition",
+        "summary",
+        "prior_receipt",
+        "intent_revision",
+        "inputs",
+        "details"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "protocol_version": {
+          "const": 1
+        },
+        "scope": {
+          "$ref": "cep-common.schema.json#/$defs/scope"
+        },
+        "milestone_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "stage": {
+          "const": "Reflection"
+        },
+        "disposition": {
+          "const": "performed"
+        },
+        "summary": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 4000
+        },
+        "prior_receipt": {
+          "anyOf": [
+            {
+              "$ref": "cep-common.schema.json#/$defs/reference"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "intent_revision": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 8
+        },
+        "inputs": {
+          "$ref": "cep-common.schema.json#/$defs/references"
+        },
+        "details": {
+          "type": "object",
+          "properties": {
+            "method": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 4000
+            },
+            "limitations": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 4000
+              },
+              "maxItems": 32,
+              "minItems": 0,
+              "uniqueItems": true
+            },
+            "lessons": {
+              "type": "array",
+              "items": {
+                "$ref": "cep-common.schema.json#/$defs/lesson_use"
+              },
+              "maxItems": 64,
+              "minItems": 0,
+              "uniqueItems": true
+            },
+            "follow_ups": {
+              "type": "array",
+              "items": {
+                "$ref": "cep-common.schema.json#/$defs/follow_up"
+              },
+              "maxItems": 32,
+              "minItems": 0,
+              "uniqueItems": true
+            }
+          },
+          "required": [
+            "method",
+            "limitations",
+            "lessons",
+            "follow_ups"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "protocol_version",
+        "scope",
+        "milestone_id",
+        "stage",
+        "disposition",
+        "summary",
+        "prior_receipt",
+        "intent_revision",
+        "inputs",
+        "details"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "protocol_version": {
+          "const": 1
+        },
+        "scope": {
+          "$ref": "cep-common.schema.json#/$defs/scope"
+        },
+        "milestone_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "stage": {
+          "const": "Consolidation"
+        },
+        "disposition": {
+          "const": "performed"
+        },
+        "summary": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 4000
+        },
+        "prior_receipt": {
+          "anyOf": [
+            {
+              "$ref": "cep-common.schema.json#/$defs/reference"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "intent_revision": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 8
+        },
+        "inputs": {
+          "$ref": "cep-common.schema.json#/$defs/references"
+        },
+        "details": {
+          "type": "object",
+          "properties": {
+            "candidate_ids": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 200
+              },
+              "maxItems": 32,
+              "minItems": 0,
+              "uniqueItems": true
+            },
+            "learning_sha256": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "pattern": "^[a-f0-9]{64}$"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "candidate_artifacts": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "candidate_id": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 200
+                  },
+                  "sha256": {
+                    "$ref": "cep-common.schema.json#/$defs/hash"
+                  },
+                  "payload_utf8": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 262144
+                  }
+                },
+                "required": [
+                  "candidate_id",
+                  "sha256",
+                  "payload_utf8"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 32,
+              "uniqueItems": true
+            }
+          },
+          "required": [
+            "candidate_ids",
+            "learning_sha256",
+            "candidate_artifacts"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "protocol_version",
+        "scope",
+        "milestone_id",
+        "stage",
+        "disposition",
+        "summary",
+        "prior_receipt",
+        "intent_revision",
+        "inputs",
+        "details"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "protocol_version": {
+          "const": 1
+        },
+        "scope": {
+          "$ref": "cep-common.schema.json#/$defs/scope"
+        },
+        "milestone_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "stage": {
+          "const": "Consolidation"
+        },
+        "disposition": {
+          "const": "not_applicable"
+        },
+        "summary": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 4000
+        },
+        "prior_receipt": {
+          "anyOf": [
+            {
+              "$ref": "cep-common.schema.json#/$defs/reference"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "intent_revision": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 8
+        },
+        "inputs": {
+          "$ref": "cep-common.schema.json#/$defs/references"
+        },
+        "details": {
+          "type": "object",
+          "properties": {
+            "reason": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 4000
+            },
+            "candidate_ids": {
+              "type": "array",
+              "maxItems": 0
+            },
+            "learning_sha256": {
+              "type": "null"
+            },
+            "candidate_artifacts": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "candidate_id": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 200
+                  },
+                  "sha256": {
+                    "$ref": "cep-common.schema.json#/$defs/hash"
+                  },
+                  "payload_utf8": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 262144
+                  }
+                },
+                "required": [
+                  "candidate_id",
+                  "sha256",
+                  "payload_utf8"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 0,
+              "uniqueItems": true
+            }
+          },
+          "required": [
+            "reason",
+            "candidate_ids",
+            "learning_sha256",
+            "candidate_artifacts"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "protocol_version",
+        "scope",
+        "milestone_id",
+        "stage",
+        "disposition",
+        "summary",
+        "prior_receipt",
+        "intent_revision",
+        "inputs",
+        "details"
+      ],
+      "additionalProperties": false
+    }
+  ]
+}

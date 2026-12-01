@@ -20,6 +20,13 @@ class ParityTest(unittest.TestCase):
         for directory in [*P.SOURCE_ROOTS, 'portability', 'schemas', 'docs', 'tools/portability']:
             shutil.copytree(P.ROOT / directory, cls.root / directory, dirs_exist_ok=True,
                             ignore=shutil.ignore_patterns('__pycache__'))
+        # Normative inputs may live outside the historical source directories.
+        manifest = json.loads((P.ROOT / 'portability/manifest.json').read_text(encoding='utf-8'))
+        for name in manifest['contract_files']:
+            target = cls.root / name
+            if not target.exists():
+                target.parent.mkdir(parents=True, exist_ok=True)
+                shutil.copyfile(P.ROOT / name, target)
 
     @classmethod
     def tearDownClass(cls):
@@ -40,7 +47,8 @@ class ParityTest(unittest.TestCase):
     def test_source_spec_and_golden_edits_are_rejected(self):
         for name, diagnostic in [('processor/process.mjs', 'Reference drift'),
                                  ('portability/specs/MEMORY.sudo.md', 'Specification/fixture drift'),
-                                 ('portability/fixtures/cases.json', 'Specification/fixture drift')]:
+                                 ('portability/fixtures/cases.json', 'Specification/fixture drift'),
+                                 ('cognition/cep/CONSTITUTION.sudo.md', 'Specification/fixture drift')]:
             path = self.root / name
             old = path.read_bytes()
             try:

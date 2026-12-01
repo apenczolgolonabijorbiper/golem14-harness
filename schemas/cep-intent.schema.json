@@ -1,0 +1,101 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://golem14.invalid/schemas/cep-intent.schema.json",
+  "title": "CEP 1.0.0 intent",
+  "type": "object",
+  "properties": {
+    "protocol_version": {
+      "const": 1
+    },
+    "scope": {
+      "$ref": "cep-common.schema.json#/$defs/scope"
+    },
+    "intent_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 200
+    },
+    "intent_revision": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 8
+    },
+    "supersedes": {
+      "anyOf": [
+        {
+          "$ref": "cep-common.schema.json#/$defs/reference"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "change_reason": {
+      "anyOf": [
+        {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 4000
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "original_message_ids": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 200
+      },
+      "maxItems": 32,
+      "minItems": 1,
+      "uniqueItems": true
+    },
+    "objective": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 4000
+    },
+    "expected_fulfillment": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 4000
+    },
+    "criteria": {
+      "type": "array",
+      "items": {
+        "$ref": "cep-common.schema.json#/$defs/criterion"
+      },
+      "maxItems": 32,
+      "minItems": 1,
+      "uniqueItems": true
+    },
+    "uncertainty": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 4000
+      },
+      "maxItems": 32,
+      "minItems": 0,
+      "uniqueItems": true
+    }
+  },
+  "required": [
+    "protocol_version",
+    "scope",
+    "intent_id",
+    "intent_revision",
+    "supersedes",
+    "change_reason",
+    "original_message_ids",
+    "objective",
+    "expected_fulfillment",
+    "criteria",
+    "uncertainty"
+  ],
+  "additionalProperties": false
+}

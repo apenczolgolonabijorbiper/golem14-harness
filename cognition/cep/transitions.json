@@ -1,0 +1,101 @@
+{
+  "contract_version": "1.0.0",
+  "initial_revision": 0,
+  "stages": [
+    "Orientation",
+    "IntentFormation",
+    "Investigation",
+    "Execution",
+    "Evaluation",
+    "Reflection",
+    "Consolidation"
+  ],
+  "rows": [
+    {
+      "from": null,
+      "to": [
+        "Orientation"
+      ]
+    },
+    {
+      "from": "Orientation",
+      "to": [
+        "IntentFormation"
+      ]
+    },
+    {
+      "from": "IntentFormation",
+      "to": [
+        "Investigation"
+      ]
+    },
+    {
+      "from": "Investigation",
+      "to": [
+        "Investigation",
+        "Execution",
+        "IntentFormation"
+      ]
+    },
+    {
+      "from": "Execution",
+      "to": [
+        "Evaluation",
+        "IntentFormation"
+      ]
+    },
+    {
+      "from": "Evaluation",
+      "to": [
+        "Reflection",
+        "IntentFormation"
+      ]
+    },
+    {
+      "from": "Reflection",
+      "to": [
+        "Consolidation",
+        "IntentFormation"
+      ]
+    },
+    {
+      "from": "Consolidation",
+      "to": []
+    }
+  ],
+  "not_applicable": {
+    "Execution": "action-free informational task",
+    "Consolidation": "read_only or no authorized useful semantic candidate"
+  },
+  "intent_return_from": [
+    "Investigation",
+    "Execution",
+    "Evaluation",
+    "Reflection"
+  ],
+  "intent_return_requires": [
+    "material_change",
+    "append_superseding_intent",
+    "remaining_intent_budget",
+    "invalidate_prior_intent_dependents"
+  ],
+  "stop_events": [
+    "missing_evidence",
+    "budget",
+    "cancelled",
+    "expired",
+    "stale_authority",
+    "stale_guidance",
+    "stale_snapshot",
+    "memory_unavailable",
+    "refused",
+    "abandoned"
+  ],
+  "terminal_states": [
+    "completed",
+    "interrupted",
+    "abandoned",
+    "refused"
+  ],
+  "normal_form": "all seven current non-invalidated milestones; Execution/Consolidation may carry allowed not_applicable"
+}

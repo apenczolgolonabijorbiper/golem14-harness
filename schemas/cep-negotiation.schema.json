@@ -1,0 +1,63 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://golem14.invalid/schemas/cep-negotiation.schema.json",
+  "title": "CEP 1.0.0 negotiation",
+  "type": "object",
+  "properties": {
+    "protocol_version": {
+      "const": 1
+    },
+    "request_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 200
+    },
+    "requested": {
+      "const": "cognitive-execution-v1"
+    },
+    "requirement": {
+      "enum": [
+        "required",
+        "optional"
+      ]
+    },
+    "allow_base_fallback": {
+      "type": "boolean"
+    },
+    "selected": {
+      "enum": [
+        "cognitive-execution-v1",
+        "base",
+        "refused"
+      ]
+    },
+    "reason": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 4000
+    },
+    "authorization_reference": {
+      "anyOf": [
+        {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        {
+          "type": "null"
+        }
+      ]
+    }
+  },
+  "required": [
+    "protocol_version",
+    "request_id",
+    "requested",
+    "requirement",
+    "allow_base_fallback",
+    "selected",
+    "reason",
+    "authorization_reference"
+  ],
+  "additionalProperties": false
+}

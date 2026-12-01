@@ -1,0 +1,208 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://golem14.invalid/schemas/cep-candidate.schema.json",
+  "title": "CEP 1.0.0 candidate",
+  "type": "object",
+  "properties": {
+    "protocol_version": {
+      "const": 1
+    },
+    "scope": {
+      "$ref": "cep-common.schema.json#/$defs/scope"
+    },
+    "candidate_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 200
+    },
+    "kind": {
+      "enum": [
+        "lesson",
+        "improvement_hypothesis",
+        "experiment"
+      ]
+    },
+    "statement": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 4000
+    },
+    "applicability": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 4000
+      },
+      "maxItems": 32,
+      "minItems": 1,
+      "uniqueItems": true
+    },
+    "exclusions": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 4000
+      },
+      "maxItems": 32,
+      "minItems": 0,
+      "uniqueItems": true
+    },
+    "origin_episodes": {
+      "type": "array",
+      "items": {
+        "$ref": "cep-common.schema.json#/$defs/reference"
+      },
+      "maxItems": 32,
+      "minItems": 1,
+      "uniqueItems": true
+    },
+    "evidence": {
+      "$ref": "cep-common.schema.json#/$defs/references"
+    },
+    "counterevidence": {
+      "$ref": "cep-common.schema.json#/$defs/references"
+    },
+    "uncertainty": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 4000
+      },
+      "maxItems": 32,
+      "minItems": 1,
+      "uniqueItems": true
+    },
+    "verification_needed": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 4000
+      },
+      "maxItems": 32,
+      "minItems": 1,
+      "uniqueItems": true
+    },
+    "supersedes": {
+      "anyOf": [
+        {
+          "$ref": "cep-common.schema.json#/$defs/reference"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "evaluation_references": {
+      "$ref": "cep-common.schema.json#/$defs/references"
+    },
+    "strategy": {
+      "anyOf": [
+        {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 4000
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "experiment": {
+      "anyOf": [
+        {
+          "type": "object",
+          "properties": {
+            "hypothesis": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 4000
+            },
+            "comparison": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 4000
+            },
+            "success_criteria": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 4000
+              },
+              "maxItems": 32,
+              "minItems": 1,
+              "uniqueItems": true
+            },
+            "stop_conditions": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 4000
+              },
+              "maxItems": 32,
+              "minItems": 1,
+              "uniqueItems": true
+            },
+            "budget_reference": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 200
+            }
+          },
+          "required": [
+            "hypothesis",
+            "comparison",
+            "success_criteria",
+            "stop_conditions",
+            "budget_reference"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "learning_proposal_id": {
+      "anyOf": [
+        {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "adoption_state": {
+      "const": "proposed"
+    }
+  },
+  "required": [
+    "protocol_version",
+    "scope",
+    "candidate_id",
+    "kind",
+    "statement",
+    "applicability",
+    "exclusions",
+    "origin_episodes",
+    "evidence",
+    "counterevidence",
+    "uncertainty",
+    "verification_needed",
+    "supersedes",
+    "evaluation_references",
+    "strategy",
+    "experiment",
+    "learning_proposal_id",
+    "adoption_state"
+  ],
+  "additionalProperties": false
+}

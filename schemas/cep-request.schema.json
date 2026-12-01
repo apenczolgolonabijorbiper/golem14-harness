@@ -1,0 +1,70 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://golem14.invalid/schemas/cep-request.schema.json",
+  "title": "CEP 1.0.0 request",
+  "anyOf": [
+    {
+      "type": "object",
+      "properties": {
+        "protocol_version": {
+          "const": 1
+        },
+        "operation": {
+          "const": "cep-status"
+        },
+        "scope": {
+          "$ref": "cep-common.schema.json#/$defs/scope"
+        }
+      },
+      "required": [
+        "protocol_version",
+        "operation",
+        "scope"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "protocol_version": {
+          "const": 1
+        },
+        "operation": {
+          "const": "cep-milestone"
+        },
+        "scope": {
+          "$ref": "cep-common.schema.json#/$defs/scope"
+        },
+        "request_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "expected_revision": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 127
+        },
+        "payload_sha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "payload_utf8": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 1048576
+        }
+      },
+      "required": [
+        "protocol_version",
+        "operation",
+        "scope",
+        "request_id",
+        "expected_revision",
+        "payload_sha256",
+        "payload_utf8"
+      ],
+      "additionalProperties": false
+    }
+  ]
+}
