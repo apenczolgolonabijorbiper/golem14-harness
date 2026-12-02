@@ -15,8 +15,24 @@ import {instancePath} from '../../server/application-profile.mjs';
 import {inspectProcessed} from '../../server/processed-transfer.mjs';
 import {canonical,digest,matches,checkPage,changeIdentity} from '../../server/memory-contract.mjs';
 import {validateTask,validateLearning,validateContext,validateResult} from '../../server/cognitive-task.mjs';
+import {parseCepJson} from '../../server/cep-json.mjs';
+import {checkCepShape,validateCepNegotiation,validateCepMilestone,validateCepCandidate,validateCepReport,validateCepRetention,cepSubmissionDigest} from '../../server/cognitive-execution.mjs';
 const root=resolve(dirname(fileURLToPath(import.meta.url)),'../..');
 export async function execute(operation,input){
+  if(operation.startsWith('cep-')){
+    try{
+      switch(operation){
+        case 'cep-parse':return parseCepJson(input.utf8,input.max_bytes);
+        case 'cep-shape':checkCepShape(input.kind,input.value);return {valid:true};
+        case 'cep-negotiation':validateCepNegotiation(input);return {valid:true};
+        case 'cep-milestone':validateCepMilestone(input.utf8,input.history,input.trusted);return {valid:true};
+        case 'cep-candidate':validateCepCandidate(input.value,input.trusted);return {valid:true};
+        case 'cep-report':validateCepReport(input.utf8,input.history,input.trusted);return {valid:true};
+        case 'cep-retention':validateCepRetention(input);return {valid:true};
+        case 'cep-submission-digest':return {sha256:cepSubmissionDigest(input)};
+      }
+    }catch(error){throw Error(error.code??'invalid_shape');}
+  }
   switch(operation){
     case 'processed-inspect':{const s=await inspectProcessed(input);return {sha256:input.sha256,selected:input.selected,included:s.rows.observations.map(r=>r.id)};}
     case 'parse-source':return parseSource(input.path,input.text);

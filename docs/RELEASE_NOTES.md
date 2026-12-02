@@ -1,5 +1,12 @@
 # Golem XIV Harness 0.16.0
 
+Unreleased CEP-02 implementation: optional strict byte/transition/artifact/binding
+validators, inactive foundational profile, independent volatile acceptance host,
+portable validator goldens and versioned embedded retained-artifact inventory.
+Release packaging runs CEP acceptance on Linux/macOS and extracted Windows ZIPs.
+Base v1 and its 18-case corpus remain unchanged. Production CEP bindings, actual
+inference and semantic/behavioral learning qualification remain separate work.
+
 Unreleased specification addition: CEP-01 contract 1.0.0 defines versioned
 descriptor/orientation/milestone/report/receipt/candidate schemas, stage rules,
 portable prescriptions and fixture design. Capability remains inactive; no

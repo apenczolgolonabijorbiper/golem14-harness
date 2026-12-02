@@ -1,0 +1,52 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://golem14.invalid/schemas/cep-retention.schema.json",
+  "title": "CEP retained artifact inventory 1.0.0",
+  "type": "object",
+  "properties": {
+    "format_version": {
+      "const": 1
+    },
+    "instance_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 200
+    },
+    "records": {
+      "type": "array",
+      "maxItems": 1024,
+      "items": {
+        "type": "object",
+        "properties": {
+          "reference": {
+            "$ref": "cep-common.schema.json#/$defs/reference"
+          },
+          "payload_utf8": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 1048576
+          }
+        },
+        "required": [
+          "reference",
+          "payload_utf8"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "required_references": {
+      "type": "array",
+      "maxItems": 1024,
+      "items": {
+        "$ref": "cep-common.schema.json#/$defs/reference"
+      }
+    }
+  },
+  "required": [
+    "format_version",
+    "instance_id",
+    "records",
+    "required_references"
+  ],
+  "additionalProperties": false
+}

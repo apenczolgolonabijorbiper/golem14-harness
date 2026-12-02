@@ -42,7 +42,7 @@ function strictObjects(schema){
 }
 
 test('CEP contract inventory pins every supplied artifact and strict base schema',()=>{
-  assert.equal(inventory.status,'specified_not_implemented');
+  assert.equal(inventory.status,'validators_implemented_bindings_inactive');
   assert.equal(inventory.contract_version,fixtures.contract_version);
   for(const [p,digest] of Object.entries(inventory.files))assert.equal(hash(read(p)),digest,p);
   for(const [p,digest] of Object.entries(inventory.base_schema_sha256))assert.equal(hash(read(p)),digest,p);
@@ -53,6 +53,9 @@ test('CEP contract inventory pins every supplied artifact and strict base schema
     if(!['contract.json','contract.test.mjs'].includes(p))assert.ok(inventory.files['cognition/cep/'+p],p);
   }
   assert.ok(!cognitiveCapabilities.includes('cognitive-execution-v1'));
+  const profile=json('cognition/cep/profile.json');
+  assert.equal(profile.active_by_default,false);assert.equal(profile.profile_version,'1.0.0');
+  assert.ok(profile.types.includes('CognitiveSystem'));
 });
 
 test('all CEP record shapes have valid synthetic examples; invalid shapes fail closed',()=>{

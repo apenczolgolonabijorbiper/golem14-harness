@@ -1156,6 +1156,16 @@
         },
         "final_receipt": null
       }
+    },
+    {
+      "id": "retention-empty",
+      "schema": "schemas/cep-retention.schema.json",
+      "value": {
+        "format_version": 1,
+        "instance_id": "runtime-1",
+        "records": [],
+        "required_references": []
+      }
     }
   ],
   "invalid_shapes": [
@@ -2102,6 +2112,17 @@
         "payload_utf8": "{\"protocol_version\":1,\"scope\":{\"episode_id\":\"ep-1\",\"task_id\":\"task-1\",\"task_revision\":1,\"work_id\":\"work-1\",\"attempt\":1,\"binding\":{\"instance_id\":\"runtime-1\",\"snapshot_id\":\"snapshot-1\",\"guidance_id\":\"guidance-1\"}},\"milestone_id\":\"milestone-1\",\"stage\":\"Orientation\",\"disposition\":\"performed\",\"summary\":\"Synthetic Orientation schema example; not a host acceptance record.\",\"prior_receipt\":null,\"intent_revision\":0,\"inputs\":[],\"details\":{\"orientation\":{\"kind\":\"orientation\",\"id\":\"orientation-1\",\"sha256\":\"b4b0dcfb61531e94bc44f912b047ca10bfc0e553dc3c1de8f0a98193b97f2ced\"},\"gaps\":[\"Capacity source missing.\"]}}"
       },
       "reason": "revision fencing"
+    },
+    {
+      "id": "retention-legacy",
+      "schema": "schemas/cep-retention.schema.json",
+      "reason": "Old inventories cannot claim CEP closure.",
+      "value": {
+        "format_version": 0,
+        "instance_id": "runtime-1",
+        "records": [],
+        "required_references": []
+      }
     }
   ],
   "byte_vectors": [

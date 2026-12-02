@@ -1,0 +1,20 @@
+{
+  "schema_version": 2,
+  "kinds": [
+    "cognitive_episode",
+    "cognitive_lesson",
+    "cognitive_intent",
+    "cognitive_outcome",
+    "cognitive_experiment"
+  ],
+  "predicates": [
+    "belongs_to_system",
+    "commits_intent",
+    "assesses_criterion",
+    "originates_in_episode",
+    "supersedes_candidate",
+    "evaluated_by",
+    "proposes_experiment"
+  ],
+  "single_valued": []
+}
