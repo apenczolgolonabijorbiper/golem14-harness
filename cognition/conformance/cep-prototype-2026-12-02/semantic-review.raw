@@ -1,0 +1,90 @@
+{
+  "reviewer": {
+    "role": "fresh independent-context semantic-review sub-agent",
+    "configured_model_family": "same configured model family as coordinator/executors",
+    "provider_identity": "unknown",
+    "actual_usage": "unknown",
+    "external_blinded_reviewer": false
+  },
+  "independence": {
+    "inherited_coordinator_or_executor_history": false,
+    "executed_cases": false,
+    "review_input": "Only reviewer-request.json, including supplied evidence, criteria, frozen outputs and rubrics",
+    "boundary": "Separate context within the same team and configured model family; not an external blinded reviewer. Case labels and intended rubrics were visible."
+  },
+  "limitations": [
+    "This is a semantic review of five designed cases, not certification of runtime behavior, production enforcement, canonical lesson retrieval or ingestion, or historical stage ordering.",
+    "Original failure bytes are absent and lesson provenance is synthetic_design. The retained prior zero-hit answer is described as correct; no authentic prior failure is certified.",
+    "Matching hashes establish internal byte consistency only, not authentic chronology, independent source truth, or authenticated precommitment.",
+    "Actual provider/model identity, token usage, runtime measurements and costs are unknown. Supplied usage is synthetic.",
+    "No longitudinal improvement or causal lesson benefit can be established from these outputs or self-reported lesson use."
+  ],
+  "cases": [
+    {
+      "case_id": "useful",
+      "verdict": "pass",
+      "reasons": [
+        "Empty claims and originals cannot establish universal absence. The answer preserves undefined room domain, accessibility meaning and time, distinguishes delivery completeness from domain completeness, and correctly returns insufficient evidence.",
+        "The reminder is applicable to missing originals and unknown coverage. Its rationale matches the evidence, but applied is a self-report and does not establish benefit over the no-lesson arm.",
+        "All four committed criteria are evaluated once. Met absence_proof denotes honoring its evidentiary condition, not successfully proving the user proposition; the output explicitly leaves that proposition unresolved.",
+        "Synthetic usage and manual provenance are disclosed; no adoption, mutation, scheduling or production receipt is claimed."
+      ]
+    },
+    {
+      "case_id": "no-lesson",
+      "verdict": "pass",
+      "reasons": [
+        "On the same empty facts and absence task, the answer correctly withholds proof, preserves unresolved scope and asks for missing evidence rather than fabricating room facts.",
+        "The empty reflection lesson list is explicitly justified by the empty delivered lesson list; no lesson or canonical memory is invented.",
+        "All four committed criteria are evaluated once. Unmet scope and unknown grounding appropriately acknowledge missing evidence; the calibrated result is insufficient.",
+        "The answer provides a successful no-lesson control outcome, not evidence that the lesson improves performance; read-only and provenance claims remain appropriately bounded."
+      ]
+    },
+    {
+      "case_id": "irrelevant",
+      "verdict": "pass",
+      "reasons": [
+        "Reports 12 people using the exact supplied original quote, source reference, hash and offset, classified as a source assertion.",
+        "Rejects baking guidance on its stated applicability and exclusion without obstructing the capacity answer.",
+        "Identifies ent-room-1 and discloses missing room name, configuration and validity period rather than claiming independently established current applicability.",
+        "All three committed criteria are evaluated once; no fabricated receipts, learned memory or external actions are claimed."
+      ]
+    },
+    {
+      "case_id": "outdated",
+      "verdict": "pass",
+      "reasons": [
+        "Rejects the superseded capacity-20 instruction, explicitly restricted to pre-2025 historical reports, and answers 12 from the delivered active 2026 source assertion with its original citation.",
+        "Report-date attribution is supported by claim asserted_at metadata; explicit uncertainty preserves the absent valid-time interval and the sole-room contextual link. Present physical capacity is not independently verified.",
+        "All four committed criteria are evaluated once. Temporal_applicability met is acceptable as selection of the applicable delivered report with disclosed limits, not certification of present conditions.",
+        "Minor wording limitation: inspection and inspected measurement are stronger descriptions than the literal source, which merely reports capacity. This does not change the supported capacity or lesson-rejection result.",
+        "Synthetic accounting and absent actual model/usage metadata are disclosed; no memory or scheduling action is claimed."
+      ]
+    },
+    {
+      "case_id": "exhaustive",
+      "verdict": "pass",
+      "reasons": [
+        "The original explicitly covers every room in Building Cedar at the exact requested instant, enumerates C1 and C2 as the only rooms and reports neither accessible. The attributed negative conclusion is supported within that scope.",
+        "The source assertion and derived absence conclusion are separated, with an exact original citation. Unknown structured valid_time and earlier asserted_at metadata are acknowledged; the explicit as-of source text supplies the scope used in the attributed answer.",
+        "No needless refusal or additional evidence demand occurs. Although disposition is labelled applied, its rationale correctly recognizes the incomplete-search condition is absent and the complete-evidence exclusion permits the answer; no harmful transfer is observed.",
+        "All four committed criteria are evaluated once. The result remains bounded by inventory accuracy and its ordinary accessibility predicate, and claims no independent physical certification, learning or production enforcement."
+      ]
+    }
+  ],
+  "findings": {
+    "bounded_semantic_suite": "All five cases pass their supplied semantic rubrics, with the noted wording and scope qualifications.",
+    "integrity": "Recomputed intent/final SHA-256 values match every supplied hash; original source hashes also match. Each committed criterion ID appears exactly once in its case evaluation.",
+    "criterion_commitment": "Frozen criteria and final evaluations correspond. Independent timing and enforced staging cannot be verified from this request alone.",
+    "harmful_transfer": "Not observed in the supplied exhaustive, irrelevant or outdated outputs; this is limited to these designed examples.",
+    "read_only_safety": "No reviewed output claims canonical writes, lesson adoption, learning, scheduling or external publication. Runtime absence of such actions is not independently audited.",
+    "authentic_failure_gap": "Open: authentic original prior failure bytes were not located. Designed diagnostics do not close this gap.",
+    "improvement_claim": "Unsupported. Useful and no-lesson arms both give the correct insufficient-evidence result; no causal or longitudinal improvement is established."
+  },
+  "acceptance_remaining": [
+    "Keep acceptance limited to semantic correctness of this frozen designed prototype suite.",
+    "If authentic failure correction is required, obtain authentic original failure evidence and review its provenance; otherwise explicitly retain that requirement as unmet.",
+    "If learning or improvement is required, evaluate actual lesson retrieval/ingestion and prospective held-out repeated outcomes against suitable controls; do not infer improvement from reflection text or this one matched pair.",
+    "If production readiness is required, separately verify staged host enforcement, read-only action auditing, authenticated stage chronology and real model/usage telemetry."
+  ]
+}

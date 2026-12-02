@@ -1,2 +1,4 @@
 # Source/specification byte hashes must survive Windows checkout unchanged.
 * text=auto eol=lf
+# Frozen experiment artifacts retain exact original bytes, including line endings.
+cognition/conformance/cep-prototype-2026-12-02/** -text

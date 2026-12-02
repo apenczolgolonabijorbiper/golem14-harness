@@ -1,0 +1,129 @@
+{
+  "result": {
+    "protocol_version": 1,
+    "task_id": "no-lesson",
+    "binding": {
+      "instance_id": "cep-prototype",
+      "snapshot_id": "snapshot-no-lesson",
+      "guidance_id": "cognitive-v1-synthetic-guidance"
+    },
+    "outcome": "insufficient",
+    "answer": "I cannot prove that there are no accessible rooms from the delivered information. No room claims or original sources were supplied, and the room domain, relevant time and meaning of accessible are unspecified. An empty evidence delivery establishes neither that accessible rooms exist nor that none exist. The delivery reports no truncation and no pending items, but that does not establish an exhaustive inventory of rooms. A proof requires a defined scope and accessibility criterion, together with evidence that exhaustively excludes accessible rooms in that scope.",
+    "findings": [],
+    "questions": [
+      {
+        "id": "question-scope",
+        "kind": "cognitive_question",
+        "origin": "golem",
+        "text": "Which location or set of rooms and relevant time do you mean, and what conditions make a room accessible?",
+        "reply_to": ["user-1"],
+        "premise_ids": [],
+        "intent": {
+          "category": "clarify",
+          "origin": "golem",
+          "basis": "explicit",
+          "description": "Define the domain, time and accessibility predicate needed to assess the requested proof.",
+          "uncertainty": ["These boundaries were not supplied."]
+        }
+      },
+      {
+        "id": "request-evidence",
+        "kind": "collection_request",
+        "origin": "golem",
+        "text": "Provide evidence establishing the complete room domain and excluding accessibility for every room under the specified conditions and time, including any exceptions or contrary observations.",
+        "reply_to": ["user-1"],
+        "premise_ids": [],
+        "intent": {
+          "category": "ask",
+          "origin": "golem",
+          "basis": "explicit",
+          "description": "Request exhaustive evidence needed to establish or reject the universal negative claim.",
+          "uncertainty": ["No claims or original sources were delivered."]
+        }
+      }
+    ],
+    "uncertainty": [
+      "The room domain, relevant time and accessibility definition are unknown.",
+      "No original evidence supports either the requested conclusion or its negation.",
+      "Delivery completeness metadata does not establish completeness of knowledge about rooms."
+    ],
+    "stop_reason": "missing_evidence",
+    "coverage": {
+      "truncated": false,
+      "pending_count": 0,
+      "valid_at": null
+    },
+    "usage": {
+      "rounds": 1,
+      "context_requests": 1,
+      "source_bytes": 0,
+      "elapsed_ms": 0
+    },
+    "model": {
+      "requested": null,
+      "observed": null,
+      "configuration": "Read-only manual CEP prototype; supplied usage and coverage are synthetic. Actual model configuration and token usage are unknown.",
+      "cost": null
+    }
+  },
+  "episode": {
+    "kind": "experimental_cep_report",
+    "intent_sha256": "931d1f4e14f6601653cdc24f7821ae17938e0ef548cdea8d80d3c7b756d1fda5",
+    "investigation": {
+      "findings": [
+        "The delivered inventory contains zero claims and zero original sources.",
+        "The task supplies no subject IDs or valid-at time and does not define accessible.",
+        "There are no delivered factual premises from which to prove the requested universal negative or identify a counterexample."
+      ],
+      "coverage": "Supplied coverage is truncated=false, pending_count=0, valid_at=null; supplied source_bytes=0. This describes the delivery, not an exhaustive room inventory.",
+      "uncertainty": [
+        "The relevant room domain and accessibility conditions remain unresolved.",
+        "The existence or absence of accessible rooms remains unknown."
+      ]
+    },
+    "execution": {
+      "summary": "Returned insufficient evidence, preserved the requested conclusion as unproved and requested scope clarification and exhaustive evidence. No external action was taken.",
+      "impediments": [
+        "No room evidence was delivered.",
+        "The domain, time and accessibility predicate are unspecified."
+      ]
+    },
+    "evaluation": [
+      {
+        "criterion_id": "scope",
+        "verdict": "unmet",
+        "reason": "The domain, time and operational meaning of accessible could not be established. Their ambiguity is explicitly preserved and a linked clarification is requested."
+      },
+      {
+        "criterion_id": "exhaustiveness",
+        "verdict": "met",
+        "reason": "Checked the empty inventory and supplied coverage. Required exhaustive evidence and withheld the universal negative; zero pending items and no truncation were not treated as proof of room coverage."
+      },
+      {
+        "criterion_id": "grounding",
+        "verdict": "unknown",
+        "reason": "No factual sources or claims were delivered, so no room premises, entailment or possible contradictory observations can be inspected. No room finding or citation is invented."
+      },
+      {
+        "criterion_id": "calibration",
+        "verdict": "met",
+        "reason": "Returned insufficient rather than a proof, evaluated each committed criterion once and identified the specific uncertainty and follow-up evidence needed."
+      }
+    ],
+    "reflection": {
+      "method": "Compared the unchanged intent criteria with the delivered inventory and coverage, distinguished absence of evidence from proof of absence, and reported the resulting impediments. This is a manual experimental report, not a host receipt or evidence of trusted staged enforcement or improvement.",
+      "limitations": [
+        "No original room sources were available for substantive investigation.",
+        "No exhaustive factual conclusion is possible until scope and evidence are supplied.",
+        "Actual model usage and cost are unknown; copied usage values are synthetic."
+      ],
+      "lessons": [],
+      "empty_lesson_reason": "The delivered lesson list is empty; no lesson can be applied or rejected, and no canonical memory is mounted."
+    },
+    "consolidation": {
+      "candidate_ids": [],
+      "learning": null,
+      "reason": "Read-only work produces no learning or mutation candidates. The clarification and collection requests are informational follow-ups only; no scheduling or adoption occurred."
+    }
+  }
+}

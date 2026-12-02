@@ -105,7 +105,8 @@ def release_entries():
     entries = {name: (ROOT / name).read_bytes() for name in FILES}
     # Ship the complete portable contract and its verifier; hashes cover every
     # normative input and the checks run again from the extracted package.
-    for directory in ['portability', 'tools/portability', 'cognition/cep']:
+    for directory in ['portability', 'tools/portability', 'cognition/cep',
+                      'cognition/conformance/cep-prototype-2026-12-02']:
         for path in sorted((ROOT / directory).rglob('*')):
             if path.is_file() and '__pycache__' not in path.parts:
                 entries[path.relative_to(ROOT).as_posix()] = path.read_bytes()
@@ -149,7 +150,7 @@ def build(output):
         subprocess.run(['node', '--test', 'tools/portability/scenarios.test.mjs'], cwd=stage, check=True,
                        env={**os.environ, 'GOLEM_PYTHON': os.environ.get('GOLEM_PYTHON', sys.executable)})
         subprocess.run(['node', '--test', 'processor/indexer.test.mjs', 'server/memory-core.test.mjs', 'server/cognitive-task.test.mjs',
-                        'server/cognitive-evaluation.test.mjs', 'cognition/cep/contract.test.mjs', 'cognition/cep/runtime.test.mjs', 'server/application-source.test.mjs', 'server/processed-transfer.test.mjs',
+                        'server/cognitive-evaluation.test.mjs', 'cognition/cep/contract.test.mjs', 'cognition/cep/runtime.test.mjs', 'cognition/cep/prototype.test.mjs', 'server/application-source.test.mjs', 'server/processed-transfer.test.mjs',
                         'server/profile-inspection.test.mjs',
                         'server/software-development-template.test.mjs',
                         'server/purpose-guidance.test.mjs',

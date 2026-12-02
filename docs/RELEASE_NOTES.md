@@ -1,5 +1,11 @@
 # Golem XIV Harness 0.16.0
 
+Unreleased CEP-03 prototype tooling retains five fresh configured-agent cases,
+pre-source intent commitments, original output bytes, separate semantic review
+and applicability/budget findings. Experimental reports stay outside strict v1;
+no canonical memory or consuming runtime is changed. Authentic prior failure
+provenance and authorized intake remain pending; no improvement is claimed.
+
 Unreleased CEP-02 implementation: optional strict byte/transition/artifact/binding
 validators, inactive foundational profile, independent volatile acceptance host,
 portable validator goldens and versioned embedded retained-artifact inventory.

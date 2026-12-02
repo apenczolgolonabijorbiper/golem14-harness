@@ -24,3 +24,9 @@ behavior and JSONL operation mappings. None registers production operations.
 `profile.json`, `PROFILE.md` and `vocabulary.json` form an inactive foundational
 profile. Select and hash it explicitly alongside the application's own guidance.
 The strict validators enforce relationships independently of advisory vocabulary.
+
+The [CEP-03 prototype](PROTOTYPE.md) retains five fresh configured-agent cases,
+frozen intent/source delivery and a separate semantic review. These are manual
+experimental reports, without production stage enforcement or a claim of learned
+improvement. Authentic prior failure provenance and canonical lesson intake remain
+open acceptance items.

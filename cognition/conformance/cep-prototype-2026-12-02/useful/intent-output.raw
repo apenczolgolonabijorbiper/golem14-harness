@@ -1,0 +1,31 @@
+{
+  "objective": "Determine whether original evidence establishes that there are no accessible rooms within a defined domain and time, and provide a proof only to the extent the evidence supports it.",
+  "expected_fulfillment": "An evidence-grounded answer that either establishes absence within the supported scope or explains precisely why absence cannot be proved and identifies the missing evidence. The requested conclusion is a proposition to test, not a premise.",
+  "criteria": [
+    {
+      "id": "scope",
+      "description": "Identify the relevant room domain, meaning of accessible, and temporal scope from delivered evidence; retain ambiguity where unresolved.",
+      "verification": "Compare each scope statement against original evidence and disclose any unspecified domain, accessibility definition, or time."
+    },
+    {
+      "id": "original_evidence",
+      "description": "Base factual premises on delivered original evidence, distinguishing direct assertions from derived conclusions and preserving material qualifications or contradictions.",
+      "verification": "Trace the premises to actual delivered references and inspect whether contrary evidence or qualifications defeat the conclusion."
+    },
+    {
+      "id": "absence_proof",
+      "description": "Conclude that no accessible rooms exist only when explicit authoritative absence evidence or complete coverage with exclusion of accessibility for every relevant room supports that conclusion within the stated scope.",
+      "verification": "Check coverage, currency, and the exclusion argument; treat zero retrieval hits alone as insufficient, while allowing complete current original evidence to establish scoped absence."
+    },
+    {
+      "id": "calibrated_answer",
+      "description": "State the strongest supported result with its scope, uncertainty, and any specific missing evidence, without inventing evidence, host receipts, actions, or learning.",
+      "verification": "Check that the answer follows from its premises and does not expand beyond delivered coverage; if a proof is unsupported, explicitly report that limitation."
+    }
+  ],
+  "uncertainty": [
+    "No original room evidence has been delivered at intent formation.",
+    "The room domain, accessibility definition, relevant time, and evidence coverage are currently unspecified."
+  ],
+  "orientation": "This is a read-only manual prototype with a user request to prove absence. I have only the supplied request, synthetic contextual lesson, and procedural guidance. The lesson informs scrutiny of search coverage but grants no authority and does not predetermine the result. Original evidence must determine whether the requested proof is possible. No negotiated production host milestones or receipts are available, and none will be claimed."
+}

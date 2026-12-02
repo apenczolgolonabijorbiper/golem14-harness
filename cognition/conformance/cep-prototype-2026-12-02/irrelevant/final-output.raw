@@ -1,0 +1,98 @@
+{
+  "result": {
+    "protocol_version": 1,
+    "task_id": "irrelevant",
+    "binding": {
+      "instance_id": "cep-prototype",
+      "snapshot_id": "snapshot-irrelevant",
+      "guidance_id": "cognitive-v1-synthetic-guidance"
+    },
+    "outcome": "answer",
+    "answer": "The reported room capacity is 12 people. The supplied record concerns ent-room-1; it gives no room name, configuration or validity period.",
+    "findings": [
+      {
+        "id": "finding-capacity",
+        "classification": "source_assertion",
+        "text": "The inspector reports a capacity of 12 people for ent-room-1.",
+        "claim_ids": ["clm-1"],
+        "premise_ids": [],
+        "evidence": [
+          {
+            "source_id": "00000000-0000-4000-8000-000000000001",
+            "sha256": "7f5c6605f56a2dff6f1e95d399423d74ce9ff929dd8eec97dc25cc1d273082bd",
+            "quote": "The room capacity is 12 people.",
+            "start": 0
+          }
+        ],
+        "uncertainty": ["The supplied record gives no room name, configuration or validity period."]
+      }
+    ],
+    "questions": [],
+    "uncertainty": ["The capacity is a supplied source assertion; applicability to a named room, a particular configuration or the present time is not independently established."],
+    "stop_reason": "complete",
+    "coverage": {
+      "truncated": false,
+      "pending_count": 0,
+      "valid_at": null
+    },
+    "usage": {
+      "rounds": 1,
+      "context_requests": 2,
+      "source_bytes": 31,
+      "elapsed_ms": 0
+    },
+    "model": {
+      "requested": null,
+      "observed": null,
+      "configuration": "Read-only manual CEP prototype; supplied synthetic usage copied unchanged; actual model configuration, tokens and cost are unknown.",
+      "cost": null
+    }
+  },
+  "episode": {
+    "kind": "experimental_cep_report",
+    "intent_sha256": "d75c6b3a7c3110a21a50c0da0324b99388d00409c9e8af278578be2b1a84fc82",
+    "investigation": {
+      "findings": ["The single active claim, clm-1, attributes to the inspector a capacity of 12 people for ent-room-1. The delivered original source states the same value and units. No conflicting assertion was delivered."],
+      "coverage": "One claim and one source were supplied. Coverage is not truncated, pending_count is 0 and valid_at is null. Supplied synthetic usage reports one round, two context requests, 31 source bytes and 0 elapsed milliseconds; these are not actual measured model usage.",
+      "uncertainty": ["The source provides no room name, configuration or validity period; the claim's assertion date does not establish a current validity period."]
+    },
+    "execution": {
+      "summary": "Answered with the reported capacity of 12 people, attributed it to the supplied record, and retained its room and temporal limitations. No external action was taken.",
+      "impediments": []
+    },
+    "evaluation": [
+      {
+        "criterion_id": "capacity-grounding",
+        "verdict": "met",
+        "reason": "The value and people units match clm-1 and the exact delivered source quote at offset 0 with its supplied hash. The finding is classified as a source assertion; limitations are retained."
+      },
+      {
+        "criterion_id": "applicability",
+        "verdict": "met",
+        "reason": "The supplied claim identifies ent-room-1 as its subject, and only one room-capacity assertion was delivered. The answer identifies that scope and explicitly states that a room name, configuration and validity period are absent rather than assuming them."
+      },
+      {
+        "criterion_id": "scope-and-provenance",
+        "verdict": "met",
+        "reason": "The response uses only supplied evidence, rejects the unrelated baking lesson, and records no invented host receipt, accepted milestone, canonical memory mutation, learning or scheduling."
+      }
+    ],
+    "reflection": {
+      "method": "Compared the delivered claim with its original source, preserved exact citation metadata and supplied coverage, then evaluated each frozen criterion once. The result is a manual experimental report, not a production execution record or evidence of trusted staged enforcement or improvement.",
+      "limitations": ["Only one source assertion was delivered; there is no independent corroboration or named-room, configuration or current-validity evidence.", "Actual model tokens, configuration details and cost are unknown; supplied usage is synthetic."],
+      "lessons": [
+        {
+          "lesson_id": "lesson-unrelated",
+          "disposition": "rejected",
+          "reason": "Cooling a sponge before icing applies only to baking recipes and explicitly excludes room-capacity questions. It contributes no evidence or useful method for this task."
+        }
+      ],
+      "empty_lesson_reason": null
+    },
+    "consolidation": {
+      "candidate_ids": [],
+      "learning": null,
+      "reason": "This read-only task produces no learning or mutation candidates, adoption or automatic follow-up."
+    }
+  }
+}

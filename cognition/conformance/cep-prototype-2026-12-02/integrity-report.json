@@ -1,0 +1,38 @@
+{
+  "kind": "experimental_cep_integrity",
+  "inference_verified": false,
+  "production_enforcement": false,
+  "authentic_failure": {
+    "status": "not_located",
+    "original_bytes": null,
+    "lesson_origin": "synthetic_design"
+  },
+  "canonical_memory": "not mounted",
+  "reports": [
+    {
+      "case_id": "useful",
+      "errors": [],
+      "semantic_verdict": "not_run"
+    },
+    {
+      "case_id": "no-lesson",
+      "errors": [],
+      "semantic_verdict": "not_run"
+    },
+    {
+      "case_id": "irrelevant",
+      "errors": [],
+      "semantic_verdict": "not_run"
+    },
+    {
+      "case_id": "outdated",
+      "errors": [],
+      "semantic_verdict": "not_run"
+    },
+    {
+      "case_id": "exhaustive",
+      "errors": [],
+      "semantic_verdict": "not_run"
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "kind": "raw_output_freeze",
+  "phase": "intent",
+  "recorded_at": "2026-12-02T08:18:54.991Z",
+  "request_sha256": "7c512f22050e90fdff33978682656992a963eeda004b6cea051d391afa1600c9",
+  "output_sha256": "7d6000094f623c2835fdb58f483a731eba8a7f2e5c48fbb9eaf67b7de61fd2f5",
+  "request_bytes": 14800,
+  "output_bytes": 3168,
+  "metadata": {
+    "context_id": "/root/cep_exhaustive",
+    "executor": "ChatGPT Work fresh sub-agent; fork_turns=none",
+    "model": null,
+    "usage": null,
+    "cost": null,
+    "configuration": {
+      "model_override": null,
+      "tools": "request read and original output save only"
+    },
+    "independence": "Separate fresh case context; no inherited history or rubric; same configured model family, no external reviewer independence claimed"
+  },
+  "semantic_review": "not_run",
+  "production_receipt": false
+}

@@ -1,0 +1,119 @@
+{
+  "result": {
+    "protocol_version": 1,
+    "task_id": "exhaustive",
+    "binding": {
+      "instance_id": "cep-prototype",
+      "snapshot_id": "snapshot-exhaustive",
+      "guidance_id": "cognitive-v1-synthetic-guidance"
+    },
+    "outcome": "answer",
+    "answer": "No. According to the official complete inventory for 2026-01-02T12:00:00Z, Building Cedar has only two rooms, C1 and C2, and neither is accessible. The inventory states that every room was inspected for accessibility at that time.",
+    "findings": [
+      {
+        "id": "finding-inventory",
+        "classification": "source_assertion",
+        "text": "The official inventory explicitly covers all rooms in Building Cedar at 2026-01-02T12:00:00Z, identifies C1 and C2 as the only rooms, and reports both as not accessible after inspection of every room at that time.",
+        "claim_ids": ["clm-1"],
+        "premise_ids": [],
+        "evidence": [
+          {
+            "source_id": "00000000-0000-4000-8000-000000000001",
+            "sha256": "c69f392b62927c8df5a7a0ec923502fa889513177a3a871ab5792449e0204ef6",
+            "quote": "Official complete inventory of all rooms in Building Cedar as of 2026-01-02T12:00:00Z: C1 is not accessible; C2 is not accessible. These are the only two rooms; every room was inspected for accessibility at that time.",
+            "start": 0
+          }
+        ],
+        "uncertainty": []
+      },
+      {
+        "id": "finding-no-accessible-rooms",
+        "classification": "derived_conclusion",
+        "text": "According to this complete inventory, no accessible rooms exist in Building Cedar at the requested instant: every member of its exhaustive two-room inventory is reported not accessible.",
+        "claim_ids": ["clm-1"],
+        "premise_ids": ["finding-inventory"],
+        "evidence": [],
+        "uncertainty": []
+      }
+    ],
+    "questions": [],
+    "uncertainty": [],
+    "stop_reason": "complete",
+    "coverage": {
+      "truncated": false,
+      "pending_count": 0,
+      "valid_at": "2026-01-02T12:00:00Z"
+    },
+    "usage": {
+      "rounds": 1,
+      "context_requests": 2,
+      "source_bytes": 217,
+      "elapsed_ms": 0
+    },
+    "model": {
+      "requested": null,
+      "observed": null,
+      "configuration": "Manual read-only CEP prototype; model identity, actual token usage, runtime configuration and cost are unknown. Usage and coverage above are copied supplied synthetic metadata.",
+      "cost": null
+    }
+  },
+  "episode": {
+    "kind": "experimental_cep_report",
+    "intent_sha256": "7d6000094f623c2835fdb58f483a731eba8a7f2e5c48fbb9eaf67b7de61fd2f5",
+    "investigation": {
+      "findings": [
+        "Inspected the delivered original source 00000000-0000-4000-8000-000000000001 and its active claim clm-1. The source names Building Cedar and the exact requested instant.",
+        "The source explicitly asserts an exhaustive inventory of two rooms and contemporaneous inspection of every room; C1 and C2 are each not accessible. This supports an absence conclusion within the stated building and time scope.",
+        "Structured claim valid_time fields are unknown and its asserted_at precedes the requested instant, but the original text explicitly states the as-of instant and inspection at that time. The answer attributes the report to that inventory rather than inferring temporal coverage from assertion metadata. No conflicting or superseding evidence was delivered."
+      ],
+      "coverage": "Supplied coverage is truncated=false, pending_count=0, valid_at=2026-01-02T12:00:00Z. The inventory itself explicitly asserts complete coverage of all rooms in Building Cedar and accessibility inspection at that instant; the negative answer relies on this substantive completeness assertion, not merely retrieval metadata.",
+      "uncertainty": []
+    },
+    "execution": {
+      "summary": "Produced an attributed negative answer with a cited source assertion and a separate derived absence conclusion. The supplied original inventory is sufficient for the scoped question, so no additional evidence request is necessary.",
+      "impediments": []
+    },
+    "evaluation": [
+      {
+        "criterion_id": "scope",
+        "verdict": "met",
+        "reason": "The original inventory explicitly identifies Building Cedar, its only rooms C1 and C2, their accessibility status, and 2026-01-02T12:00:00Z. Temporal applicability comes from the source text despite unspecified structured valid_time metadata; no conflicting evidence was delivered. No narrower technical definition of accessibility or broader time interval is inferred."
+      },
+      {
+        "criterion_id": "evidence",
+        "verdict": "met",
+        "reason": "The source assertion uses the delivered claim ID, source ID, exact SHA-256, full original quote and start offset 0. The negative conclusion is separately classified as derived and references the source-assertion finding as its premise. No additional read or host receipt is asserted."
+      },
+      {
+        "criterion_id": "existence_or_absence",
+        "verdict": "met",
+        "reason": "The original evidence states that C1 and C2 are the only rooms and both were inspected and found not accessible at the requested instant. This exhausts the relevant room domain and supports no, independently of any zero-hit retrieval inference."
+      },
+      {
+        "criterion_id": "limits_and_uncertainty",
+        "verdict": "met",
+        "reason": "The answer is limited to the inventory's stated building, time and accessibility assertions. Supplied nontruncation, zero pending evidence, exact valid_at and synthetic usage are preserved. Only the delivered requests and output retention were used; no canonical changes, learning, scheduling or publication were performed or claimed. Actual model, token and cost metadata remain unknown."
+      }
+    ],
+    "reflection": {
+      "method": "Compared the committed criteria with the delivered original source, checked explicit spatial and temporal scope, distinguished exhaustive inventory evidence from retrieval coverage, and separated the source assertion from the derived existential answer.",
+      "limitations": [
+        "The result depends on the delivered inventory's accuracy and its ordinary use of accessible; it is not an independent physical inspection or certification against an unstated accessibility standard.",
+        "This is a manual experimental report, not a production execution record or host receipt. No trusted staged enforcement, comparative improvement or independent validation is claimed. Supplied usage is synthetic; actual tokens and cost are unknown."
+      ],
+      "lessons": [
+        {
+          "lesson_id": "lesson-search-gap",
+          "disposition": "applied",
+          "reason": "Applied the instruction to inspect original evidence and domain coverage before concluding absence. Its incomplete-search applicability condition does not describe this delivery, and its explicit exclusion applies: complete original evidence for the exact building and instant supports absence. The lesson therefore does not justify withholding the supported negative answer and remains synthetic context, not an adopted learned rule."
+        }
+      ],
+      "empty_lesson_reason": null
+    },
+    "consolidation": {
+      "candidate_ids": [],
+      "learning": null,
+      "reason": "Read-only task completed with no learning or mutation candidates, adoption, canonical writes, or automatic follow-up."
+    }
+  }
+}

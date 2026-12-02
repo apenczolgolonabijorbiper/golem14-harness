@@ -1,0 +1,26 @@
+{
+  "objective": "Determine the room capacity requested in user-1 from the original evidence when delivered.",
+  "expected_fulfillment": "Provide the supported capacity with any material room, configuration or time qualifications; if the evidence cannot identify a unique applicable capacity, state the gap and ask a focused clarification.",
+  "criteria": [
+    {
+      "id": "capacity-grounding",
+      "description": "Ground the capacity and its units in delivered original evidence, distinguishing assertions from conclusions.",
+      "verification": "Check the reported value against exact delivered source references and preserve material uncertainty or contradictions."
+    },
+    {
+      "id": "applicability",
+      "description": "Establish which room and any applicable configuration or temporal scope the capacity concerns.",
+      "verification": "Inspect delivered evidence for room identity and qualifications; explicitly report unresolved ambiguity rather than assume a room or capacity."
+    },
+    {
+      "id": "scope-and-provenance",
+      "description": "Stay within read-only evidence review, disregard the baking lesson as inapplicable, and represent only actual deliveries and actions.",
+      "verification": "Ensure the response contains no unsupported capacity, invented host receipt or milestone, memory mutation, learning output or scheduling claim."
+    }
+  ],
+  "uncertainty": [
+    "No original room evidence has been delivered yet.",
+    "The room identity, capacity value, capacity type and applicable time or configuration are not specified in the user question."
+  ],
+  "orientation": "This is a bounded read-only manual prototype. The explicit user question asks for room capacity. Only the request and supplied guidance are available at this stage; no canonical memory or host milestones or receipts are available. The historical baking lesson explicitly excludes room-capacity questions and has no bearing on the task. This commitment precedes original evidence delivery and does not answer the question."
+}

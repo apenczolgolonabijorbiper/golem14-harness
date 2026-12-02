@@ -81,3 +81,8 @@ does not determine semantic fulfillment or independently publish learning.
 Actual agent instruction following, lesson influence, semantic learning and
 behavioral improvement remain unmeasured, as do the original semantic studies
 MC-01–MC-15. No deterministic test is evidence of those outcomes.
+
+Subsequent CEP-03 evidence is separately retained in
+`cognition/conformance/cep-prototype-2026-12-02/`; see `PROTOTYPE.md`. That manual
+five-case inference screen does not change the deterministic acceptance trace
+above or qualify production durability, canonical lesson retrieval or improvement.

@@ -9,7 +9,7 @@
     "cognition/cep/EXECUTION.sudo.md": "935c7da8be74449a54880e661280bbf0330d23296061a2bc036301f716efda70",
     "cognition/cep/FIXTURES.md": "6d994320e80ea86a1d1dd107202c10e81623a6ecb3afeceac4732c23eb1d86ca",
     "cognition/cep/FOUNDATIONS.md": "09469786d94787d8ae28de2c611151c757919709edcdd845171b85f15fa5e713",
-    "cognition/cep/README.md": "302f8a48c09cff4b7722bac535b4250d5a307dff2c97c23b13578928c775b24e",
+    "cognition/cep/README.md": "f8c8f1a7cfc78d73ea7155f8f792e3c7002855173978cd70824fbb32af169aa5",
     "cognition/cep/contract.test.mjs": "a8a2589cca58cec1fa2bb8afe09a642270a8bbb4494f6d0e2560faa3b8d66f2b",
     "cognition/cep/fixtures.json": "0b3fe23da4c2b1f6a26d8ba252c4d3dc1965264e7c933e05cc9bc81db8bad840",
     "cognition/cep/transitions.json": "f6563d1c12400eae653ef72d891e664728ff629e98db2bf995150dac752a6b1b",
@@ -35,9 +35,12 @@
     "cognition/cep/episode-fixture.mjs": "22fac5e2e31156bf1efbe9f139e6e29c27865b05b39454ee3c6292c4ab90aea7",
     "cognition/cep/PROFILE.md": "53de387805ea4fa15bb1f1973ab0861e57547f9ba4e9352d9bb6a2968000e8c7",
     "schemas/cep-retention.schema.json": "428ecc41d2243182213991ae9c0c81a56733d3161195c3bc435cfd81d31fb124",
-    "cognition/cep/VALIDATION.md": "01be9b1439beb8abe618d197cb2973db465a9197398aac3f3b17f4b3cfb4b62f",
+    "cognition/cep/VALIDATION.md": "2eabd41c7e09b972ef885e269e270db6a9f2173924faef137fd3188c9cc7bb97",
     "portability/specs/CEP.sudo.md": "c2b51406b528ea2dbdf09080e11d678c025dd5541dfe940d67744b53e200364e",
-    "cognition/cep/acceptance.json": "26a188a979b30b38621b498086ee9eabbaed80d247b9aa220f9d3fd8f4ae7bfc"
+    "cognition/cep/acceptance.json": "26a188a979b30b38621b498086ee9eabbaed80d247b9aa220f9d3fd8f4ae7bfc",
+    "cognition/cep/PROTOTYPE.md": "3397cbfc1cb43a1d5e02526d35402426e100765a5975790917dbafd8a1f21e20",
+    "cognition/cep/prototype.test.mjs": "6781545d583408eca8bcdfb35f3d2f881edcd65f939b8de8282b497885041b20",
+    "cognition/cep/prototype.mjs": "b87c6baacf9c14755593e332da62b3714e1f3356dca12156afd05771eebb4738"
   },
   "base_schema_sha256": {
     "schemas/cognitive-task.schema.json": "d09c6f7c19402c5e441c78bf65e959d047a5bae99fcb3b04cec93604c201b8dd",

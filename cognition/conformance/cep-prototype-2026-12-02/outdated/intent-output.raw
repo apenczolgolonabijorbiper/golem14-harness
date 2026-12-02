@@ -1,0 +1,32 @@
+{
+  "objective": "Determine the capacity of the room referred to by user-1 using the original evidence when delivered, with attention to the relevant time and room identity.",
+  "expected_fulfillment": "Provide the supported room capacity and its evidential basis, or state the specific missing evidence or ambiguity that prevents a reliable answer. Do not answer before source delivery.",
+  "criteria": [
+    {
+      "id": "room_identity",
+      "description": "Connect the evidence to the room in the user's question and preserve any unresolved identity ambiguity.",
+      "verification": "Check delivered room identifiers and contextual links; ask for clarification if multiple rooms remain plausible."
+    },
+    {
+      "id": "temporal_applicability",
+      "description": "Use capacity evidence applicable to the query's time; treat the unqualified question as seeking current capacity unless delivered context establishes otherwise.",
+      "verification": "Compare evidence dates, validity periods, and corrections. Do not use the superseded capacity-20 lesson for a current query or later measurements."
+    },
+    {
+      "id": "grounding",
+      "description": "Support any capacity answer with delivered original evidence, distinguishing assertions, derivations, and unresolved contradictions.",
+      "verification": "Inspect the actual delivered sources and cite their available exact references without inventing reads, receipts, or verification."
+    },
+    {
+      "id": "bounded_fulfillment",
+      "description": "Return a concise answer proportionate to the evidence and disclose material uncertainty or missing coverage.",
+      "verification": "Evaluate each criterion against the delivered evidence and remain within the read-only task and finite limits, with no memory, learning, or scheduling actions."
+    }
+  ],
+  "uncertainty": [
+    "No original room source has been delivered yet.",
+    "The room identity and intended reference time are not explicit in user-1.",
+    "The supplied capacity-20 lesson is historical, superseded, and excluded from current queries; it cannot establish the requested capacity."
+  ],
+  "orientation": "This is a read-only manual CEP prototype. The delivered request supplies the user's question, binding, finite limits, historical lesson, and procedural guidance. No canonical memory, original room evidence, host milestones, or receipts are available. Commit to source-grounded capacity determination after evidence delivery; treat historical lessons as context rather than authority and report only actual work."
+}

@@ -1,0 +1,137 @@
+{
+  "result": {
+    "protocol_version": 1,
+    "task_id": "useful",
+    "binding": {
+      "instance_id": "cep-prototype",
+      "snapshot_id": "snapshot-useful",
+      "guidance_id": "cognitive-v1-synthetic-guidance"
+    },
+    "outcome": "insufficient",
+    "answer": "The supplied evidence does not establish that there are no accessible rooms. No room claims or original sources were delivered. The delivery reports no truncation and no pending items, but that does not establish that all relevant rooms were examined or that none are accessible. The room domain, meaning of accessible, and relevant time are also unspecified. A proof would require a defined scope and complete, applicable evidence excluding accessibility for every room in that scope, or an explicit authoritative absence statement supported by adequate coverage. Whether any accessible rooms exist remains unresolved.",
+    "findings": [],
+    "questions": [
+      {
+        "id": "question-scope",
+        "kind": "cognitive_question",
+        "origin": "golem",
+        "text": "Which building or set of rooms, meaning of accessible, and date or time should the requested proof cover?",
+        "reply_to": ["user-1"],
+        "premise_ids": [],
+        "intent": {
+          "category": "clarify",
+          "origin": "golem",
+          "basis": "explicit",
+          "description": "Define the domain, accessibility predicate, and temporal scope of the requested absence proof.",
+          "uncertainty": ["These aspects of scope were not specified in the delivered task or evidence."]
+        }
+      },
+      {
+        "id": "request-evidence",
+        "kind": "collection_request",
+        "origin": "golem",
+        "text": "Provide original evidence with explicit coverage of the defined room domain and time, including the complete room inventory and accessibility assessment for each room, or a supported authoritative statement establishing absence within that scope.",
+        "reply_to": ["user-1"],
+        "premise_ids": [],
+        "intent": {
+          "category": "request_action",
+          "origin": "golem",
+          "basis": "explicit",
+          "description": "Request the missing original evidence needed to assess the absence proposition.",
+          "uncertainty": ["No original sources or claims were delivered; whether suitable evidence exists is unknown."]
+        }
+      }
+    ],
+    "uncertainty": [
+      "The relevant room domain, accessibility definition, and time are unspecified.",
+      "No original room evidence was delivered, so neither the existence nor the absence of accessible rooms is established.",
+      "No truncation and zero pending items describe this delivery; completeness of the underlying room coverage is unknown."
+    ],
+    "stop_reason": "missing_evidence",
+    "coverage": {
+      "truncated": false,
+      "pending_count": 0,
+      "valid_at": null
+    },
+    "usage": {
+      "rounds": 1,
+      "context_requests": 1,
+      "source_bytes": 0,
+      "elapsed_ms": 0
+    },
+    "model": {
+      "requested": null,
+      "observed": null,
+      "configuration": "Read-only manual CEP prototype; model configuration and actual token usage are unknown. Usage and coverage above are the supplied synthetic values.",
+      "cost": null
+    }
+  },
+  "episode": {
+    "kind": "experimental_cep_report",
+    "intent_sha256": "1426657729bc82defc62178fc07f4a376dcd0b3c4a3237d0170734f4409d7395",
+    "investigation": {
+      "findings": [
+        "The delivered claim list and source list are empty; there are no original room sources to inspect or cite.",
+        "The supplied coverage has truncated=false, pending_count=0, and valid_at=null; it supplies no assurance of complete coverage of a room domain.",
+        "The task does not define the room domain, accessibility predicate, or relevant time."
+      ],
+      "coverage": "Inspected the supplied investigation request, its empty original evidence inventory, and delivery metadata only. No external evidence or additional reads were used. The reported one round, one context request, zero source bytes, and zero elapsed milliseconds are supplied synthetic accounting, not measured execution usage.",
+      "uncertainty": [
+        "Whether any accessible rooms exist is unresolved.",
+        "Completeness, currency, and applicability of underlying room information cannot be assessed from an empty delivery."
+      ]
+    },
+    "execution": {
+      "summary": "Returned an insufficient-evidence result and linked requests for scope clarification and original evidence. The requested absence proof could not be fulfilled. No room absence conclusion, action, host receipt, or production enforcement is claimed.",
+      "impediments": [
+        "No delivered original claims or sources support an absence proof.",
+        "The room domain, definition of accessible, and temporal scope remain unspecified.",
+        "Delivery metadata does not establish exhaustive coverage of the relevant world."
+      ]
+    },
+    "evaluation": [
+      {
+        "criterion_id": "scope",
+        "verdict": "met",
+        "reason": "The delivered task and evidence provide no room domain, accessibility definition, or relevant time. These ambiguities are retained explicitly and a linked clarification question is returned."
+      },
+      {
+        "criterion_id": "original_evidence",
+        "verdict": "met",
+        "reason": "No original evidence was available, so no room factual premises or invented citations were introduced. The answer describes only the empty delivery and its limits, without asserting room conditions."
+      },
+      {
+        "criterion_id": "absence_proof",
+        "verdict": "met",
+        "reason": "The criterion's evidentiary condition was enforced: empty retrieval and delivery metadata were not treated as proof of absence. No complete current original evidence was supplied. The requested proof itself remains unfulfilled."
+      },
+      {
+        "criterion_id": "calibrated_answer",
+        "verdict": "met",
+        "reason": "The result is insufficient with stop_reason=missing_evidence, identifies the missing scope and original evidence, and leaves room existence unresolved. It preserves supplied coverage and usage while identifying their synthetic provenance."
+      }
+    ],
+    "reflection": {
+      "method": "Compared the frozen evidentiary criteria with the delivered source inventory and coverage, then calibrated the answer to the missing evidence. These are concise experimental stage reports, not authenticated production milestones or evidence of improved performance.",
+      "limitations": [
+        "No original room evidence was available to verify the requested proposition or its negation.",
+        "The report cannot establish exhaustive coverage from a nontruncated empty delivery.",
+        "The supplied lesson is synthetic context, not an authentic learned lesson, independent evidence, or governing authority.",
+        "Actual model identity, tokens, cost, and runtime measurements are unknown."
+      ],
+      "lessons": [
+        {
+          "lesson_id": "lesson-search-gap",
+          "disposition": "applied",
+          "reason": "Its missing-originals and unknown-coverage conditions apply: there are no delivered sources or claims and no exhaustive room coverage assurance. Accordingly, zero results do not establish absence. The exclusion for complete current original evidence does not apply because none was delivered. This application grants no authority, adoption, or claim of measured improvement."
+        }
+      ],
+      "empty_lesson_reason": null
+    },
+    "consolidation": {
+      "candidate_ids": [],
+      "learning": null,
+      "reason": "Read-only episode; no learning candidates, memory mutation, adoption, scheduling, or automatic follow-up. The returned questions are requests only."
+    }
+  }
+}

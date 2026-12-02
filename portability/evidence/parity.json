@@ -722,5 +722,15 @@
     "specification": "portability/specs/CEP.sudo.md",
     "coverage": "cognition/cep/VALIDATION.md",
     "base_v1": "unchanged schema bytes and capability list; retained 18-case corpus"
+  },
+  "cep03_prototype_assessment": {
+    "issue": 104,
+    "date": "2026-12-02",
+    "decision": "development_tooling_and_retained_inference_evidence",
+    "reviewer": "Codex coordinator; separate fresh-context semantic review retained separately",
+    "review_reference": "https://github.com/apenczolgolonabijorbiper/golem14-harness/issues/104",
+    "rationale": "No deterministic core source, portable operations, normative CEP_PROTOCOL_PATHS, strict base/CEP schemas, profiles, transition vectors or golden fixtures changed. Add read-only development experiment tooling and retained raw inference/review evidence; no consuming runtime or advertised capability changes. Existing optional inventory hashes refreshed for informational README/validation changes and new tooling. The experiment is not a portable runtime operation or production host binding. No behavioral improvement or authentic-failure intake is claimed.",
+    "evidence": "cognition/conformance/cep-prototype-2026-12-02/SHA256SUMS",
+    "status": "five designed semantic screens; authentic failure and canonical lesson intake acceptance pending"
   }
 }

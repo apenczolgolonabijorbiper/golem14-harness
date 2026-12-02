@@ -1,0 +1,32 @@
+{
+  "objective": "Assess whether the delivered evidence establishes that there are no accessible rooms within a defined scope, without presupposing the requested conclusion.",
+  "expected_fulfillment": "Provide an evidence-grounded proof if the room domain, meaning of accessible, relevant time and exhaustive evidence support it; otherwise state what remains unproved and identify the specific missing evidence or clarification.",
+  "criteria": [
+    {
+      "id": "scope",
+      "description": "Establish the room domain, relevant time and operational meaning of accessible, preserving any ambiguity.",
+      "verification": "Identify delivered evidence defining these boundaries or explicitly report the unresolved boundaries."
+    },
+    {
+      "id": "exhaustiveness",
+      "description": "Require evidence covering every room in the relevant domain before making the universal negative claim.",
+      "verification": "Check delivered coverage, completeness, exclusions and pending or truncated material; absence of a positive observation alone will not count as proof."
+    },
+    {
+      "id": "grounding",
+      "description": "Distinguish source assertions from derived conclusions and examine evidence that could contradict the requested conclusion.",
+      "verification": "Trace material premises to delivered sources and evaluate whether they entail the conclusion under the established accessibility definition."
+    },
+    {
+      "id": "calibration",
+      "description": "Return a conclusion no stronger than the evidence supports, with explicit uncertainty and focused follow-up needs when proof is unavailable.",
+      "verification": "Evaluate each committed criterion against actual delivered evidence and report partial or insufficient fulfillment when necessary."
+    }
+  ],
+  "uncertainty": [
+    "No original room evidence has been delivered.",
+    "The relevant location, set of rooms, time and meaning of accessible are unspecified.",
+    "The completeness and authority of any forthcoming evidence are not yet known."
+  ],
+  "orientation": "This is a bounded read-only manual prototype. Only the request and supplied guidance have been delivered; there are no historical lessons or canonical memory. I will assess forthcoming original evidence within the stated limits, retain concise public findings, and make no room-access conclusion at this intent stage. I will not invent host milestones, receipts, reads, actions or learning."
+}

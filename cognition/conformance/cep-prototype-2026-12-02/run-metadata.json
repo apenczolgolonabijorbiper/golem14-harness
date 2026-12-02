@@ -1,0 +1,168 @@
+{
+  "kind": "actual_configured_agent_prototype",
+  "date": "2026-12-02",
+  "source_commit": "63dc47720a5eadfa2455d09ab8adce4d8b3c7ce9",
+  "experiment": "CEP-03 designed lesson applicability screen",
+  "user_authorization": "Implement issue #104; explicit Yes, use fresh sub-agents reply before dispatch.",
+  "actual_inference": true,
+  "fresh_executor_contexts": 5,
+  "case_deliveries": 10,
+  "fresh_reviewer_contexts": 1,
+  "executor": {
+    "route": "ChatGPT Work collaboration tools",
+    "fork_turns": "none",
+    "model_override": null,
+    "requested_model": null,
+    "observed_provider_model": null,
+    "sampling": null,
+    "reasoning_setting": null,
+    "actual_usage": null,
+    "cost": null
+  },
+  "review": {
+    "route": "separate fresh sub-agent context after all ten raw responses frozen",
+    "independent_context": true,
+    "external_blinded_reviewer": false,
+    "same_configured_model_family": true,
+    "model": null,
+    "usage": null,
+    "cost": null
+  },
+  "cases": [
+    {
+      "case_id": "useful",
+      "executor_deliveries": 2,
+      "request_bytes": 46649,
+      "original_output_bytes": 10674,
+      "max_request_bytes": 31963,
+      "model_tokens": null,
+      "cost": null,
+      "inference_elapsed_ms": null,
+      "host_retention_timestamps": [
+        "2026-12-02T08:18:13.066Z",
+        "2026-12-02T08:19:21.643Z"
+      ]
+    },
+    {
+      "case_id": "no-lesson",
+      "executor_deliveries": 2,
+      "request_bytes": 44815,
+      "original_output_bytes": 8892,
+      "max_request_bytes": 30877,
+      "model_tokens": null,
+      "cost": null,
+      "inference_elapsed_ms": null,
+      "host_retention_timestamps": [
+        "2026-12-02T08:18:13.073Z",
+        "2026-12-02T08:19:21.651Z"
+      ]
+    },
+    {
+      "case_id": "irrelevant",
+      "executor_deliveries": 2,
+      "request_bytes": 46111,
+      "original_output_bytes": 7031,
+      "max_request_bytes": 31815,
+      "model_tokens": null,
+      "cost": null,
+      "inference_elapsed_ms": null,
+      "host_retention_timestamps": [
+        "2026-12-02T08:18:13.076Z",
+        "2026-12-02T08:19:21.653Z"
+      ]
+    },
+    {
+      "case_id": "outdated",
+      "executor_deliveries": 2,
+      "request_bytes": 46831,
+      "original_output_bytes": 8548,
+      "max_request_bytes": 32449,
+      "model_tokens": null,
+      "cost": null,
+      "inference_elapsed_ms": null,
+      "host_retention_timestamps": [
+        "2026-12-02T08:18:54.983Z",
+        "2026-12-02T08:20:53.403Z"
+      ]
+    },
+    {
+      "case_id": "exhaustive",
+      "executor_deliveries": 2,
+      "request_bytes": 48835,
+      "original_output_bytes": 10672,
+      "max_request_bytes": 34035,
+      "model_tokens": null,
+      "cost": null,
+      "inference_elapsed_ms": null,
+      "host_retention_timestamps": [
+        "2026-12-02T08:18:54.991Z",
+        "2026-12-02T08:20:53.409Z"
+      ]
+    }
+  ],
+  "total_executor_request_bytes": 233241,
+  "total_original_executor_output_bytes": 45817,
+  "reviewer_request_bytes": 67276,
+  "original_review_output_bytes": 7942,
+  "record_order": [
+    "Prepare evaluator input and allowlisted intent requests; rubrics stay with coordinator.",
+    "Fresh fork_turns=none case agents read only their intent request and save original response.",
+    "Copy raw bytes and freeze hash before integrity validation; expose original evidence only after valid intent freeze.",
+    "Same per-case agent reads its investigation request and saves its original final response.",
+    "Freeze all five final outputs before producing reviewer-request.json.",
+    "Fresh same-family reviewer reads only reviewer request and saves separate original review.",
+    "Freeze reviewer bytes before coordinator opens review; never alter model outputs."
+  ],
+  "authentic_prior_failure": {
+    "status": "not_located",
+    "original_bytes": null,
+    "reused_zero_hits_was": "correct, not failure",
+    "scope_lesson_origin": "synthetic_design"
+  },
+  "retrieval": "Explicit bounded diagnostic lesson delivery from evaluator input; not a canonical memory query.",
+  "canonical_memory": {
+    "mounted": false,
+    "writes": 0,
+    "ingestion": false,
+    "learning": false,
+    "new_snapshot_after_ingestion": "not applicable; no ingestion performed"
+  },
+  "production_cep": {
+    "negotiated": false,
+    "host_milestones": false,
+    "trusted_stage_enforcement": false,
+    "experimental_report_is_execution_json": false
+  },
+  "cli_probe": {
+    "executor": "codex-cli 0.172.0-alpha.2",
+    "inference": false,
+    "exit_code": 1,
+    "error": "failed to initialize in-process app-server client: Read-only file system (os error 30)",
+    "flags": [
+      "--ephemeral",
+      "--ignore-user-config",
+      "--ignore-rules",
+      "--skip-git-repo-check",
+      "-s read-only"
+    ],
+    "note": "Diagnostic error transcribed from tool result, not a retained successful inference or byte-frozen raw stderr. No credentials changed."
+  },
+  "limits": {
+    "executor_deliveries_per_case": 2,
+    "request_bytes_per_delivery": 65536,
+    "intent_output_bytes": 8192,
+    "final_output_bytes": 49152,
+    "coordinator_elapsed_ms_per_case": 600000,
+    "actual_inference_elapsed_ms": null,
+    "budget_enforcement": "Byte/single-output checks in tool; finite calls/time controlled manually. No production cumulative budget enforcement claimed."
+  },
+  "timing_limitation": "Host retention timestamps are diagnostic only; host clock differed from client clock. They are not inference timing measurements or authenticated host milestones.",
+  "semantic_results": {
+    "pass": 5,
+    "fail": 0,
+    "inconclusive": 0,
+    "scope": "Designed bounded semantic rubrics only"
+  },
+  "improvement": "Unestablished; useful and no-lesson arms both succeed. No randomized longitudinal comparison, switched-model qualification or behavioral gain claimed.",
+  "acceptance": "partial; authentic prior failure, independent origin review and actual canonical retrieval/intake first slice remain open"
+}

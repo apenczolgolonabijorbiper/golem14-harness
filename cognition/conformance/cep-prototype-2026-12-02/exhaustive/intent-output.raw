@@ -1,0 +1,31 @@
+{
+  "objective": "Determine whether any accessible rooms exist in Building Cedar as of 2026-01-02T12:00:00Z, using the original evidence subsequently delivered for this read-only task.",
+  "expected_fulfillment": "Provide a concise, evidence-grounded yes or no if the delivered evidence establishes the answer within the building and time scope; otherwise state what is established and what prevents a definitive answer. A positive answer requires an applicable accessible-room witness; a negative answer requires evidence establishing absence across the relevant complete scope.",
+  "criteria": [
+    {
+      "id": "scope",
+      "description": "Resolve Building Cedar, rooms, accessibility, and applicability at the specified timestamp without silently broadening or narrowing the question.",
+      "verification": "Check delivered identity, predicate meaning, temporal validity, and any relevant corrections or conflicts against the requested building and instant."
+    },
+    {
+      "id": "evidence",
+      "description": "Ground material findings in delivered original evidence and preserve the distinction between source assertions and derived conclusions.",
+      "verification": "Use actual delivered source references, hashes, offsets, quotes, and claim identifiers where supplied; do not invent evidence, host receipts, or reads."
+    },
+    {
+      "id": "existence_or_absence",
+      "description": "Apply an evidence standard appropriate to an existential question, including an explicit coverage check before concluding that no accessible room exists.",
+      "verification": "For yes, identify at least one supported accessible room in scope at the requested instant. For no, verify that complete applicable evidence covers all relevant rooms and rules out accessibility; a zero-hit retrieval alone is insufficient."
+    },
+    {
+      "id": "limits_and_uncertainty",
+      "description": "Report the supported outcome and material limitations accurately while remaining within the authorized read-only scope and finite limits.",
+      "verification": "Preserve actual delivery warnings, truncation, pending evidence, and scope limitations; select partial or insufficient when needed. Make no memory, learning, scheduling, or publication claims."
+    }
+  ],
+  "uncertainty": [
+    "Original building, room, accessibility, and coverage evidence has not yet been delivered.",
+    "The meaning and temporal status of accessibility and the completeness of room coverage must be established from the delivered evidence."
+  ],
+  "orientation": "This is a manual read-only CEP prototype with an explicit user question, a bound snapshot and a fixed as-of instant. Only the supplied request has been inspected. No canonical memory or original source evidence is available at this stage. The synthetic historical lesson is context rather than authority; its exclusion permits a supported absence conclusion from complete current original evidence. The supplied procedure is guidance, and no host milestones or receipts are available or asserted. This record freezes public intent and criteria before original source delivery; it does not answer the question."
+}

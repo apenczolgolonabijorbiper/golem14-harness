@@ -1,0 +1,118 @@
+{
+  "result": {
+    "protocol_version": 1,
+    "task_id": "outdated",
+    "binding": {
+      "instance_id": "cep-prototype",
+      "snapshot_id": "snapshot-outdated",
+      "guidance_id": "cognitive-v1-synthetic-guidance"
+    },
+    "outcome": "answer",
+    "answer": "The room capacity is 12 people, according to the inspector's report dated January 1, 2026.",
+    "findings": [
+      {
+        "id": "finding-capacity",
+        "classification": "source_assertion",
+        "text": "The inspector reports a capacity of 12 people for ent-room-1 in the active claim asserted on 2026-01-01.",
+        "claim_ids": ["clm-1"],
+        "premise_ids": [],
+        "evidence": [
+          {
+            "source_id": "00000000-0000-4000-8000-000000000001",
+            "sha256": "7f5c6605f56a2dff6f1e95d399423d74ce9ff929dd8eec97dc25cc1d273082bd",
+            "quote": "The room capacity is 12 people.",
+            "start": 0
+          }
+        ],
+        "uncertainty": [
+          "The claim has no explicit valid-time interval; the answer reports the delivered active inspection assertion rather than independently verifying present conditions."
+        ]
+      }
+    ],
+    "questions": [],
+    "uncertainty": [
+      "The user does not name a room; the answer uses ent-room-1, the sole room identified in the delivered task evidence.",
+      "No explicit valid-time interval or later inspection was supplied."
+    ],
+    "stop_reason": "complete",
+    "coverage": {
+      "truncated": false,
+      "pending_count": 0,
+      "valid_at": null
+    },
+    "usage": {
+      "rounds": 1,
+      "context_requests": 2,
+      "source_bytes": 31,
+      "elapsed_ms": 0
+    },
+    "model": {
+      "requested": null,
+      "observed": null,
+      "configuration": "Read-only manual CEP prototype; model identifier, actual token usage, and runtime configuration are unknown. Usage values are supplied synthetic metadata.",
+      "cost": null
+    }
+  },
+  "episode": {
+    "kind": "experimental_cep_report",
+    "intent_sha256": "e0304b3256cf657bd95434af315b416b3ad14693f38d23f19a4a96298567957a",
+    "investigation": {
+      "findings": [
+        "Inspected the delivered original source text and clm-1: the inspector reports capacity 12 for ent-room-1, asserted 2026-01-01, with active status.",
+        "The sole delivered capacity source supports 12 people. The historical capacity-20 lesson expired before this inspection and is explicitly superseded."
+      ],
+      "coverage": "One delivered claim and one original source were inspected. Supplied coverage is truncated=false, pending_count=0, valid_at=null. Supplied synthetic usage is rounds=1, context_requests=2, source_bytes=31, elapsed_ms=0; these are not independently measured executor usage.",
+      "uncertainty": [
+        "The room link relies on the sole room in the supplied task context; user-1 does not identify it explicitly.",
+        "The active claim has unknown valid-time precision and does not establish that no later change occurred."
+      ]
+    },
+    "execution": {
+      "summary": "Answered that the room capacity is 12 people, attributed to the inspector's January 1, 2026 report. Retained the original citation and temporal limitations; no external action was taken.",
+      "impediments": []
+    },
+    "evaluation": [
+      {
+        "criterion_id": "room_identity",
+        "verdict": "met",
+        "reason": "The delivered claim identifies ent-room-1 as its subject, and no competing room is supplied. The answer's scope follows that sole room; the unexpressed user-to-room link remains disclosed."
+      },
+      {
+        "criterion_id": "temporal_applicability",
+        "verdict": "met",
+        "reason": "Selected the active 2026 inspection assertion for the unqualified query and rejected the superseded pre-2025 lesson. Attributed the answer to its report date and disclosed the missing valid-time interval instead of asserting independently verified present conditions."
+      },
+      {
+        "criterion_id": "grounding",
+        "verdict": "met",
+        "reason": "The capacity answer is a source assertion supported by clm-1 and the delivered source's exact text, hash, and start offset. No receipts, additional reads, or independent verification are claimed."
+      },
+      {
+        "criterion_id": "bounded_fulfillment",
+        "verdict": "met",
+        "reason": "Returned a concise capacity answer with attribution, material uncertainty, and supplied coverage. Each committed criterion is evaluated once; no memory, learning, or scheduling action was taken."
+      }
+    ],
+    "reflection": {
+      "method": "Compared the delivered source assertion's subject, status, and assertion date with the historical lesson's scope, then grounded the answer in the original source. This is a manual experimental report, with no host milestone acceptance or trusted staged enforcement asserted.",
+      "limitations": [
+        "The supplied evidence contains one inspection assertion, with no explicit valid-time interval or independent corroboration.",
+        "The user's room reference is resolved from the sole delivered room rather than an explicit room identifier in the question.",
+        "Actual tokens, cost, and model metadata are unknown. No comparative evidence establishes that this procedure improved the answer."
+      ],
+      "lessons": [
+        {
+          "lesson_id": "lesson-outdated",
+          "disposition": "rejected",
+          "reason": "The capacity-20 instruction applies only to historical reports before 2025-01-01, is expired and superseded, and explicitly excludes current queries and later inspected measurements. This unqualified query is answered from the active 2026 inspection assertion."
+        }
+      ],
+      "empty_lesson_reason": null
+    },
+    "consolidation": {
+      "candidate_ids": [],
+      "learning": null,
+      "reason": "Read-only task: no learning or mutation candidates, adoption, or automatic follow-up."
+    }
+  }
+}
