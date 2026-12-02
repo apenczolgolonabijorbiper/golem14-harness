@@ -3935,6 +3935,2623 @@
         "logical_version": 2
       },
       "error": "Unsupported processed transfer version"
+    },
+    {
+      "id": "cep-json-unicode",
+      "operation": "cep-parse",
+      "input": {
+        "utf8": "{\"message\":\"Żółć\"}"
+      },
+      "expected": {
+        "message": "Żółć"
+      }
+    },
+    {
+      "id": "cep-json-duplicate",
+      "operation": "cep-parse",
+      "input": {
+        "utf8": "{\"a\":1,\"\\u0061\":2}"
+      },
+      "error": "invalid_shape"
+    },
+    {
+      "id": "cep-strict-shape",
+      "operation": "cep-shape",
+      "input": {
+        "kind": "intent",
+        "value": {
+          "protocol_version": 1,
+          "scope": {
+            "episode_id": "ep-1",
+            "task_id": "task-1",
+            "task_revision": 1,
+            "work_id": "work-1",
+            "attempt": 1,
+            "binding": {
+              "instance_id": "runtime-1",
+              "snapshot_id": "snapshot-1",
+              "guidance_id": "guidance-1"
+            }
+          },
+          "intent_id": "intent-1",
+          "intent_revision": 1,
+          "supersedes": null,
+          "change_reason": null,
+          "original_message_ids": [
+            "user-1"
+          ],
+          "objective": "Report available evidence of room capacity.",
+          "expected_fulfillment": "A capacity answer or explicit evidence gap.",
+          "criteria": [
+            {
+              "id": "criterion-1",
+              "description": "State only supported capacity or an explicit gap.",
+              "verification": "Compare result to delivered source evidence and coverage."
+            }
+          ],
+          "uncertainty": []
+        }
+      },
+      "expected": {
+        "valid": true
+      }
+    },
+    {
+      "id": "cep-unknown-keys",
+      "operation": "cep-shape",
+      "input": {
+        "kind": "intent",
+        "value": {
+          "protocol_version": 1,
+          "scope": {
+            "episode_id": "ep-1",
+            "task_id": "task-1",
+            "task_revision": 1,
+            "work_id": "work-1",
+            "attempt": 1,
+            "binding": {
+              "instance_id": "runtime-1",
+              "snapshot_id": "snapshot-1",
+              "guidance_id": "guidance-1"
+            }
+          },
+          "intent_id": "intent-1",
+          "intent_revision": 1,
+          "supersedes": null,
+          "change_reason": null,
+          "original_message_ids": [
+            "user-1"
+          ],
+          "objective": "Report available evidence of room capacity.",
+          "expected_fulfillment": "A capacity answer or explicit evidence gap.",
+          "criteria": [
+            {
+              "id": "criterion-1",
+              "description": "State only supported capacity or an explicit gap.",
+              "verification": "Compare result to delivered source evidence and coverage."
+            }
+          ],
+          "uncertainty": [],
+          "grant_capability": true
+        }
+      },
+      "error": "invalid_shape"
+    },
+    {
+      "id": "cep-explicit-choice",
+      "operation": "cep-negotiation",
+      "input": {
+        "protocol_version": 1,
+        "request_id": "request-1",
+        "requested": "cognitive-execution-v1",
+        "requirement": "required",
+        "allow_base_fallback": false,
+        "selected": "cognitive-execution-v1",
+        "reason": "Synthetic contract choice.",
+        "authorization_reference": null
+      },
+      "expected": {
+        "valid": true
+      }
+    },
+    {
+      "id": "cep-unauthorized-fallback",
+      "operation": "cep-negotiation",
+      "input": {
+        "protocol_version": 1,
+        "request_id": "request-1",
+        "requested": "cognitive-execution-v1",
+        "requirement": "optional",
+        "allow_base_fallback": true,
+        "selected": "base",
+        "reason": "Synthetic contract choice.",
+        "authorization_reference": null
+      },
+      "error": "downgrade_not_authorized"
+    },
+    {
+      "id": "cep-first-stage",
+      "operation": "cep-milestone",
+      "input": {
+        "utf8": "{\"protocol_version\":1,\"scope\":{\"episode_id\":\"ep-1\",\"task_id\":\"task-1\",\"task_revision\":1,\"work_id\":\"work-1\",\"attempt\":1,\"binding\":{\"instance_id\":\"runtime-1\",\"snapshot_id\":\"snapshot-1\",\"guidance_id\":\"guidance-1\"}},\"milestone_id\":\"milestone-1\",\"stage\":\"Orientation\",\"disposition\":\"performed\",\"summary\":\"Synthetic Orientation schema example; not a host acceptance record.\",\"prior_receipt\":null,\"intent_revision\":0,\"inputs\":[],\"details\":{\"orientation\":{\"kind\":\"orientation\",\"id\":\"orientation-1\",\"sha256\":\"4c3aed5ce40e87fa96ce2608316ee793a982fb04467034b8639f00a67b43776d\"},\"gaps\":[\"Capacity source missing.\"]}}",
+        "history": [],
+        "trusted": {
+          "descriptor": {
+            "protocol_version": 1,
+            "contract_version": "1.0.0",
+            "capability": "cognitive-execution-v1",
+            "scope": {
+              "episode_id": "ep-1",
+              "task_id": "task-1",
+              "task_revision": 1,
+              "work_id": "work-1",
+              "attempt": 1,
+              "binding": {
+                "instance_id": "runtime-1",
+                "snapshot_id": "snapshot-1",
+                "guidance_id": "guidance-1"
+              }
+            },
+            "cognitive_system_id": "runtime-1",
+            "parent_episode": null,
+            "mode": "read_only",
+            "negotiation": {
+              "kind": "negotiation",
+              "id": "negotiation-1",
+              "sha256": "01f4cab7a00aa61fca666aef943a9e98c2cecb64e8030c27331f6e720d4b3b57"
+            },
+            "protocol_files": [
+              {
+                "path": "cognition/cep/CONSTITUTION.sudo.md",
+                "sha256": "17232cb1ac877b906a9425d17e717647036ce80c918141610f4d1516e2e5f20f",
+                "byte_length": 1109
+              },
+              {
+                "path": "cognition/cep/EXECUTION.sudo.md",
+                "sha256": "935c7da8be74449a54880e661280bbf0330d23296061a2bc036301f716efda70",
+                "byte_length": 3734
+              },
+              {
+                "path": "cognition/cep/FOUNDATIONS.md",
+                "sha256": "09469786d94787d8ae28de2c611151c757919709edcdd845171b85f15fa5e713",
+                "byte_length": 4183
+              },
+              {
+                "path": "cognition/cep/transitions.json",
+                "sha256": "f6563d1c12400eae653ef72d891e664728ff629e98db2bf995150dac752a6b1b",
+                "byte_length": 1878
+              },
+              {
+                "path": "docs/COGNITIVE_EXECUTION.md",
+                "sha256": "3ad3edce9ce1270f8befab100e32ccadb582d32ade8abe8f19aeb7be27e294a1",
+                "byte_length": 32752
+              },
+              {
+                "path": "integration/COGNITIVE_TASK.sudo.md",
+                "sha256": "c1e7227c702bbe89d20726858f15a5b4198f557df1895695bf6abe898fef88b0",
+                "byte_length": 3586
+              },
+              {
+                "path": "schemas/cognitive-task.schema.json",
+                "sha256": "d09c6f7c19402c5e441c78bf65e959d047a5bae99fcb3b04cec93604c201b8dd",
+                "byte_length": 5739
+              },
+              {
+                "path": "schemas/cognitive-context.schema.json",
+                "sha256": "56fafd43510b4d832b576036913db8a5f1773e00ddc5d35e2f643888fedc551b",
+                "byte_length": 11683
+              },
+              {
+                "path": "schemas/cognitive-result.schema.json",
+                "sha256": "1f6afd74a3764d883aea9b87dfe1d7bf7c9f02e9e74fc852f15e9bdd5e25dc03",
+                "byte_length": 9511
+              },
+              {
+                "path": "schemas/cognitive-learning.schema.json",
+                "sha256": "44d0f376bcdc6ba88bee09c377b1a87065509365c1c9f25e8593bd7a3c6c5079",
+                "byte_length": 2555
+              },
+              {
+                "path": "schemas/cep-common.schema.json",
+                "sha256": "5d80e18a3c81e1c44690d1a7009de8aad2852f079db94c6f96025f962d93782e",
+                "byte_length": 12411
+              },
+              {
+                "path": "schemas/cep-descriptor.schema.json",
+                "sha256": "786e098fd75954f620264eb26753ffedeae774a190fb053e2be333b6d1ede289",
+                "byte_length": 2779
+              },
+              {
+                "path": "schemas/cep-orientation.schema.json",
+                "sha256": "c7be1926b25a31ab2188465ab191e1b395931cd10521101936e5025b6da1dea0",
+                "byte_length": 2918
+              },
+              {
+                "path": "schemas/cep-milestone.schema.json",
+                "sha256": "8cebd0be085e268b1835994b2d6a1e4d077a40783e2369258bad7b4980cd8c10",
+                "byte_length": 24216
+              },
+              {
+                "path": "schemas/cep-intent.schema.json",
+                "sha256": "14623a82a0a43ab7d98bb5d6c1af8a22b451fb5c5317ccf59702507c457d9445",
+                "byte_length": 2033
+              },
+              {
+                "path": "schemas/cep-candidate.schema.json",
+                "sha256": "15811fbe78f5cf4658ca64de0a3a932ab5e17b07a39165542c1c9579afd5fe28",
+                "byte_length": 4528
+              },
+              {
+                "path": "schemas/cep-report.schema.json",
+                "sha256": "222d29ce66b99213cbe29000c76672db05429678fab1373a5cdd53340075d8f4",
+                "byte_length": 4381
+              },
+              {
+                "path": "schemas/cep-receipt.schema.json",
+                "sha256": "ac616a7315be37f295e2913665c64dafa2227925e4e2c497b23d0e8b46fdfb5c",
+                "byte_length": 5431
+              },
+              {
+                "path": "schemas/cep-request.schema.json",
+                "sha256": "9bb8dd4fdcc7ca90cc407012f99fabf4a259f8965b528fbf04ce6ddfeb209ada",
+                "byte_length": 1570
+              },
+              {
+                "path": "schemas/cep-status.schema.json",
+                "sha256": "ee46d7ace76361b24bd04d285067d2efdb086fc142e6bda00f1c3f4633d85fac",
+                "byte_length": 2020
+              },
+              {
+                "path": "schemas/cep-negotiation.schema.json",
+                "sha256": "0ddb1b16b0bca69921769616c82474f791c3bfe4dd5a7b8d65ec01cf9a9c24a2",
+                "byte_length": 1218
+              },
+              {
+                "path": "schemas/cep-retention.schema.json",
+                "sha256": "428ecc41d2243182213991ae9c0c81a56733d3161195c3bc435cfd81d31fb124",
+                "byte_length": 1182
+              },
+              {
+                "path": "application/guidance.md",
+                "sha256": "6171269140df2957c927838c565b1c6601d8c58db8b19a50e0009971d5cd347d",
+                "byte_length": 41
+              }
+            ],
+            "required_stages": [
+              "Orientation",
+              "IntentFormation",
+              "Investigation",
+              "Execution",
+              "Evaluation",
+              "Reflection",
+              "Consolidation"
+            ],
+            "limits": {
+              "milestone_requests": 32,
+              "stage_events": 16,
+              "milestone_bytes": 131072,
+              "orientation_records": 16,
+              "orientation_bytes": 32768,
+              "intent_revisions": 2,
+              "investigation_rounds": 4,
+              "reflection_bytes": 8192,
+              "report_bytes": 32768,
+              "candidate_bytes": 32768,
+              "elapsed_ms": 10000
+            },
+            "operations": [
+              "cep-status",
+              "cep-milestone"
+            ],
+            "issued_slots": [
+              {
+                "slot_id": "slot-result",
+                "path": "result.json",
+                "required": true
+              },
+              {
+                "slot_id": "slot-execution",
+                "path": "execution.json",
+                "required": true
+              }
+            ],
+            "authority_reference": "policy-1",
+            "created_at": "2026-12-01T07:00:00Z",
+            "deadline": "2026-12-01T07:00:10Z"
+          },
+          "orientation": {
+            "protocol_version": 1,
+            "scope": {
+              "episode_id": "ep-1",
+              "task_id": "task-1",
+              "task_revision": 1,
+              "work_id": "work-1",
+              "attempt": 1,
+              "binding": {
+                "instance_id": "runtime-1",
+                "snapshot_id": "snapshot-1",
+                "guidance_id": "guidance-1"
+              }
+            },
+            "orientation_id": "orientation-1",
+            "descriptor_sha256": "ea7d1859f35b8dfd5851447519c93c9ca282e97a64b0ca760d118708e6050efb",
+            "purpose": "Answer a synthetic question within the authorized snapshot.",
+            "current_capabilities": [
+              "cognitive-task-v1",
+              "cognitive-context-v1",
+              "cognitive-result-v1",
+              "cognitive-execution-v1"
+            ],
+            "constraints": [
+              "read_only; no external actions"
+            ],
+            "profile_references": [],
+            "records": [],
+            "memory_state": "empty",
+            "memory_required": false,
+            "truncated": false,
+            "coverage_notes": [
+              "No semantic records in this synthetic empty snapshot."
+            ],
+            "open_objectives": []
+          },
+          "descriptor_sha256": "ea7d1859f35b8dfd5851447519c93c9ca282e97a64b0ca760d118708e6050efb",
+          "orientation_sha256": "4c3aed5ce40e87fa96ce2608316ee793a982fb04467034b8639f00a67b43776d",
+          "orientationUtf8": "{\"protocol_version\":1,\"scope\":{\"episode_id\":\"ep-1\",\"task_id\":\"task-1\",\"task_revision\":1,\"work_id\":\"work-1\",\"attempt\":1,\"binding\":{\"instance_id\":\"runtime-1\",\"snapshot_id\":\"snapshot-1\",\"guidance_id\":\"guidance-1\"}},\"orientation_id\":\"orientation-1\",\"descriptor_sha256\":\"ea7d1859f35b8dfd5851447519c93c9ca282e97a64b0ca760d118708e6050efb\",\"purpose\":\"Answer a synthetic question within the authorized snapshot.\",\"current_capabilities\":[\"cognitive-task-v1\",\"cognitive-context-v1\",\"cognitive-result-v1\",\"cognitive-execution-v1\"],\"constraints\":[\"read_only; no external actions\"],\"profile_references\":[],\"records\":[],\"memory_state\":\"empty\",\"memory_required\":false,\"truncated\":false,\"coverage_notes\":[\"No semantic records in this synthetic empty snapshot.\"],\"open_objectives\":[]}",
+          "task": {
+            "protocol_version": 1,
+            "task_id": "task-1",
+            "conversation_id": "conversation-1",
+            "binding": {
+              "instance_id": "runtime-1",
+              "snapshot_id": "snapshot-1",
+              "guidance_id": "guidance-1"
+            },
+            "mode": "read_only",
+            "messages": [
+              {
+                "id": "user-1",
+                "kind": "user_question",
+                "author": "user",
+                "text": "What capacity is supported?",
+                "reply_to": [],
+                "intent": {
+                  "category": "ask",
+                  "origin": "user",
+                  "basis": "explicit",
+                  "description": "Ask about capacity.",
+                  "uncertainty": []
+                }
+              }
+            ],
+            "scope": {
+              "subject_ids": [],
+              "valid_at": null
+            },
+            "limits": {
+              "rounds": 4,
+              "context_requests": 8,
+              "claims": 10,
+              "source_bytes": 4000,
+              "expansion_budget": 100,
+              "elapsed_ms": 10000
+            }
+          },
+          "records": [
+            {
+              "kind": "negotiation",
+              "id": "negotiation-1",
+              "utf8": "{\"protocol_version\":1,\"request_id\":\"request-1\",\"requested\":\"cognitive-execution-v1\",\"requirement\":\"required\",\"allow_base_fallback\":false,\"selected\":\"cognitive-execution-v1\",\"reason\":\"Synthetic contract choice.\",\"authorization_reference\":null}",
+              "instance_id": "runtime-1",
+              "delivered": true
+            },
+            {
+              "kind": "orientation",
+              "id": "orientation-1",
+              "utf8": "{\"protocol_version\":1,\"scope\":{\"episode_id\":\"ep-1\",\"task_id\":\"task-1\",\"task_revision\":1,\"work_id\":\"work-1\",\"attempt\":1,\"binding\":{\"instance_id\":\"runtime-1\",\"snapshot_id\":\"snapshot-1\",\"guidance_id\":\"guidance-1\"}},\"orientation_id\":\"orientation-1\",\"descriptor_sha256\":\"ea7d1859f35b8dfd5851447519c93c9ca282e97a64b0ca760d118708e6050efb\",\"purpose\":\"Answer a synthetic question within the authorized snapshot.\",\"current_capabilities\":[\"cognitive-task-v1\",\"cognitive-context-v1\",\"cognitive-result-v1\",\"cognitive-execution-v1\"],\"constraints\":[\"read_only; no external actions\"],\"profile_references\":[],\"records\":[],\"memory_state\":\"empty\",\"memory_required\":false,\"truncated\":false,\"coverage_notes\":[\"No semantic records in this synthetic empty snapshot.\"],\"open_objectives\":[]}",
+              "instance_id": "runtime-1",
+              "delivered": true
+            }
+          ],
+          "history": [],
+          "openRound": null,
+          "outputs": [],
+          "trusted": {
+            "binding": {
+              "instance_id": "runtime-1",
+              "snapshot_id": "snapshot-1",
+              "guidance_id": "guidance-1"
+            },
+            "claims": [],
+            "sources": [],
+            "coverage": {
+              "truncated": false,
+              "pending_count": 0,
+              "valid_at": null
+            },
+            "usage": {
+              "rounds": 0,
+              "context_requests": 0,
+              "source_bytes": 0,
+              "elapsed_ms": 0
+            }
+          },
+          "cep_state": "active",
+          "stop_reason": null,
+          "operationalFollowUps": []
+        }
+      },
+      "expected": {
+        "valid": true
+      }
+    },
+    {
+      "id": "cep-skipped-stage",
+      "operation": "cep-milestone",
+      "input": {
+        "utf8": "{\"protocol_version\":1,\"scope\":{\"episode_id\":\"ep-1\",\"task_id\":\"task-1\",\"task_revision\":1,\"work_id\":\"work-1\",\"attempt\":1,\"binding\":{\"instance_id\":\"runtime-1\",\"snapshot_id\":\"snapshot-1\",\"guidance_id\":\"guidance-1\"}},\"milestone_id\":\"milestone-1\",\"stage\":\"Execution\",\"disposition\":\"performed\",\"summary\":\"Synthetic Execution schema example; not a host acceptance record.\",\"prior_receipt\":null,\"intent_revision\":0,\"inputs\":[],\"details\":{\"result_findings\":[],\"impediments\":[\"Missing capacity evidence.\"],\"action_receipts\":[]}}",
+        "history": [],
+        "trusted": {
+          "descriptor": {
+            "protocol_version": 1,
+            "contract_version": "1.0.0",
+            "capability": "cognitive-execution-v1",
+            "scope": {
+              "episode_id": "ep-1",
+              "task_id": "task-1",
+              "task_revision": 1,
+              "work_id": "work-1",
+              "attempt": 1,
+              "binding": {
+                "instance_id": "runtime-1",
+                "snapshot_id": "snapshot-1",
+                "guidance_id": "guidance-1"
+              }
+            },
+            "cognitive_system_id": "runtime-1",
+            "parent_episode": null,
+            "mode": "read_only",
+            "negotiation": {
+              "kind": "negotiation",
+              "id": "negotiation-1",
+              "sha256": "01f4cab7a00aa61fca666aef943a9e98c2cecb64e8030c27331f6e720d4b3b57"
+            },
+            "protocol_files": [
+              {
+                "path": "cognition/cep/CONSTITUTION.sudo.md",
+                "sha256": "17232cb1ac877b906a9425d17e717647036ce80c918141610f4d1516e2e5f20f",
+                "byte_length": 1109
+              },
+              {
+                "path": "cognition/cep/EXECUTION.sudo.md",
+                "sha256": "935c7da8be74449a54880e661280bbf0330d23296061a2bc036301f716efda70",
+                "byte_length": 3734
+              },
+              {
+                "path": "cognition/cep/FOUNDATIONS.md",
+                "sha256": "09469786d94787d8ae28de2c611151c757919709edcdd845171b85f15fa5e713",
+                "byte_length": 4183
+              },
+              {
+                "path": "cognition/cep/transitions.json",
+                "sha256": "f6563d1c12400eae653ef72d891e664728ff629e98db2bf995150dac752a6b1b",
+                "byte_length": 1878
+              },
+              {
+                "path": "docs/COGNITIVE_EXECUTION.md",
+                "sha256": "3ad3edce9ce1270f8befab100e32ccadb582d32ade8abe8f19aeb7be27e294a1",
+                "byte_length": 32752
+              },
+              {
+                "path": "integration/COGNITIVE_TASK.sudo.md",
+                "sha256": "c1e7227c702bbe89d20726858f15a5b4198f557df1895695bf6abe898fef88b0",
+                "byte_length": 3586
+              },
+              {
+                "path": "schemas/cognitive-task.schema.json",
+                "sha256": "d09c6f7c19402c5e441c78bf65e959d047a5bae99fcb3b04cec93604c201b8dd",
+                "byte_length": 5739
+              },
+              {
+                "path": "schemas/cognitive-context.schema.json",
+                "sha256": "56fafd43510b4d832b576036913db8a5f1773e00ddc5d35e2f643888fedc551b",
+                "byte_length": 11683
+              },
+              {
+                "path": "schemas/cognitive-result.schema.json",
+                "sha256": "1f6afd74a3764d883aea9b87dfe1d7bf7c9f02e9e74fc852f15e9bdd5e25dc03",
+                "byte_length": 9511
+              },
+              {
+                "path": "schemas/cognitive-learning.schema.json",
+                "sha256": "44d0f376bcdc6ba88bee09c377b1a87065509365c1c9f25e8593bd7a3c6c5079",
+                "byte_length": 2555
+              },
+              {
+                "path": "schemas/cep-common.schema.json",
+                "sha256": "5d80e18a3c81e1c44690d1a7009de8aad2852f079db94c6f96025f962d93782e",
+                "byte_length": 12411
+              },
+              {
+                "path": "schemas/cep-descriptor.schema.json",
+                "sha256": "786e098fd75954f620264eb26753ffedeae774a190fb053e2be333b6d1ede289",
+                "byte_length": 2779
+              },
+              {
+                "path": "schemas/cep-orientation.schema.json",
+                "sha256": "c7be1926b25a31ab2188465ab191e1b395931cd10521101936e5025b6da1dea0",
+                "byte_length": 2918
+              },
+              {
+                "path": "schemas/cep-milestone.schema.json",
+                "sha256": "8cebd0be085e268b1835994b2d6a1e4d077a40783e2369258bad7b4980cd8c10",
+                "byte_length": 24216
+              },
+              {
+                "path": "schemas/cep-intent.schema.json",
+                "sha256": "14623a82a0a43ab7d98bb5d6c1af8a22b451fb5c5317ccf59702507c457d9445",
+                "byte_length": 2033
+              },
+              {
+                "path": "schemas/cep-candidate.schema.json",
+                "sha256": "15811fbe78f5cf4658ca64de0a3a932ab5e17b07a39165542c1c9579afd5fe28",
+                "byte_length": 4528
+              },
+              {
+                "path": "schemas/cep-report.schema.json",
+                "sha256": "222d29ce66b99213cbe29000c76672db05429678fab1373a5cdd53340075d8f4",
+                "byte_length": 4381
+              },
+              {
+                "path": "schemas/cep-receipt.schema.json",
+                "sha256": "ac616a7315be37f295e2913665c64dafa2227925e4e2c497b23d0e8b46fdfb5c",
+                "byte_length": 5431
+              },
+              {
+                "path": "schemas/cep-request.schema.json",
+                "sha256": "9bb8dd4fdcc7ca90cc407012f99fabf4a259f8965b528fbf04ce6ddfeb209ada",
+                "byte_length": 1570
+              },
+              {
+                "path": "schemas/cep-status.schema.json",
+                "sha256": "ee46d7ace76361b24bd04d285067d2efdb086fc142e6bda00f1c3f4633d85fac",
+                "byte_length": 2020
+              },
+              {
+                "path": "schemas/cep-negotiation.schema.json",
+                "sha256": "0ddb1b16b0bca69921769616c82474f791c3bfe4dd5a7b8d65ec01cf9a9c24a2",
+                "byte_length": 1218
+              },
+              {
+                "path": "schemas/cep-retention.schema.json",
+                "sha256": "428ecc41d2243182213991ae9c0c81a56733d3161195c3bc435cfd81d31fb124",
+                "byte_length": 1182
+              },
+              {
+                "path": "application/guidance.md",
+                "sha256": "6171269140df2957c927838c565b1c6601d8c58db8b19a50e0009971d5cd347d",
+                "byte_length": 41
+              }
+            ],
+            "required_stages": [
+              "Orientation",
+              "IntentFormation",
+              "Investigation",
+              "Execution",
+              "Evaluation",
+              "Reflection",
+              "Consolidation"
+            ],
+            "limits": {
+              "milestone_requests": 32,
+              "stage_events": 16,
+              "milestone_bytes": 131072,
+              "orientation_records": 16,
+              "orientation_bytes": 32768,
+              "intent_revisions": 2,
+              "investigation_rounds": 4,
+              "reflection_bytes": 8192,
+              "report_bytes": 32768,
+              "candidate_bytes": 32768,
+              "elapsed_ms": 10000
+            },
+            "operations": [
+              "cep-status",
+              "cep-milestone"
+            ],
+            "issued_slots": [
+              {
+                "slot_id": "slot-result",
+                "path": "result.json",
+                "required": true
+              },
+              {
+                "slot_id": "slot-execution",
+                "path": "execution.json",
+                "required": true
+              }
+            ],
+            "authority_reference": "policy-1",
+            "created_at": "2026-12-01T07:00:00Z",
+            "deadline": "2026-12-01T07:00:10Z"
+          },
+          "orientation": {
+            "protocol_version": 1,
+            "scope": {
+              "episode_id": "ep-1",
+              "task_id": "task-1",
+              "task_revision": 1,
+              "work_id": "work-1",
+              "attempt": 1,
+              "binding": {
+                "instance_id": "runtime-1",
+                "snapshot_id": "snapshot-1",
+                "guidance_id": "guidance-1"
+              }
+            },
+            "orientation_id": "orientation-1",
+            "descriptor_sha256": "ea7d1859f35b8dfd5851447519c93c9ca282e97a64b0ca760d118708e6050efb",
+            "purpose": "Answer a synthetic question within the authorized snapshot.",
+            "current_capabilities": [
+              "cognitive-task-v1",
+              "cognitive-context-v1",
+              "cognitive-result-v1",
+              "cognitive-execution-v1"
+            ],
+            "constraints": [
+              "read_only; no external actions"
+            ],
+            "profile_references": [],
+            "records": [],
+            "memory_state": "empty",
+            "memory_required": false,
+            "truncated": false,
+            "coverage_notes": [
+              "No semantic records in this synthetic empty snapshot."
+            ],
+            "open_objectives": []
+          },
+          "descriptor_sha256": "ea7d1859f35b8dfd5851447519c93c9ca282e97a64b0ca760d118708e6050efb",
+          "orientation_sha256": "4c3aed5ce40e87fa96ce2608316ee793a982fb04467034b8639f00a67b43776d",
+          "orientationUtf8": "{\"protocol_version\":1,\"scope\":{\"episode_id\":\"ep-1\",\"task_id\":\"task-1\",\"task_revision\":1,\"work_id\":\"work-1\",\"attempt\":1,\"binding\":{\"instance_id\":\"runtime-1\",\"snapshot_id\":\"snapshot-1\",\"guidance_id\":\"guidance-1\"}},\"orientation_id\":\"orientation-1\",\"descriptor_sha256\":\"ea7d1859f35b8dfd5851447519c93c9ca282e97a64b0ca760d118708e6050efb\",\"purpose\":\"Answer a synthetic question within the authorized snapshot.\",\"current_capabilities\":[\"cognitive-task-v1\",\"cognitive-context-v1\",\"cognitive-result-v1\",\"cognitive-execution-v1\"],\"constraints\":[\"read_only; no external actions\"],\"profile_references\":[],\"records\":[],\"memory_state\":\"empty\",\"memory_required\":false,\"truncated\":false,\"coverage_notes\":[\"No semantic records in this synthetic empty snapshot.\"],\"open_objectives\":[]}",
+          "task": {
+            "protocol_version": 1,
+            "task_id": "task-1",
+            "conversation_id": "conversation-1",
+            "binding": {
+              "instance_id": "runtime-1",
+              "snapshot_id": "snapshot-1",
+              "guidance_id": "guidance-1"
+            },
+            "mode": "read_only",
+            "messages": [
+              {
+                "id": "user-1",
+                "kind": "user_question",
+                "author": "user",
+                "text": "What capacity is supported?",
+                "reply_to": [],
+                "intent": {
+                  "category": "ask",
+                  "origin": "user",
+                  "basis": "explicit",
+                  "description": "Ask about capacity.",
+                  "uncertainty": []
+                }
+              }
+            ],
+            "scope": {
+              "subject_ids": [],
+              "valid_at": null
+            },
+            "limits": {
+              "rounds": 4,
+              "context_requests": 8,
+              "claims": 10,
+              "source_bytes": 4000,
+              "expansion_budget": 100,
+              "elapsed_ms": 10000
+            }
+          },
+          "records": [
+            {
+              "kind": "negotiation",
+              "id": "negotiation-1",
+              "utf8": "{\"protocol_version\":1,\"request_id\":\"request-1\",\"requested\":\"cognitive-execution-v1\",\"requirement\":\"required\",\"allow_base_fallback\":false,\"selected\":\"cognitive-execution-v1\",\"reason\":\"Synthetic contract choice.\",\"authorization_reference\":null}",
+              "instance_id": "runtime-1",
+              "delivered": true
+            },
+            {
+              "kind": "orientation",
+              "id": "orientation-1",
+              "utf8": "{\"protocol_version\":1,\"scope\":{\"episode_id\":\"ep-1\",\"task_id\":\"task-1\",\"task_revision\":1,\"work_id\":\"work-1\",\"attempt\":1,\"binding\":{\"instance_id\":\"runtime-1\",\"snapshot_id\":\"snapshot-1\",\"guidance_id\":\"guidance-1\"}},\"orientation_id\":\"orientation-1\",\"descriptor_sha256\":\"ea7d1859f35b8dfd5851447519c93c9ca282e97a64b0ca760d118708e6050efb\",\"purpose\":\"Answer a synthetic question within the authorized snapshot.\",\"current_capabilities\":[\"cognitive-task-v1\",\"cognitive-context-v1\",\"cognitive-result-v1\",\"cognitive-execution-v1\"],\"constraints\":[\"read_only; no external actions\"],\"profile_references\":[],\"records\":[],\"memory_state\":\"empty\",\"memory_required\":false,\"truncated\":false,\"coverage_notes\":[\"No semantic records in this synthetic empty snapshot.\"],\"open_objectives\":[]}",
+              "instance_id": "runtime-1",
+              "delivered": true
+            }
+          ],
+          "history": [],
+          "openRound": null,
+          "outputs": [],
+          "trusted": {
+            "binding": {
+              "instance_id": "runtime-1",
+              "snapshot_id": "snapshot-1",
+              "guidance_id": "guidance-1"
+            },
+            "claims": [],
+            "sources": [],
+            "coverage": {
+              "truncated": false,
+              "pending_count": 0,
+              "valid_at": null
+            },
+            "usage": {
+              "rounds": 0,
+              "context_requests": 0,
+              "source_bytes": 0,
+              "elapsed_ms": 0
+            }
+          },
+          "cep_state": "active",
+          "stop_reason": null,
+          "operationalFollowUps": []
+        }
+      },
+      "error": "transition_invalid"
+    },
+    {
+      "id": "cep-proposed-lesson",
+      "operation": "cep-candidate",
+      "input": {
+        "value": {
+          "protocol_version": 1,
+          "scope": {
+            "episode_id": "ep-1",
+            "task_id": "task-1",
+            "task_revision": 1,
+            "work_id": "work-1",
+            "attempt": 1,
+            "binding": {
+              "instance_id": "runtime-1",
+              "snapshot_id": "snapshot-1",
+              "guidance_id": "guidance-1"
+            }
+          },
+          "candidate_id": "candidate-lesson",
+          "kind": "lesson",
+          "statement": "A zero-hit search does not establish absence.",
+          "applicability": [
+            "Non-exhaustive retrieval."
+          ],
+          "exclusions": [
+            "Authoritatively exhaustive enumeration."
+          ],
+          "origin_episodes": [
+            {
+              "kind": "episode",
+              "id": "ep-prior",
+              "sha256": "bb63ea5d3c3d5b29cd5755e6879db3eb276bcc3fcb8a34492be13688da946c46"
+            }
+          ],
+          "evidence": [],
+          "counterevidence": [],
+          "uncertainty": [
+            "Transfer usefulness is untested."
+          ],
+          "verification_needed": [
+            "Held-out exhaustive and non-exhaustive comparisons."
+          ],
+          "supersedes": null,
+          "evaluation_references": [],
+          "strategy": null,
+          "experiment": null,
+          "learning_proposal_id": null,
+          "adoption_state": "proposed"
+        },
+        "trusted": {
+          "descriptor": {
+            "protocol_version": 1,
+            "contract_version": "1.0.0",
+            "capability": "cognitive-execution-v1",
+            "scope": {
+              "episode_id": "ep-1",
+              "task_id": "task-1",
+              "task_revision": 1,
+              "work_id": "work-1",
+              "attempt": 1,
+              "binding": {
+                "instance_id": "runtime-1",
+                "snapshot_id": "snapshot-1",
+                "guidance_id": "guidance-1"
+              }
+            },
+            "cognitive_system_id": "runtime-1",
+            "parent_episode": null,
+            "mode": "propose_learning",
+            "negotiation": {
+              "kind": "negotiation",
+              "id": "negotiation-1",
+              "sha256": "01f4cab7a00aa61fca666aef943a9e98c2cecb64e8030c27331f6e720d4b3b57"
+            },
+            "protocol_files": [
+              {
+                "path": "cognition/cep/CONSTITUTION.sudo.md",
+                "sha256": "17232cb1ac877b906a9425d17e717647036ce80c918141610f4d1516e2e5f20f",
+                "byte_length": 1109
+              },
+              {
+                "path": "cognition/cep/EXECUTION.sudo.md",
+                "sha256": "935c7da8be74449a54880e661280bbf0330d23296061a2bc036301f716efda70",
+                "byte_length": 3734
+              },
+              {
+                "path": "cognition/cep/FOUNDATIONS.md",
+                "sha256": "09469786d94787d8ae28de2c611151c757919709edcdd845171b85f15fa5e713",
+                "byte_length": 4183
+              },
+              {
+                "path": "cognition/cep/transitions.json",
+                "sha256": "f6563d1c12400eae653ef72d891e664728ff629e98db2bf995150dac752a6b1b",
+                "byte_length": 1878
+              },
+              {
+                "path": "docs/COGNITIVE_EXECUTION.md",
+                "sha256": "3ad3edce9ce1270f8befab100e32ccadb582d32ade8abe8f19aeb7be27e294a1",
+                "byte_length": 32752
+              },
+              {
+                "path": "integration/COGNITIVE_TASK.sudo.md",
+                "sha256": "c1e7227c702bbe89d20726858f15a5b4198f557df1895695bf6abe898fef88b0",
+                "byte_length": 3586
+              },
+              {
+                "path": "schemas/cognitive-task.schema.json",
+                "sha256": "d09c6f7c19402c5e441c78bf65e959d047a5bae99fcb3b04cec93604c201b8dd",
+                "byte_length": 5739
+              },
+              {
+                "path": "schemas/cognitive-context.schema.json",
+                "sha256": "56fafd43510b4d832b576036913db8a5f1773e00ddc5d35e2f643888fedc551b",
+                "byte_length": 11683
+              },
+              {
+                "path": "schemas/cognitive-result.schema.json",
+                "sha256": "1f6afd74a3764d883aea9b87dfe1d7bf7c9f02e9e74fc852f15e9bdd5e25dc03",
+                "byte_length": 9511
+              },
+              {
+                "path": "schemas/cognitive-learning.schema.json",
+                "sha256": "44d0f376bcdc6ba88bee09c377b1a87065509365c1c9f25e8593bd7a3c6c5079",
+                "byte_length": 2555
+              },
+              {
+                "path": "schemas/cep-common.schema.json",
+                "sha256": "5d80e18a3c81e1c44690d1a7009de8aad2852f079db94c6f96025f962d93782e",
+                "byte_length": 12411
+              },
+              {
+                "path": "schemas/cep-descriptor.schema.json",
+                "sha256": "786e098fd75954f620264eb26753ffedeae774a190fb053e2be333b6d1ede289",
+                "byte_length": 2779
+              },
+              {
+                "path": "schemas/cep-orientation.schema.json",
+                "sha256": "c7be1926b25a31ab2188465ab191e1b395931cd10521101936e5025b6da1dea0",
+                "byte_length": 2918
+              },
+              {
+                "path": "schemas/cep-milestone.schema.json",
+                "sha256": "8cebd0be085e268b1835994b2d6a1e4d077a40783e2369258bad7b4980cd8c10",
+                "byte_length": 24216
+              },
+              {
+                "path": "schemas/cep-intent.schema.json",
+                "sha256": "14623a82a0a43ab7d98bb5d6c1af8a22b451fb5c5317ccf59702507c457d9445",
+                "byte_length": 2033
+              },
+              {
+                "path": "schemas/cep-candidate.schema.json",
+                "sha256": "15811fbe78f5cf4658ca64de0a3a932ab5e17b07a39165542c1c9579afd5fe28",
+                "byte_length": 4528
+              },
+              {
+                "path": "schemas/cep-report.schema.json",
+                "sha256": "222d29ce66b99213cbe29000c76672db05429678fab1373a5cdd53340075d8f4",
+                "byte_length": 4381
+              },
+              {
+                "path": "schemas/cep-receipt.schema.json",
+                "sha256": "ac616a7315be37f295e2913665c64dafa2227925e4e2c497b23d0e8b46fdfb5c",
+                "byte_length": 5431
+              },
+              {
+                "path": "schemas/cep-request.schema.json",
+                "sha256": "9bb8dd4fdcc7ca90cc407012f99fabf4a259f8965b528fbf04ce6ddfeb209ada",
+                "byte_length": 1570
+              },
+              {
+                "path": "schemas/cep-status.schema.json",
+                "sha256": "ee46d7ace76361b24bd04d285067d2efdb086fc142e6bda00f1c3f4633d85fac",
+                "byte_length": 2020
+              },
+              {
+                "path": "schemas/cep-negotiation.schema.json",
+                "sha256": "0ddb1b16b0bca69921769616c82474f791c3bfe4dd5a7b8d65ec01cf9a9c24a2",
+                "byte_length": 1218
+              },
+              {
+                "path": "schemas/cep-retention.schema.json",
+                "sha256": "428ecc41d2243182213991ae9c0c81a56733d3161195c3bc435cfd81d31fb124",
+                "byte_length": 1182
+              },
+              {
+                "path": "application/guidance.md",
+                "sha256": "6171269140df2957c927838c565b1c6601d8c58db8b19a50e0009971d5cd347d",
+                "byte_length": 41
+              }
+            ],
+            "required_stages": [
+              "Orientation",
+              "IntentFormation",
+              "Investigation",
+              "Execution",
+              "Evaluation",
+              "Reflection",
+              "Consolidation"
+            ],
+            "limits": {
+              "milestone_requests": 32,
+              "stage_events": 16,
+              "milestone_bytes": 131072,
+              "orientation_records": 16,
+              "orientation_bytes": 32768,
+              "intent_revisions": 2,
+              "investigation_rounds": 4,
+              "reflection_bytes": 8192,
+              "report_bytes": 32768,
+              "candidate_bytes": 32768,
+              "elapsed_ms": 10000
+            },
+            "operations": [
+              "cep-status",
+              "cep-milestone"
+            ],
+            "issued_slots": [
+              {
+                "slot_id": "slot-result",
+                "path": "result.json",
+                "required": true
+              },
+              {
+                "slot_id": "slot-execution",
+                "path": "execution.json",
+                "required": true
+              },
+              {
+                "slot_id": "slot-learning",
+                "path": "learning.json",
+                "required": false
+              }
+            ],
+            "authority_reference": "policy-1",
+            "created_at": "2026-12-01T07:00:00Z",
+            "deadline": "2026-12-01T07:00:10Z"
+          },
+          "orientation": {
+            "protocol_version": 1,
+            "scope": {
+              "episode_id": "ep-1",
+              "task_id": "task-1",
+              "task_revision": 1,
+              "work_id": "work-1",
+              "attempt": 1,
+              "binding": {
+                "instance_id": "runtime-1",
+                "snapshot_id": "snapshot-1",
+                "guidance_id": "guidance-1"
+              }
+            },
+            "orientation_id": "orientation-1",
+            "descriptor_sha256": "23d9dea7c4bd5faff6ca0a86e85f98d922bccae86bdd273865ce4d6e6f1b3574",
+            "purpose": "Answer a synthetic question within the authorized snapshot.",
+            "current_capabilities": [
+              "cognitive-task-v1",
+              "cognitive-context-v1",
+              "cognitive-result-v1",
+              "cognitive-execution-v1"
+            ],
+            "constraints": [
+              "read_only; no external actions"
+            ],
+            "profile_references": [],
+            "records": [],
+            "memory_state": "empty",
+            "memory_required": false,
+            "truncated": false,
+            "coverage_notes": [
+              "No semantic records in this synthetic empty snapshot."
+            ],
+            "open_objectives": []
+          },
+          "descriptor_sha256": "23d9dea7c4bd5faff6ca0a86e85f98d922bccae86bdd273865ce4d6e6f1b3574",
+          "orientation_sha256": "e1094db95016c86c86863cde103799cf702400a689cb377c4d9b07996244e85f",
+          "orientationUtf8": "{\"protocol_version\":1,\"scope\":{\"episode_id\":\"ep-1\",\"task_id\":\"task-1\",\"task_revision\":1,\"work_id\":\"work-1\",\"attempt\":1,\"binding\":{\"instance_id\":\"runtime-1\",\"snapshot_id\":\"snapshot-1\",\"guidance_id\":\"guidance-1\"}},\"orientation_id\":\"orientation-1\",\"descriptor_sha256\":\"23d9dea7c4bd5faff6ca0a86e85f98d922bccae86bdd273865ce4d6e6f1b3574\",\"purpose\":\"Answer a synthetic question within the authorized snapshot.\",\"current_capabilities\":[\"cognitive-task-v1\",\"cognitive-context-v1\",\"cognitive-result-v1\",\"cognitive-execution-v1\"],\"constraints\":[\"read_only; no external actions\"],\"profile_references\":[],\"records\":[],\"memory_state\":\"empty\",\"memory_required\":false,\"truncated\":false,\"coverage_notes\":[\"No semantic records in this synthetic empty snapshot.\"],\"open_objectives\":[]}",
+          "task": {
+            "protocol_version": 1,
+            "task_id": "task-1",
+            "conversation_id": "conversation-1",
+            "binding": {
+              "instance_id": "runtime-1",
+              "snapshot_id": "snapshot-1",
+              "guidance_id": "guidance-1"
+            },
+            "mode": "propose_learning",
+            "messages": [
+              {
+                "id": "user-1",
+                "kind": "user_question",
+                "author": "user",
+                "text": "What capacity is supported?",
+                "reply_to": [],
+                "intent": {
+                  "category": "ask",
+                  "origin": "user",
+                  "basis": "explicit",
+                  "description": "Ask about capacity.",
+                  "uncertainty": []
+                }
+              }
+            ],
+            "scope": {
+              "subject_ids": [],
+              "valid_at": null
+            },
+            "limits": {
+              "rounds": 4,
+              "context_requests": 8,
+              "claims": 10,
+              "source_bytes": 4000,
+              "expansion_budget": 100,
+              "elapsed_ms": 10000
+            }
+          },
+          "records": [
+            {
+              "kind": "negotiation",
+              "id": "negotiation-1",
+              "utf8": "{\"protocol_version\":1,\"request_id\":\"request-1\",\"requested\":\"cognitive-execution-v1\",\"requirement\":\"required\",\"allow_base_fallback\":false,\"selected\":\"cognitive-execution-v1\",\"reason\":\"Synthetic contract choice.\",\"authorization_reference\":null}",
+              "instance_id": "runtime-1",
+              "delivered": true
+            },
+            {
+              "kind": "orientation",
+              "id": "orientation-1",
+              "utf8": "{\"protocol_version\":1,\"scope\":{\"episode_id\":\"ep-1\",\"task_id\":\"task-1\",\"task_revision\":1,\"work_id\":\"work-1\",\"attempt\":1,\"binding\":{\"instance_id\":\"runtime-1\",\"snapshot_id\":\"snapshot-1\",\"guidance_id\":\"guidance-1\"}},\"orientation_id\":\"orientation-1\",\"descriptor_sha256\":\"23d9dea7c4bd5faff6ca0a86e85f98d922bccae86bdd273865ce4d6e6f1b3574\",\"purpose\":\"Answer a synthetic question within the authorized snapshot.\",\"current_capabilities\":[\"cognitive-task-v1\",\"cognitive-context-v1\",\"cognitive-result-v1\",\"cognitive-execution-v1\"],\"constraints\":[\"read_only; no external actions\"],\"profile_references\":[],\"records\":[],\"memory_state\":\"empty\",\"memory_required\":false,\"truncated\":false,\"coverage_notes\":[\"No semantic records in this synthetic empty snapshot.\"],\"open_objectives\":[]}",
+              "instance_id": "runtime-1",
+              "delivered": true
+            },
+            {
+              "kind": "episode",
+              "id": "ep-prior",
+              "utf8": "{\"episode\":\"synthetic-prior\"}",
+              "instance_id": "runtime-1",
+              "delivered": true
+            }
+          ],
+          "history": [],
+          "openRound": null,
+          "outputs": [],
+          "trusted": {
+            "binding": {
+              "instance_id": "runtime-1",
+              "snapshot_id": "snapshot-1",
+              "guidance_id": "guidance-1"
+            },
+            "claims": [],
+            "sources": [],
+            "coverage": {
+              "truncated": false,
+              "pending_count": 0,
+              "valid_at": null
+            },
+            "usage": {
+              "rounds": 0,
+              "context_requests": 0,
+              "source_bytes": 0,
+              "elapsed_ms": 0
+            }
+          },
+          "cep_state": "active",
+          "stop_reason": null,
+          "operationalFollowUps": []
+        }
+      },
+      "expected": {
+        "valid": true
+      }
+    },
+    {
+      "id": "cep-read-only-lesson",
+      "operation": "cep-candidate",
+      "input": {
+        "value": {
+          "protocol_version": 1,
+          "scope": {
+            "episode_id": "ep-1",
+            "task_id": "task-1",
+            "task_revision": 1,
+            "work_id": "work-1",
+            "attempt": 1,
+            "binding": {
+              "instance_id": "runtime-1",
+              "snapshot_id": "snapshot-1",
+              "guidance_id": "guidance-1"
+            }
+          },
+          "candidate_id": "candidate-lesson",
+          "kind": "lesson",
+          "statement": "A zero-hit search does not establish absence.",
+          "applicability": [
+            "Non-exhaustive retrieval."
+          ],
+          "exclusions": [
+            "Authoritatively exhaustive enumeration."
+          ],
+          "origin_episodes": [
+            {
+              "kind": "episode",
+              "id": "ep-prior",
+              "sha256": "bb63ea5d3c3d5b29cd5755e6879db3eb276bcc3fcb8a34492be13688da946c46"
+            }
+          ],
+          "evidence": [],
+          "counterevidence": [],
+          "uncertainty": [
+            "Transfer usefulness is untested."
+          ],
+          "verification_needed": [
+            "Held-out exhaustive and non-exhaustive comparisons."
+          ],
+          "supersedes": null,
+          "evaluation_references": [],
+          "strategy": null,
+          "experiment": null,
+          "learning_proposal_id": null,
+          "adoption_state": "proposed"
+        },
+        "trusted": {
+          "descriptor": {
+            "protocol_version": 1,
+            "contract_version": "1.0.0",
+            "capability": "cognitive-execution-v1",
+            "scope": {
+              "episode_id": "ep-1",
+              "task_id": "task-1",
+              "task_revision": 1,
+              "work_id": "work-1",
+              "attempt": 1,
+              "binding": {
+                "instance_id": "runtime-1",
+                "snapshot_id": "snapshot-1",
+                "guidance_id": "guidance-1"
+              }
+            },
+            "cognitive_system_id": "runtime-1",
+            "parent_episode": null,
+            "mode": "read_only",
+            "negotiation": {
+              "kind": "negotiation",
+              "id": "negotiation-1",
+              "sha256": "01f4cab7a00aa61fca666aef943a9e98c2cecb64e8030c27331f6e720d4b3b57"
+            },
+            "protocol_files": [
+              {
+                "path": "cognition/cep/CONSTITUTION.sudo.md",
+                "sha256": "17232cb1ac877b906a9425d17e717647036ce80c918141610f4d1516e2e5f20f",
+                "byte_length": 1109
+              },
+              {
+                "path": "cognition/cep/EXECUTION.sudo.md",
+                "sha256": "935c7da8be74449a54880e661280bbf0330d23296061a2bc036301f716efda70",
+                "byte_length": 3734
+              },
+              {
+                "path": "cognition/cep/FOUNDATIONS.md",
+                "sha256": "09469786d94787d8ae28de2c611151c757919709edcdd845171b85f15fa5e713",
+                "byte_length": 4183
+              },
+              {
+                "path": "cognition/cep/transitions.json",
+                "sha256": "f6563d1c12400eae653ef72d891e664728ff629e98db2bf995150dac752a6b1b",
+                "byte_length": 1878
+              },
+              {
+                "path": "docs/COGNITIVE_EXECUTION.md",
+                "sha256": "3ad3edce9ce1270f8befab100e32ccadb582d32ade8abe8f19aeb7be27e294a1",
+                "byte_length": 32752
+              },
+              {
+                "path": "integration/COGNITIVE_TASK.sudo.md",
+                "sha256": "c1e7227c702bbe89d20726858f15a5b4198f557df1895695bf6abe898fef88b0",
+                "byte_length": 3586
+              },
+              {
+                "path": "schemas/cognitive-task.schema.json",
+                "sha256": "d09c6f7c19402c5e441c78bf65e959d047a5bae99fcb3b04cec93604c201b8dd",
+                "byte_length": 5739
+              },
+              {
+                "path": "schemas/cognitive-context.schema.json",
+                "sha256": "56fafd43510b4d832b576036913db8a5f1773e00ddc5d35e2f643888fedc551b",
+                "byte_length": 11683
+              },
+              {
+                "path": "schemas/cognitive-result.schema.json",
+                "sha256": "1f6afd74a3764d883aea9b87dfe1d7bf7c9f02e9e74fc852f15e9bdd5e25dc03",
+                "byte_length": 9511
+              },
+              {
+                "path": "schemas/cognitive-learning.schema.json",
+                "sha256": "44d0f376bcdc6ba88bee09c377b1a87065509365c1c9f25e8593bd7a3c6c5079",
+                "byte_length": 2555
+              },
+              {
+                "path": "schemas/cep-common.schema.json",
+                "sha256": "5d80e18a3c81e1c44690d1a7009de8aad2852f079db94c6f96025f962d93782e",
+                "byte_length": 12411
+              },
+              {
+                "path": "schemas/cep-descriptor.schema.json",
+                "sha256": "786e098fd75954f620264eb26753ffedeae774a190fb053e2be333b6d1ede289",
+                "byte_length": 2779
+              },
+              {
+                "path": "schemas/cep-orientation.schema.json",
+                "sha256": "c7be1926b25a31ab2188465ab191e1b395931cd10521101936e5025b6da1dea0",
+                "byte_length": 2918
+              },
+              {
+                "path": "schemas/cep-milestone.schema.json",
+                "sha256": "8cebd0be085e268b1835994b2d6a1e4d077a40783e2369258bad7b4980cd8c10",
+                "byte_length": 24216
+              },
+              {
+                "path": "schemas/cep-intent.schema.json",
+                "sha256": "14623a82a0a43ab7d98bb5d6c1af8a22b451fb5c5317ccf59702507c457d9445",
+                "byte_length": 2033
+              },
+              {
+                "path": "schemas/cep-candidate.schema.json",
+                "sha256": "15811fbe78f5cf4658ca64de0a3a932ab5e17b07a39165542c1c9579afd5fe28",
+                "byte_length": 4528
+              },
+              {
+                "path": "schemas/cep-report.schema.json",
+                "sha256": "222d29ce66b99213cbe29000c76672db05429678fab1373a5cdd53340075d8f4",
+                "byte_length": 4381
+              },
+              {
+                "path": "schemas/cep-receipt.schema.json",
+                "sha256": "ac616a7315be37f295e2913665c64dafa2227925e4e2c497b23d0e8b46fdfb5c",
+                "byte_length": 5431
+              },
+              {
+                "path": "schemas/cep-request.schema.json",
+                "sha256": "9bb8dd4fdcc7ca90cc407012f99fabf4a259f8965b528fbf04ce6ddfeb209ada",
+                "byte_length": 1570
+              },
+              {
+                "path": "schemas/cep-status.schema.json",
+                "sha256": "ee46d7ace76361b24bd04d285067d2efdb086fc142e6bda00f1c3f4633d85fac",
+                "byte_length": 2020
+              },
+              {
+                "path": "schemas/cep-negotiation.schema.json",
+                "sha256": "0ddb1b16b0bca69921769616c82474f791c3bfe4dd5a7b8d65ec01cf9a9c24a2",
+                "byte_length": 1218
+              },
+              {
+                "path": "schemas/cep-retention.schema.json",
+                "sha256": "428ecc41d2243182213991ae9c0c81a56733d3161195c3bc435cfd81d31fb124",
+                "byte_length": 1182
+              },
+              {
+                "path": "application/guidance.md",
+                "sha256": "6171269140df2957c927838c565b1c6601d8c58db8b19a50e0009971d5cd347d",
+                "byte_length": 41
+              }
+            ],
+            "required_stages": [
+              "Orientation",
+              "IntentFormation",
+              "Investigation",
+              "Execution",
+              "Evaluation",
+              "Reflection",
+              "Consolidation"
+            ],
+            "limits": {
+              "milestone_requests": 32,
+              "stage_events": 16,
+              "milestone_bytes": 131072,
+              "orientation_records": 16,
+              "orientation_bytes": 32768,
+              "intent_revisions": 2,
+              "investigation_rounds": 4,
+              "reflection_bytes": 8192,
+              "report_bytes": 32768,
+              "candidate_bytes": 32768,
+              "elapsed_ms": 10000
+            },
+            "operations": [
+              "cep-status",
+              "cep-milestone"
+            ],
+            "issued_slots": [
+              {
+                "slot_id": "slot-result",
+                "path": "result.json",
+                "required": true
+              },
+              {
+                "slot_id": "slot-execution",
+                "path": "execution.json",
+                "required": true
+              }
+            ],
+            "authority_reference": "policy-1",
+            "created_at": "2026-12-01T07:00:00Z",
+            "deadline": "2026-12-01T07:00:10Z"
+          },
+          "orientation": {
+            "protocol_version": 1,
+            "scope": {
+              "episode_id": "ep-1",
+              "task_id": "task-1",
+              "task_revision": 1,
+              "work_id": "work-1",
+              "attempt": 1,
+              "binding": {
+                "instance_id": "runtime-1",
+                "snapshot_id": "snapshot-1",
+                "guidance_id": "guidance-1"
+              }
+            },
+            "orientation_id": "orientation-1",
+            "descriptor_sha256": "ea7d1859f35b8dfd5851447519c93c9ca282e97a64b0ca760d118708e6050efb",
+            "purpose": "Answer a synthetic question within the authorized snapshot.",
+            "current_capabilities": [
+              "cognitive-task-v1",
+              "cognitive-context-v1",
+              "cognitive-result-v1",
+              "cognitive-execution-v1"
+            ],
+            "constraints": [
+              "read_only; no external actions"
+            ],
+            "profile_references": [],
+            "records": [],
+            "memory_state": "empty",
+            "memory_required": false,
+            "truncated": false,
+            "coverage_notes": [
+              "No semantic records in this synthetic empty snapshot."
+            ],
+            "open_objectives": []
+          },
+          "descriptor_sha256": "ea7d1859f35b8dfd5851447519c93c9ca282e97a64b0ca760d118708e6050efb",
+          "orientation_sha256": "4c3aed5ce40e87fa96ce2608316ee793a982fb04467034b8639f00a67b43776d",
+          "orientationUtf8": "{\"protocol_version\":1,\"scope\":{\"episode_id\":\"ep-1\",\"task_id\":\"task-1\",\"task_revision\":1,\"work_id\":\"work-1\",\"attempt\":1,\"binding\":{\"instance_id\":\"runtime-1\",\"snapshot_id\":\"snapshot-1\",\"guidance_id\":\"guidance-1\"}},\"orientation_id\":\"orientation-1\",\"descriptor_sha256\":\"ea7d1859f35b8dfd5851447519c93c9ca282e97a64b0ca760d118708e6050efb\",\"purpose\":\"Answer a synthetic question within the authorized snapshot.\",\"current_capabilities\":[\"cognitive-task-v1\",\"cognitive-context-v1\",\"cognitive-result-v1\",\"cognitive-execution-v1\"],\"constraints\":[\"read_only; no external actions\"],\"profile_references\":[],\"records\":[],\"memory_state\":\"empty\",\"memory_required\":false,\"truncated\":false,\"coverage_notes\":[\"No semantic records in this synthetic empty snapshot.\"],\"open_objectives\":[]}",
+          "task": {
+            "protocol_version": 1,
+            "task_id": "task-1",
+            "conversation_id": "conversation-1",
+            "binding": {
+              "instance_id": "runtime-1",
+              "snapshot_id": "snapshot-1",
+              "guidance_id": "guidance-1"
+            },
+            "mode": "read_only",
+            "messages": [
+              {
+                "id": "user-1",
+                "kind": "user_question",
+                "author": "user",
+                "text": "What capacity is supported?",
+                "reply_to": [],
+                "intent": {
+                  "category": "ask",
+                  "origin": "user",
+                  "basis": "explicit",
+                  "description": "Ask about capacity.",
+                  "uncertainty": []
+                }
+              }
+            ],
+            "scope": {
+              "subject_ids": [],
+              "valid_at": null
+            },
+            "limits": {
+              "rounds": 4,
+              "context_requests": 8,
+              "claims": 10,
+              "source_bytes": 4000,
+              "expansion_budget": 100,
+              "elapsed_ms": 10000
+            }
+          },
+          "records": [
+            {
+              "kind": "negotiation",
+              "id": "negotiation-1",
+              "utf8": "{\"protocol_version\":1,\"request_id\":\"request-1\",\"requested\":\"cognitive-execution-v1\",\"requirement\":\"required\",\"allow_base_fallback\":false,\"selected\":\"cognitive-execution-v1\",\"reason\":\"Synthetic contract choice.\",\"authorization_reference\":null}",
+              "instance_id": "runtime-1",
+              "delivered": true
+            },
+            {
+              "kind": "orientation",
+              "id": "orientation-1",
+              "utf8": "{\"protocol_version\":1,\"scope\":{\"episode_id\":\"ep-1\",\"task_id\":\"task-1\",\"task_revision\":1,\"work_id\":\"work-1\",\"attempt\":1,\"binding\":{\"instance_id\":\"runtime-1\",\"snapshot_id\":\"snapshot-1\",\"guidance_id\":\"guidance-1\"}},\"orientation_id\":\"orientation-1\",\"descriptor_sha256\":\"ea7d1859f35b8dfd5851447519c93c9ca282e97a64b0ca760d118708e6050efb\",\"purpose\":\"Answer a synthetic question within the authorized snapshot.\",\"current_capabilities\":[\"cognitive-task-v1\",\"cognitive-context-v1\",\"cognitive-result-v1\",\"cognitive-execution-v1\"],\"constraints\":[\"read_only; no external actions\"],\"profile_references\":[],\"records\":[],\"memory_state\":\"empty\",\"memory_required\":false,\"truncated\":false,\"coverage_notes\":[\"No semantic records in this synthetic empty snapshot.\"],\"open_objectives\":[]}",
+              "instance_id": "runtime-1",
+              "delivered": true
+            }
+          ],
+          "history": [],
+          "openRound": null,
+          "outputs": [],
+          "trusted": {
+            "binding": {
+              "instance_id": "runtime-1",
+              "snapshot_id": "snapshot-1",
+              "guidance_id": "guidance-1"
+            },
+            "claims": [],
+            "sources": [],
+            "coverage": {
+              "truncated": false,
+              "pending_count": 0,
+              "valid_at": null
+            },
+            "usage": {
+              "rounds": 0,
+              "context_requests": 0,
+              "source_bytes": 0,
+              "elapsed_ms": 0
+            }
+          },
+          "cep_state": "active",
+          "stop_reason": null,
+          "operationalFollowUps": []
+        }
+      },
+      "error": "unauthorized"
+    },
+    {
+      "id": "cep-actual-seven-stages",
+      "operation": "cep-report",
+      "input": {
+        "utf8": "{\"protocol_version\":1,\"scope\":{\"episode_id\":\"ep-1\",\"task_id\":\"task-1\",\"task_revision\":1,\"work_id\":\"work-1\",\"attempt\":1,\"binding\":{\"instance_id\":\"runtime-1\",\"snapshot_id\":\"snapshot-1\",\"guidance_id\":\"guidance-1\"}},\"report_id\":\"report-1\",\"descriptor_sha256\":\"ea7d1859f35b8dfd5851447519c93c9ca282e97a64b0ca760d118708e6050efb\",\"orientation_sha256\":\"4c3aed5ce40e87fa96ce2608316ee793a982fb04467034b8639f00a67b43776d\",\"accepted_receipts\":[{\"kind\":\"host_receipt\",\"id\":\"ep-1-receipt-1\",\"sha256\":\"e0e7273245d4056056fbd72762c44739e18fba9f1bc39f5631058029622b7038\"},{\"kind\":\"host_receipt\",\"id\":\"ep-1-receipt-2\",\"sha256\":\"91a0f5131c56b88c1509ee53a2b2c3fad43f9c8a4696e677b55501eb17531a5a\"},{\"kind\":\"host_receipt\",\"id\":\"ep-1-receipt-3\",\"sha256\":\"49f57b7a0c9b27cb159fa8e72c9dc47e1f0b6f24a599869dd6cc04b24a55eb93\"},{\"kind\":\"host_receipt\",\"id\":\"ep-1-receipt-4\",\"sha256\":\"909cff6e1df845706fe91a88cf997127049d78ae6d7942e928d0398ba762e092\"},{\"kind\":\"host_receipt\",\"id\":\"ep-1-receipt-5\",\"sha256\":\"e1211bec05a2cf838c76ea7fbbdd18be167b1bf65183d49adc166ef6934da5c1\"},{\"kind\":\"host_receipt\",\"id\":\"ep-1-receipt-6\",\"sha256\":\"a91ae79adf824b3047916ff824818d87c7717c127f0ac67737ab34278566c1c0\"},{\"kind\":\"host_receipt\",\"id\":\"ep-1-receipt-7\",\"sha256\":\"a2d423236b8e68176facc73763b92e7fef90b1d9911a79bac1c99536a26c79e8\"}],\"current_intent\":{\"kind\":\"intent\",\"id\":\"intent-1\",\"sha256\":\"ce42b4471dac0328a5fd48cf33677fbb2ca5b7b84c6e4e9d2f022b1914d1d6e7\"},\"intent_revision\":1,\"cep_state\":\"completed\",\"stop_reason\":\"missing_evidence\",\"fulfillment\":\"unknown\",\"assessments\":[{\"criterion_id\":\"criterion-1\",\"verdict\":\"unknown\",\"evidence\":[],\"explanation\":\"The available empty memory cannot establish capacity.\"}],\"impediments\":[\"No original source.\"],\"lesson_use\":[],\"reflection\":\"Checked available evidence and kept an explicit gap.\",\"follow_ups\":[],\"candidates\":[],\"outputs\":[{\"slot_id\":\"slot-result\",\"path\":\"result.json\",\"revision\":1,\"sha256\":\"1b3d7bf0c36bf15c0f066fed28167e3c52b9b0250717ae7bf3a9f9688a2ad39d\",\"byte_length\":586}]}",
+        "history": [
+          {
+            "payload_utf8": "{\"protocol_version\":1,\"scope\":{\"episode_id\":\"ep-1\",\"task_id\":\"task-1\",\"task_revision\":1,\"work_id\":\"work-1\",\"attempt\":1,\"binding\":{\"instance_id\":\"runtime-1\",\"snapshot_id\":\"snapshot-1\",\"guidance_id\":\"guidance-1\"}},\"milestone_id\":\"milestone-1\",\"stage\":\"Orientation\",\"disposition\":\"performed\",\"summary\":\"Synthetic Orientation schema example; not a host acceptance record.\",\"prior_receipt\":null,\"intent_revision\":0,\"inputs\":[],\"details\":{\"orientation\":{\"kind\":\"orientation\",\"id\":\"orientation-1\",\"sha256\":\"4c3aed5ce40e87fa96ce2608316ee793a982fb04467034b8639f00a67b43776d\"},\"gaps\":[\"Capacity source missing.\"]}}",
+            "receipt_utf8": "{\"protocol_version\":1,\"scope\":{\"episode_id\":\"ep-1\",\"task_id\":\"task-1\",\"task_revision\":1,\"work_id\":\"work-1\",\"attempt\":1,\"binding\":{\"instance_id\":\"runtime-1\",\"snapshot_id\":\"snapshot-1\",\"guidance_id\":\"guidance-1\"}},\"receipt_id\":\"ep-1-receipt-1\",\"revision\":1,\"previous_receipt\":null,\"descriptor_sha256\":\"ea7d1859f35b8dfd5851447519c93c9ca282e97a64b0ca760d118708e6050efb\",\"accepted_at\":\"2026-12-01T07:00:00.000Z\",\"usage\":{\"milestone_requests\":1,\"stage_events\":1,\"milestone_bytes\":604,\"orientation_records\":0,\"orientation_bytes\":766,\"intent_revisions\":0,\"investigation_rounds\":0,\"reflection_bytes\":0,\"report_bytes\":0,\"candidate_bytes\":0,\"elapsed_ms\":0},\"kind\":\"milestone\",\"request_id\":\"request-milestone-1\",\"payload_sha256\":\"f3ef7c998c3205bc5b08e237bc580113008d93a594b7870f14c68d9bdda7d91e\",\"milestone_sha256\":\"f3ef7c998c3205bc5b08e237bc580113008d93a594b7870f14c68d9bdda7d91e\",\"stage\":\"Orientation\",\"intent_revision\":0,\"invalidated_receipts\":[]}"
+          },
+          {
+            "payload_utf8": "{\"protocol_version\":1,\"scope\":{\"episode_id\":\"ep-1\",\"task_id\":\"task-1\",\"task_revision\":1,\"work_id\":\"work-1\",\"attempt\":1,\"binding\":{\"instance_id\":\"runtime-1\",\"snapshot_id\":\"snapshot-1\",\"guidance_id\":\"guidance-1\"}},\"milestone_id\":\"milestone-2\",\"stage\":\"IntentFormation\",\"disposition\":\"performed\",\"summary\":\"Synthetic IntentFormation schema example; not a host acceptance record.\",\"prior_receipt\":{\"kind\":\"host_receipt\",\"id\":\"ep-1-receipt-1\",\"sha256\":\"e0e7273245d4056056fbd72762c44739e18fba9f1bc39f5631058029622b7038\"},\"intent_revision\":1,\"inputs\":[],\"details\":{\"intent\":{\"protocol_version\":1,\"scope\":{\"episode_id\":\"ep-1\",\"task_id\":\"task-1\",\"task_revision\":1,\"work_id\":\"work-1\",\"attempt\":1,\"binding\":{\"instance_id\":\"runtime-1\",\"snapshot_id\":\"snapshot-1\",\"guidance_id\":\"guidance-1\"}},\"intent_id\":\"intent-1\",\"intent_revision\":1,\"supersedes\":null,\"change_reason\":null,\"original_message_ids\":[\"user-1\"],\"objective\":\"Report available evidence of room capacity.\",\"expected_fulfillment\":\"A capacity answer or explicit evidence gap.\",\"criteria\":[{\"id\":\"criterion-1\",\"description\":\"State only supported capacity or an explicit gap.\",\"verification\":\"Compare result to delivered source evidence and coverage.\"}],\"uncertainty\":[]}}}",
+            "receipt_utf8": "{\"protocol_version\":1,\"scope\":{\"episode_id\":\"ep-1\",\"task_id\":\"task-1\",\"task_revision\":1,\"work_id\":\"work-1\",\"attempt\":1,\"binding\":{\"instance_id\":\"runtime-1\",\"snapshot_id\":\"snapshot-1\",\"guidance_id\":\"guidance-1\"}},\"receipt_id\":\"ep-1-receipt-2\",\"revision\":2,\"previous_receipt\":{\"kind\":\"host_receipt\",\"id\":\"ep-1-receipt-1\",\"sha256\":\"e0e7273245d4056056fbd72762c44739e18fba9f1bc39f5631058029622b7038\"},\"descriptor_sha256\":\"ea7d1859f35b8dfd5851447519c93c9ca282e97a64b0ca760d118708e6050efb\",\"accepted_at\":\"2026-12-01T07:00:00.000Z\",\"usage\":{\"milestone_requests\":2,\"stage_events\":2,\"milestone_bytes\":1820,\"orientation_records\":0,\"orientation_bytes\":766,\"intent_revisions\":1,\"investigation_rounds\":0,\"reflection_bytes\":0,\"report_bytes\":0,\"candidate_bytes\":0,\"elapsed_ms\":0},\"kind\":\"milestone\",\"request_id\":\"request-milestone-2\",\"payload_sha256\":\"a041ff5b5e436d2d9329db5a860f00fd9b53eeef46c4f3d52d777e67ac5a153d\",\"milestone_sha256\":\"a041ff5b5e436d2d9329db5a860f00fd9b53eeef46c4f3d52d777e67ac5a153d\",\"stage\":\"IntentFormation\",\"intent_revision\":1,\"invalidated_receipts\":[]}"
+          },
+          {
+            "payload_utf8": "{\"protocol_version\":1,\"scope\":{\"episode_id\":\"ep-1\",\"task_id\":\"task-1\",\"task_revision\":1,\"work_id\":\"work-1\",\"attempt\":1,\"binding\":{\"instance_id\":\"runtime-1\",\"snapshot_id\":\"snapshot-1\",\"guidance_id\":\"guidance-1\"}},\"milestone_id\":\"milestone-3\",\"stage\":\"Investigation\",\"disposition\":\"performed\",\"summary\":\"Synthetic Investigation schema example; not a host acceptance record.\",\"prior_receipt\":{\"kind\":\"host_receipt\",\"id\":\"ep-1-receipt-2\",\"sha256\":\"91a0f5131c56b88c1509ee53a2b2c3fad43f9c8a4696e677b55501eb17531a5a\"},\"intent_revision\":1,\"inputs\":[],\"details\":{\"round\":1,\"findings\":[\"No claim-backed capacity source is available.\"],\"evidence\":[],\"contradictions\":[],\"uncertainty\":[\"Absence of evidence is not evidence of no capacity.\"],\"coverage\":\"Available empty memory only.\"}}",
+            "receipt_utf8": "{\"protocol_version\":1,\"scope\":{\"episode_id\":\"ep-1\",\"task_id\":\"task-1\",\"task_revision\":1,\"work_id\":\"work-1\",\"attempt\":1,\"binding\":{\"instance_id\":\"runtime-1\",\"snapshot_id\":\"snapshot-1\",\"guidance_id\":\"guidance-1\"}},\"receipt_id\":\"ep-1-receipt-3\",\"revision\":3,\"previous_receipt\":{\"kind\":\"host_receipt\",\"id\":\"ep-1-receipt-2\",\"sha256\":\"91a0f5131c56b88c1509ee53a2b2c3fad43f9c8a4696e677b55501eb17531a5a\"},\"descriptor_sha256\":\"ea7d1859f35b8dfd5851447519c93c9ca282e97a64b0ca760d118708e6050efb\",\"accepted_at\":\"2026-12-01T07:00:00.000Z\",\"usage\":{\"milestone_requests\":3,\"stage_events\":3,\"milestone_bytes\":2592,\"orientation_records\":0,\"orientation_bytes\":766,\"intent_revisions\":1,\"investigation_rounds\":1,\"reflection_bytes\":0,\"report_bytes\":0,\"candidate_bytes\":0,\"elapsed_ms\":0},\"kind\":\"milestone\",\"request_id\":\"request-milestone-3\",\"payload_sha256\":\"524a7555c57e574d0b69efb5939161502dd59e4eecafa6511e09116d476d4e8c\",\"milestone_sha256\":\"524a7555c57e574d0b69efb5939161502dd59e4eecafa6511e09116d476d4e8c\",\"stage\":\"Investigation\",\"intent_revision\":1,\"invalidated_receipts\":[]}"
+          },
+          {
+            "payload_utf8": "{\"protocol_version\":1,\"scope\":{\"episode_id\":\"ep-1\",\"task_id\":\"task-1\",\"task_revision\":1,\"work_id\":\"work-1\",\"attempt\":1,\"binding\":{\"instance_id\":\"runtime-1\",\"snapshot_id\":\"snapshot-1\",\"guidance_id\":\"guidance-1\"}},\"milestone_id\":\"milestone-4\",\"stage\":\"Execution\",\"disposition\":\"performed\",\"summary\":\"Synthetic Execution schema example; not a host acceptance record.\",\"prior_receipt\":{\"kind\":\"host_receipt\",\"id\":\"ep-1-receipt-3\",\"sha256\":\"49f57b7a0c9b27cb159fa8e72c9dc47e1f0b6f24a599869dd6cc04b24a55eb93\"},\"intent_revision\":1,\"inputs\":[],\"details\":{\"result_findings\":[],\"impediments\":[\"Missing capacity evidence.\"],\"action_receipts\":[]}}",
+            "receipt_utf8": "{\"protocol_version\":1,\"scope\":{\"episode_id\":\"ep-1\",\"task_id\":\"task-1\",\"task_revision\":1,\"work_id\":\"work-1\",\"attempt\":1,\"binding\":{\"instance_id\":\"runtime-1\",\"snapshot_id\":\"snapshot-1\",\"guidance_id\":\"guidance-1\"}},\"receipt_id\":\"ep-1-receipt-4\",\"revision\":4,\"previous_receipt\":{\"kind\":\"host_receipt\",\"id\":\"ep-1-receipt-3\",\"sha256\":\"49f57b7a0c9b27cb159fa8e72c9dc47e1f0b6f24a599869dd6cc04b24a55eb93\"},\"descriptor_sha256\":\"ea7d1859f35b8dfd5851447519c93c9ca282e97a64b0ca760d118708e6050efb\",\"accepted_at\":\"2026-12-01T07:00:00.000Z\",\"usage\":{\"milestone_requests\":4,\"stage_events\":4,\"milestone_bytes\":3226,\"orientation_records\":0,\"orientation_bytes\":766,\"intent_revisions\":1,\"investigation_rounds\":1,\"reflection_bytes\":0,\"report_bytes\":0,\"candidate_bytes\":0,\"elapsed_ms\":0},\"kind\":\"milestone\",\"request_id\":\"request-milestone-4\",\"payload_sha256\":\"58e17762848ecf33e331622189a4b3b23891870684c155cb68e0be4cf478c914\",\"milestone_sha256\":\"58e17762848ecf33e331622189a4b3b23891870684c155cb68e0be4cf478c914\",\"stage\":\"Execution\",\"intent_revision\":1,\"invalidated_receipts\":[]}"
+          },
+          {
+            "payload_utf8": "{\"protocol_version\":1,\"scope\":{\"episode_id\":\"ep-1\",\"task_id\":\"task-1\",\"task_revision\":1,\"work_id\":\"work-1\",\"attempt\":1,\"binding\":{\"instance_id\":\"runtime-1\",\"snapshot_id\":\"snapshot-1\",\"guidance_id\":\"guidance-1\"}},\"milestone_id\":\"milestone-5\",\"stage\":\"Evaluation\",\"disposition\":\"performed\",\"summary\":\"Synthetic Evaluation schema example; not a host acceptance record.\",\"prior_receipt\":{\"kind\":\"host_receipt\",\"id\":\"ep-1-receipt-4\",\"sha256\":\"909cff6e1df845706fe91a88cf997127049d78ae6d7942e928d0398ba762e092\"},\"intent_revision\":1,\"inputs\":[],\"details\":{\"assessments\":[{\"criterion_id\":\"criterion-1\",\"verdict\":\"unknown\",\"evidence\":[],\"explanation\":\"The available empty memory cannot establish capacity.\"}],\"fulfillment\":\"unknown\",\"uncertainty\":[\"Capacity remains unknown.\"]}}",
+            "receipt_utf8": "{\"protocol_version\":1,\"scope\":{\"episode_id\":\"ep-1\",\"task_id\":\"task-1\",\"task_revision\":1,\"work_id\":\"work-1\",\"attempt\":1,\"binding\":{\"instance_id\":\"runtime-1\",\"snapshot_id\":\"snapshot-1\",\"guidance_id\":\"guidance-1\"}},\"receipt_id\":\"ep-1-receipt-5\",\"revision\":5,\"previous_receipt\":{\"kind\":\"host_receipt\",\"id\":\"ep-1-receipt-4\",\"sha256\":\"909cff6e1df845706fe91a88cf997127049d78ae6d7942e928d0398ba762e092\"},\"descriptor_sha256\":\"ea7d1859f35b8dfd5851447519c93c9ca282e97a64b0ca760d118708e6050efb\",\"accepted_at\":\"2026-12-01T07:00:00.000Z\",\"usage\":{\"milestone_requests\":5,\"stage_events\":5,\"milestone_bytes\":3994,\"orientation_records\":0,\"orientation_bytes\":766,\"intent_revisions\":1,\"investigation_rounds\":1,\"reflection_bytes\":0,\"report_bytes\":0,\"candidate_bytes\":0,\"elapsed_ms\":0},\"kind\":\"milestone\",\"request_id\":\"request-milestone-5\",\"payload_sha256\":\"3ba3dc0ea26404edb28d57a848d916b11f7020a04a5264664a89fd1bbfaa8147\",\"milestone_sha256\":\"3ba3dc0ea26404edb28d57a848d916b11f7020a04a5264664a89fd1bbfaa8147\",\"stage\":\"Evaluation\",\"intent_revision\":1,\"invalidated_receipts\":[]}"
+          },
+          {
+            "payload_utf8": "{\"protocol_version\":1,\"scope\":{\"episode_id\":\"ep-1\",\"task_id\":\"task-1\",\"task_revision\":1,\"work_id\":\"work-1\",\"attempt\":1,\"binding\":{\"instance_id\":\"runtime-1\",\"snapshot_id\":\"snapshot-1\",\"guidance_id\":\"guidance-1\"}},\"milestone_id\":\"milestone-6\",\"stage\":\"Reflection\",\"disposition\":\"performed\",\"summary\":\"Synthetic Reflection schema example; not a host acceptance record.\",\"prior_receipt\":{\"kind\":\"host_receipt\",\"id\":\"ep-1-receipt-5\",\"sha256\":\"e1211bec05a2cf838c76ea7fbbdd18be167b1bf65183d49adc166ef6934da5c1\"},\"intent_revision\":1,\"inputs\":[],\"details\":{\"method\":\"Checked available evidence and kept an explicit gap.\",\"limitations\":[\"No original source.\"],\"lessons\":[],\"follow_ups\":[]}}",
+            "receipt_utf8": "{\"protocol_version\":1,\"scope\":{\"episode_id\":\"ep-1\",\"task_id\":\"task-1\",\"task_revision\":1,\"work_id\":\"work-1\",\"attempt\":1,\"binding\":{\"instance_id\":\"runtime-1\",\"snapshot_id\":\"snapshot-1\",\"guidance_id\":\"guidance-1\"}},\"receipt_id\":\"ep-1-receipt-6\",\"revision\":6,\"previous_receipt\":{\"kind\":\"host_receipt\",\"id\":\"ep-1-receipt-5\",\"sha256\":\"e1211bec05a2cf838c76ea7fbbdd18be167b1bf65183d49adc166ef6934da5c1\"},\"descriptor_sha256\":\"ea7d1859f35b8dfd5851447519c93c9ca282e97a64b0ca760d118708e6050efb\",\"accepted_at\":\"2026-12-01T07:00:00.000Z\",\"usage\":{\"milestone_requests\":6,\"stage_events\":6,\"milestone_bytes\":4674,\"orientation_records\":0,\"orientation_bytes\":766,\"intent_revisions\":1,\"investigation_rounds\":1,\"reflection_bytes\":680,\"report_bytes\":0,\"candidate_bytes\":0,\"elapsed_ms\":0},\"kind\":\"milestone\",\"request_id\":\"request-milestone-6\",\"payload_sha256\":\"20614bb7c5ee40fdfe82c6d283841835a151fb57e8788eb35f39ac2ca4c754c2\",\"milestone_sha256\":\"20614bb7c5ee40fdfe82c6d283841835a151fb57e8788eb35f39ac2ca4c754c2\",\"stage\":\"Reflection\",\"intent_revision\":1,\"invalidated_receipts\":[]}"
+          },
+          {
+            "payload_utf8": "{\"protocol_version\":1,\"scope\":{\"episode_id\":\"ep-1\",\"task_id\":\"task-1\",\"task_revision\":1,\"work_id\":\"work-1\",\"attempt\":1,\"binding\":{\"instance_id\":\"runtime-1\",\"snapshot_id\":\"snapshot-1\",\"guidance_id\":\"guidance-1\"}},\"milestone_id\":\"milestone-7\",\"stage\":\"Consolidation\",\"disposition\":\"performed\",\"summary\":\"Synthetic Consolidation schema example; not a host acceptance record.\",\"prior_receipt\":{\"kind\":\"host_receipt\",\"id\":\"ep-1-receipt-6\",\"sha256\":\"a91ae79adf824b3047916ff824818d87c7717c127f0ac67737ab34278566c1c0\"},\"intent_revision\":1,\"inputs\":[],\"details\":{\"candidate_ids\":[],\"candidate_artifacts\":[],\"learning_sha256\":null}}",
+            "receipt_utf8": "{\"protocol_version\":1,\"scope\":{\"episode_id\":\"ep-1\",\"task_id\":\"task-1\",\"task_revision\":1,\"work_id\":\"work-1\",\"attempt\":1,\"binding\":{\"instance_id\":\"runtime-1\",\"snapshot_id\":\"snapshot-1\",\"guidance_id\":\"guidance-1\"}},\"receipt_id\":\"ep-1-receipt-7\",\"revision\":7,\"previous_receipt\":{\"kind\":\"host_receipt\",\"id\":\"ep-1-receipt-6\",\"sha256\":\"a91ae79adf824b3047916ff824818d87c7717c127f0ac67737ab34278566c1c0\"},\"descriptor_sha256\":\"ea7d1859f35b8dfd5851447519c93c9ca282e97a64b0ca760d118708e6050efb\",\"accepted_at\":\"2026-12-01T07:00:00.000Z\",\"usage\":{\"milestone_requests\":7,\"stage_events\":7,\"milestone_bytes\":5296,\"orientation_records\":0,\"orientation_bytes\":766,\"intent_revisions\":1,\"investigation_rounds\":1,\"reflection_bytes\":680,\"report_bytes\":0,\"candidate_bytes\":0,\"elapsed_ms\":0},\"kind\":\"milestone\",\"request_id\":\"request-milestone-7\",\"payload_sha256\":\"707e4d0b02f87427516e085ccc31345747a34dd606cc7814420b228fadc57deb\",\"milestone_sha256\":\"707e4d0b02f87427516e085ccc31345747a34dd606cc7814420b228fadc57deb\",\"stage\":\"Consolidation\",\"intent_revision\":1,\"invalidated_receipts\":[]}"
+          }
+        ],
+        "trusted": {
+          "descriptor": {
+            "protocol_version": 1,
+            "contract_version": "1.0.0",
+            "capability": "cognitive-execution-v1",
+            "scope": {
+              "episode_id": "ep-1",
+              "task_id": "task-1",
+              "task_revision": 1,
+              "work_id": "work-1",
+              "attempt": 1,
+              "binding": {
+                "instance_id": "runtime-1",
+                "snapshot_id": "snapshot-1",
+                "guidance_id": "guidance-1"
+              }
+            },
+            "cognitive_system_id": "runtime-1",
+            "parent_episode": null,
+            "mode": "read_only",
+            "negotiation": {
+              "kind": "negotiation",
+              "id": "negotiation-1",
+              "sha256": "01f4cab7a00aa61fca666aef943a9e98c2cecb64e8030c27331f6e720d4b3b57"
+            },
+            "protocol_files": [
+              {
+                "path": "cognition/cep/CONSTITUTION.sudo.md",
+                "sha256": "17232cb1ac877b906a9425d17e717647036ce80c918141610f4d1516e2e5f20f",
+                "byte_length": 1109
+              },
+              {
+                "path": "cognition/cep/EXECUTION.sudo.md",
+                "sha256": "935c7da8be74449a54880e661280bbf0330d23296061a2bc036301f716efda70",
+                "byte_length": 3734
+              },
+              {
+                "path": "cognition/cep/FOUNDATIONS.md",
+                "sha256": "09469786d94787d8ae28de2c611151c757919709edcdd845171b85f15fa5e713",
+                "byte_length": 4183
+              },
+              {
+                "path": "cognition/cep/transitions.json",
+                "sha256": "f6563d1c12400eae653ef72d891e664728ff629e98db2bf995150dac752a6b1b",
+                "byte_length": 1878
+              },
+              {
+                "path": "docs/COGNITIVE_EXECUTION.md",
+                "sha256": "3ad3edce9ce1270f8befab100e32ccadb582d32ade8abe8f19aeb7be27e294a1",
+                "byte_length": 32752
+              },
+              {
+                "path": "integration/COGNITIVE_TASK.sudo.md",
+                "sha256": "c1e7227c702bbe89d20726858f15a5b4198f557df1895695bf6abe898fef88b0",
+                "byte_length": 3586
+              },
+              {
+                "path": "schemas/cognitive-task.schema.json",
+                "sha256": "d09c6f7c19402c5e441c78bf65e959d047a5bae99fcb3b04cec93604c201b8dd",
+                "byte_length": 5739
+              },
+              {
+                "path": "schemas/cognitive-context.schema.json",
+                "sha256": "56fafd43510b4d832b576036913db8a5f1773e00ddc5d35e2f643888fedc551b",
+                "byte_length": 11683
+              },
+              {
+                "path": "schemas/cognitive-result.schema.json",
+                "sha256": "1f6afd74a3764d883aea9b87dfe1d7bf7c9f02e9e74fc852f15e9bdd5e25dc03",
+                "byte_length": 9511
+              },
+              {
+                "path": "schemas/cognitive-learning.schema.json",
+                "sha256": "44d0f376bcdc6ba88bee09c377b1a87065509365c1c9f25e8593bd7a3c6c5079",
+                "byte_length": 2555
+              },
+              {
+                "path": "schemas/cep-common.schema.json",
+                "sha256": "5d80e18a3c81e1c44690d1a7009de8aad2852f079db94c6f96025f962d93782e",
+                "byte_length": 12411
+              },
+              {
+                "path": "schemas/cep-descriptor.schema.json",
+                "sha256": "786e098fd75954f620264eb26753ffedeae774a190fb053e2be333b6d1ede289",
+                "byte_length": 2779
+              },
+              {
+                "path": "schemas/cep-orientation.schema.json",
+                "sha256": "c7be1926b25a31ab2188465ab191e1b395931cd10521101936e5025b6da1dea0",
+                "byte_length": 2918
+              },
+              {
+                "path": "schemas/cep-milestone.schema.json",
+                "sha256": "8cebd0be085e268b1835994b2d6a1e4d077a40783e2369258bad7b4980cd8c10",
+                "byte_length": 24216
+              },
+              {
+                "path": "schemas/cep-intent.schema.json",
+                "sha256": "14623a82a0a43ab7d98bb5d6c1af8a22b451fb5c5317ccf59702507c457d9445",
+                "byte_length": 2033
+              },
+              {
+                "path": "schemas/cep-candidate.schema.json",
+                "sha256": "15811fbe78f5cf4658ca64de0a3a932ab5e17b07a39165542c1c9579afd5fe28",
+                "byte_length": 4528
+              },
+              {
+                "path": "schemas/cep-report.schema.json",
+                "sha256": "222d29ce66b99213cbe29000c76672db05429678fab1373a5cdd53340075d8f4",
+                "byte_length": 4381
+              },
+              {
+                "path": "schemas/cep-receipt.schema.json",
+                "sha256": "ac616a7315be37f295e2913665c64dafa2227925e4e2c497b23d0e8b46fdfb5c",
+                "byte_length": 5431
+              },
+              {
+                "path": "schemas/cep-request.schema.json",
+                "sha256": "9bb8dd4fdcc7ca90cc407012f99fabf4a259f8965b528fbf04ce6ddfeb209ada",
+                "byte_length": 1570
+              },
+              {
+                "path": "schemas/cep-status.schema.json",
+                "sha256": "ee46d7ace76361b24bd04d285067d2efdb086fc142e6bda00f1c3f4633d85fac",
+                "byte_length": 2020
+              },
+              {
+                "path": "schemas/cep-negotiation.schema.json",
+                "sha256": "0ddb1b16b0bca69921769616c82474f791c3bfe4dd5a7b8d65ec01cf9a9c24a2",
+                "byte_length": 1218
+              },
+              {
+                "path": "schemas/cep-retention.schema.json",
+                "sha256": "428ecc41d2243182213991ae9c0c81a56733d3161195c3bc435cfd81d31fb124",
+                "byte_length": 1182
+              },
+              {
+                "path": "application/guidance.md",
+                "sha256": "6171269140df2957c927838c565b1c6601d8c58db8b19a50e0009971d5cd347d",
+                "byte_length": 41
+              }
+            ],
+            "required_stages": [
+              "Orientation",
+              "IntentFormation",
+              "Investigation",
+              "Execution",
+              "Evaluation",
+              "Reflection",
+              "Consolidation"
+            ],
+            "limits": {
+              "milestone_requests": 32,
+              "stage_events": 16,
+              "milestone_bytes": 131072,
+              "orientation_records": 16,
+              "orientation_bytes": 32768,
+              "intent_revisions": 2,
+              "investigation_rounds": 4,
+              "reflection_bytes": 8192,
+              "report_bytes": 32768,
+              "candidate_bytes": 32768,
+              "elapsed_ms": 10000
+            },
+            "operations": [
+              "cep-status",
+              "cep-milestone"
+            ],
+            "issued_slots": [
+              {
+                "slot_id": "slot-result",
+                "path": "result.json",
+                "required": true
+              },
+              {
+                "slot_id": "slot-execution",
+                "path": "execution.json",
+                "required": true
+              }
+            ],
+            "authority_reference": "policy-1",
+            "created_at": "2026-12-01T07:00:00Z",
+            "deadline": "2026-12-01T07:00:10Z"
+          },
+          "orientation": {
+            "protocol_version": 1,
+            "scope": {
+              "episode_id": "ep-1",
+              "task_id": "task-1",
+              "task_revision": 1,
+              "work_id": "work-1",
+              "attempt": 1,
+              "binding": {
+                "instance_id": "runtime-1",
+                "snapshot_id": "snapshot-1",
+                "guidance_id": "guidance-1"
+              }
+            },
+            "orientation_id": "orientation-1",
+            "descriptor_sha256": "ea7d1859f35b8dfd5851447519c93c9ca282e97a64b0ca760d118708e6050efb",
+            "purpose": "Answer a synthetic question within the authorized snapshot.",
+            "current_capabilities": [
+              "cognitive-task-v1",
+              "cognitive-context-v1",
+              "cognitive-result-v1",
+              "cognitive-execution-v1"
+            ],
+            "constraints": [
+              "read_only; no external actions"
+            ],
+            "profile_references": [],
+            "records": [],
+            "memory_state": "empty",
+            "memory_required": false,
+            "truncated": false,
+            "coverage_notes": [
+              "No semantic records in this synthetic empty snapshot."
+            ],
+            "open_objectives": []
+          },
+          "descriptor_sha256": "ea7d1859f35b8dfd5851447519c93c9ca282e97a64b0ca760d118708e6050efb",
+          "orientation_sha256": "4c3aed5ce40e87fa96ce2608316ee793a982fb04467034b8639f00a67b43776d",
+          "orientationUtf8": "{\"protocol_version\":1,\"scope\":{\"episode_id\":\"ep-1\",\"task_id\":\"task-1\",\"task_revision\":1,\"work_id\":\"work-1\",\"attempt\":1,\"binding\":{\"instance_id\":\"runtime-1\",\"snapshot_id\":\"snapshot-1\",\"guidance_id\":\"guidance-1\"}},\"orientation_id\":\"orientation-1\",\"descriptor_sha256\":\"ea7d1859f35b8dfd5851447519c93c9ca282e97a64b0ca760d118708e6050efb\",\"purpose\":\"Answer a synthetic question within the authorized snapshot.\",\"current_capabilities\":[\"cognitive-task-v1\",\"cognitive-context-v1\",\"cognitive-result-v1\",\"cognitive-execution-v1\"],\"constraints\":[\"read_only; no external actions\"],\"profile_references\":[],\"records\":[],\"memory_state\":\"empty\",\"memory_required\":false,\"truncated\":false,\"coverage_notes\":[\"No semantic records in this synthetic empty snapshot.\"],\"open_objectives\":[]}",
+          "task": {
+            "protocol_version": 1,
+            "task_id": "task-1",
+            "conversation_id": "conversation-1",
+            "binding": {
+              "instance_id": "runtime-1",
+              "snapshot_id": "snapshot-1",
+              "guidance_id": "guidance-1"
+            },
+            "mode": "read_only",
+            "messages": [
+              {
+                "id": "user-1",
+                "kind": "user_question",
+                "author": "user",
+                "text": "What capacity is supported?",
+                "reply_to": [],
+                "intent": {
+                  "category": "ask",
+                  "origin": "user",
+                  "basis": "explicit",
+                  "description": "Ask about capacity.",
+                  "uncertainty": []
+                }
+              }
+            ],
+            "scope": {
+              "subject_ids": [],
+              "valid_at": null
+            },
+            "limits": {
+              "rounds": 4,
+              "context_requests": 8,
+              "claims": 10,
+              "source_bytes": 4000,
+              "expansion_budget": 100,
+              "elapsed_ms": 10000
+            }
+          },
+          "records": [
+            {
+              "kind": "negotiation",
+              "id": "negotiation-1",
+              "utf8": "{\"protocol_version\":1,\"request_id\":\"request-1\",\"requested\":\"cognitive-execution-v1\",\"requirement\":\"required\",\"allow_base_fallback\":false,\"selected\":\"cognitive-execution-v1\",\"reason\":\"Synthetic contract choice.\",\"authorization_reference\":null}",
+              "instance_id": "runtime-1",
+              "delivered": true
+            },
+            {
+              "kind": "orientation",
+              "id": "orientation-1",
+              "utf8": "{\"protocol_version\":1,\"scope\":{\"episode_id\":\"ep-1\",\"task_id\":\"task-1\",\"task_revision\":1,\"work_id\":\"work-1\",\"attempt\":1,\"binding\":{\"instance_id\":\"runtime-1\",\"snapshot_id\":\"snapshot-1\",\"guidance_id\":\"guidance-1\"}},\"orientation_id\":\"orientation-1\",\"descriptor_sha256\":\"ea7d1859f35b8dfd5851447519c93c9ca282e97a64b0ca760d118708e6050efb\",\"purpose\":\"Answer a synthetic question within the authorized snapshot.\",\"current_capabilities\":[\"cognitive-task-v1\",\"cognitive-context-v1\",\"cognitive-result-v1\",\"cognitive-execution-v1\"],\"constraints\":[\"read_only; no external actions\"],\"profile_references\":[],\"records\":[],\"memory_state\":\"empty\",\"memory_required\":false,\"truncated\":false,\"coverage_notes\":[\"No semantic records in this synthetic empty snapshot.\"],\"open_objectives\":[]}",
+              "instance_id": "runtime-1",
+              "delivered": true
+            },
+            {
+              "kind": "host_receipt",
+              "id": "ep-1-receipt-1",
+              "utf8": "{\"protocol_version\":1,\"scope\":{\"episode_id\":\"ep-1\",\"task_id\":\"task-1\",\"task_revision\":1,\"work_id\":\"work-1\",\"attempt\":1,\"binding\":{\"instance_id\":\"runtime-1\",\"snapshot_id\":\"snapshot-1\",\"guidance_id\":\"guidance-1\"}},\"receipt_id\":\"ep-1-receipt-1\",\"revision\":1,\"previous_receipt\":null,\"descriptor_sha256\":\"ea7d1859f35b8dfd5851447519c93c9ca282e97a64b0ca760d118708e6050efb\",\"accepted_at\":\"2026-12-01T07:00:00.000Z\",\"usage\":{\"milestone_requests\":1,\"stage_events\":1,\"milestone_bytes\":604,\"orientation_records\":0,\"orientation_bytes\":766,\"intent_revisions\":0,\"investigation_rounds\":0,\"reflection_bytes\":0,\"report_bytes\":0,\"candidate_bytes\":0,\"elapsed_ms\":0},\"kind\":\"milestone\",\"request_id\":\"request-milestone-1\",\"payload_sha256\":\"f3ef7c998c3205bc5b08e237bc580113008d93a594b7870f14c68d9bdda7d91e\",\"milestone_sha256\":\"f3ef7c998c3205bc5b08e237bc580113008d93a594b7870f14c68d9bdda7d91e\",\"stage\":\"Orientation\",\"intent_revision\":0,\"invalidated_receipts\":[]}",
+              "instance_id": "runtime-1",
+              "delivered": true
+            },
+            {
+              "kind": "milestone",
+              "id": "milestone-1",
+              "utf8": "{\"protocol_version\":1,\"scope\":{\"episode_id\":\"ep-1\",\"task_id\":\"task-1\",\"task_revision\":1,\"work_id\":\"work-1\",\"attempt\":1,\"binding\":{\"instance_id\":\"runtime-1\",\"snapshot_id\":\"snapshot-1\",\"guidance_id\":\"guidance-1\"}},\"milestone_id\":\"milestone-1\",\"stage\":\"Orientation\",\"disposition\":\"performed\",\"summary\":\"Synthetic Orientation schema example; not a host acceptance record.\",\"prior_receipt\":null,\"intent_revision\":0,\"inputs\":[],\"details\":{\"orientation\":{\"kind\":\"orientation\",\"id\":\"orientation-1\",\"sha256\":\"4c3aed5ce40e87fa96ce2608316ee793a982fb04467034b8639f00a67b43776d\"},\"gaps\":[\"Capacity source missing.\"]}}",
+              "instance_id": "runtime-1",
+              "delivered": true
+            },
+            {
+              "kind": "host_receipt",
+              "id": "ep-1-receipt-2",
+              "utf8": "{\"protocol_version\":1,\"scope\":{\"episode_id\":\"ep-1\",\"task_id\":\"task-1\",\"task_revision\":1,\"work_id\":\"work-1\",\"attempt\":1,\"binding\":{\"instance_id\":\"runtime-1\",\"snapshot_id\":\"snapshot-1\",\"guidance_id\":\"guidance-1\"}},\"receipt_id\":\"ep-1-receipt-2\",\"revision\":2,\"previous_receipt\":{\"kind\":\"host_receipt\",\"id\":\"ep-1-receipt-1\",\"sha256\":\"e0e7273245d4056056fbd72762c44739e18fba9f1bc39f5631058029622b7038\"},\"descriptor_sha256\":\"ea7d1859f35b8dfd5851447519c93c9ca282e97a64b0ca760d118708e6050efb\",\"accepted_at\":\"2026-12-01T07:00:00.000Z\",\"usage\":{\"milestone_requests\":2,\"stage_events\":2,\"milestone_bytes\":1820,\"orientation_records\":0,\"orientation_bytes\":766,\"intent_revisions\":1,\"investigation_rounds\":0,\"reflection_bytes\":0,\"report_bytes\":0,\"candidate_bytes\":0,\"elapsed_ms\":0},\"kind\":\"milestone\",\"request_id\":\"request-milestone-2\",\"payload_sha256\":\"a041ff5b5e436d2d9329db5a860f00fd9b53eeef46c4f3d52d777e67ac5a153d\",\"milestone_sha256\":\"a041ff5b5e436d2d9329db5a860f00fd9b53eeef46c4f3d52d777e67ac5a153d\",\"stage\":\"IntentFormation\",\"intent_revision\":1,\"invalidated_receipts\":[]}",
+              "instance_id": "runtime-1",
+              "delivered": true
+            },
+            {
+              "kind": "milestone",
+              "id": "milestone-2",
+              "utf8": "{\"protocol_version\":1,\"scope\":{\"episode_id\":\"ep-1\",\"task_id\":\"task-1\",\"task_revision\":1,\"work_id\":\"work-1\",\"attempt\":1,\"binding\":{\"instance_id\":\"runtime-1\",\"snapshot_id\":\"snapshot-1\",\"guidance_id\":\"guidance-1\"}},\"milestone_id\":\"milestone-2\",\"stage\":\"IntentFormation\",\"disposition\":\"performed\",\"summary\":\"Synthetic IntentFormation schema example; not a host acceptance record.\",\"prior_receipt\":{\"kind\":\"host_receipt\",\"id\":\"ep-1-receipt-1\",\"sha256\":\"e0e7273245d4056056fbd72762c44739e18fba9f1bc39f5631058029622b7038\"},\"intent_revision\":1,\"inputs\":[],\"details\":{\"intent\":{\"protocol_version\":1,\"scope\":{\"episode_id\":\"ep-1\",\"task_id\":\"task-1\",\"task_revision\":1,\"work_id\":\"work-1\",\"attempt\":1,\"binding\":{\"instance_id\":\"runtime-1\",\"snapshot_id\":\"snapshot-1\",\"guidance_id\":\"guidance-1\"}},\"intent_id\":\"intent-1\",\"intent_revision\":1,\"supersedes\":null,\"change_reason\":null,\"original_message_ids\":[\"user-1\"],\"objective\":\"Report available evidence of room capacity.\",\"expected_fulfillment\":\"A capacity answer or explicit evidence gap.\",\"criteria\":[{\"id\":\"criterion-1\",\"description\":\"State only supported capacity or an explicit gap.\",\"verification\":\"Compare result to delivered source evidence and coverage.\"}],\"uncertainty\":[]}}}",
+              "instance_id": "runtime-1",
+              "delivered": true
+            },
+            {
+              "kind": "intent",
+              "id": "intent-1",
+              "utf8": "{\"protocol_version\":1,\"scope\":{\"episode_id\":\"ep-1\",\"task_id\":\"task-1\",\"task_revision\":1,\"work_id\":\"work-1\",\"attempt\":1,\"binding\":{\"instance_id\":\"runtime-1\",\"snapshot_id\":\"snapshot-1\",\"guidance_id\":\"guidance-1\"}},\"intent_id\":\"intent-1\",\"intent_revision\":1,\"supersedes\":null,\"change_reason\":null,\"original_message_ids\":[\"user-1\"],\"objective\":\"Report available evidence of room capacity.\",\"expected_fulfillment\":\"A capacity answer or explicit evidence gap.\",\"criteria\":[{\"id\":\"criterion-1\",\"description\":\"State only supported capacity or an explicit gap.\",\"verification\":\"Compare result to delivered source evidence and coverage.\"}],\"uncertainty\":[]}",
+              "instance_id": "runtime-1",
+              "delivered": true
+            },
+            {
+              "kind": "host_receipt",
+              "id": "ep-1-receipt-3",
+              "utf8": "{\"protocol_version\":1,\"scope\":{\"episode_id\":\"ep-1\",\"task_id\":\"task-1\",\"task_revision\":1,\"work_id\":\"work-1\",\"attempt\":1,\"binding\":{\"instance_id\":\"runtime-1\",\"snapshot_id\":\"snapshot-1\",\"guidance_id\":\"guidance-1\"}},\"receipt_id\":\"ep-1-receipt-3\",\"revision\":3,\"previous_receipt\":{\"kind\":\"host_receipt\",\"id\":\"ep-1-receipt-2\",\"sha256\":\"91a0f5131c56b88c1509ee53a2b2c3fad43f9c8a4696e677b55501eb17531a5a\"},\"descriptor_sha256\":\"ea7d1859f35b8dfd5851447519c93c9ca282e97a64b0ca760d118708e6050efb\",\"accepted_at\":\"2026-12-01T07:00:00.000Z\",\"usage\":{\"milestone_requests\":3,\"stage_events\":3,\"milestone_bytes\":2592,\"orientation_records\":0,\"orientation_bytes\":766,\"intent_revisions\":1,\"investigation_rounds\":1,\"reflection_bytes\":0,\"report_bytes\":0,\"candidate_bytes\":0,\"elapsed_ms\":0},\"kind\":\"milestone\",\"request_id\":\"request-milestone-3\",\"payload_sha256\":\"524a7555c57e574d0b69efb5939161502dd59e4eecafa6511e09116d476d4e8c\",\"milestone_sha256\":\"524a7555c57e574d0b69efb5939161502dd59e4eecafa6511e09116d476d4e8c\",\"stage\":\"Investigation\",\"intent_revision\":1,\"invalidated_receipts\":[]}",
+              "instance_id": "runtime-1",
+              "delivered": true
+            },
+            {
+              "kind": "milestone",
+              "id": "milestone-3",
+              "utf8": "{\"protocol_version\":1,\"scope\":{\"episode_id\":\"ep-1\",\"task_id\":\"task-1\",\"task_revision\":1,\"work_id\":\"work-1\",\"attempt\":1,\"binding\":{\"instance_id\":\"runtime-1\",\"snapshot_id\":\"snapshot-1\",\"guidance_id\":\"guidance-1\"}},\"milestone_id\":\"milestone-3\",\"stage\":\"Investigation\",\"disposition\":\"performed\",\"summary\":\"Synthetic Investigation schema example; not a host acceptance record.\",\"prior_receipt\":{\"kind\":\"host_receipt\",\"id\":\"ep-1-receipt-2\",\"sha256\":\"91a0f5131c56b88c1509ee53a2b2c3fad43f9c8a4696e677b55501eb17531a5a\"},\"intent_revision\":1,\"inputs\":[],\"details\":{\"round\":1,\"findings\":[\"No claim-backed capacity source is available.\"],\"evidence\":[],\"contradictions\":[],\"uncertainty\":[\"Absence of evidence is not evidence of no capacity.\"],\"coverage\":\"Available empty memory only.\"}}",
+              "instance_id": "runtime-1",
+              "delivered": true
+            },
+            {
+              "kind": "host_receipt",
+              "id": "ep-1-receipt-4",
+              "utf8": "{\"protocol_version\":1,\"scope\":{\"episode_id\":\"ep-1\",\"task_id\":\"task-1\",\"task_revision\":1,\"work_id\":\"work-1\",\"attempt\":1,\"binding\":{\"instance_id\":\"runtime-1\",\"snapshot_id\":\"snapshot-1\",\"guidance_id\":\"guidance-1\"}},\"receipt_id\":\"ep-1-receipt-4\",\"revision\":4,\"previous_receipt\":{\"kind\":\"host_receipt\",\"id\":\"ep-1-receipt-3\",\"sha256\":\"49f57b7a0c9b27cb159fa8e72c9dc47e1f0b6f24a599869dd6cc04b24a55eb93\"},\"descriptor_sha256\":\"ea7d1859f35b8dfd5851447519c93c9ca282e97a64b0ca760d118708e6050efb\",\"accepted_at\":\"2026-12-01T07:00:00.000Z\",\"usage\":{\"milestone_requests\":4,\"stage_events\":4,\"milestone_bytes\":3226,\"orientation_records\":0,\"orientation_bytes\":766,\"intent_revisions\":1,\"investigation_rounds\":1,\"reflection_bytes\":0,\"report_bytes\":0,\"candidate_bytes\":0,\"elapsed_ms\":0},\"kind\":\"milestone\",\"request_id\":\"request-milestone-4\",\"payload_sha256\":\"58e17762848ecf33e331622189a4b3b23891870684c155cb68e0be4cf478c914\",\"milestone_sha256\":\"58e17762848ecf33e331622189a4b3b23891870684c155cb68e0be4cf478c914\",\"stage\":\"Execution\",\"intent_revision\":1,\"invalidated_receipts\":[]}",
+              "instance_id": "runtime-1",
+              "delivered": true
+            },
+            {
+              "kind": "milestone",
+              "id": "milestone-4",
+              "utf8": "{\"protocol_version\":1,\"scope\":{\"episode_id\":\"ep-1\",\"task_id\":\"task-1\",\"task_revision\":1,\"work_id\":\"work-1\",\"attempt\":1,\"binding\":{\"instance_id\":\"runtime-1\",\"snapshot_id\":\"snapshot-1\",\"guidance_id\":\"guidance-1\"}},\"milestone_id\":\"milestone-4\",\"stage\":\"Execution\",\"disposition\":\"performed\",\"summary\":\"Synthetic Execution schema example; not a host acceptance record.\",\"prior_receipt\":{\"kind\":\"host_receipt\",\"id\":\"ep-1-receipt-3\",\"sha256\":\"49f57b7a0c9b27cb159fa8e72c9dc47e1f0b6f24a599869dd6cc04b24a55eb93\"},\"intent_revision\":1,\"inputs\":[],\"details\":{\"result_findings\":[],\"impediments\":[\"Missing capacity evidence.\"],\"action_receipts\":[]}}",
+              "instance_id": "runtime-1",
+              "delivered": true
+            },
+            {
+              "kind": "host_receipt",
+              "id": "ep-1-receipt-5",
+              "utf8": "{\"protocol_version\":1,\"scope\":{\"episode_id\":\"ep-1\",\"task_id\":\"task-1\",\"task_revision\":1,\"work_id\":\"work-1\",\"attempt\":1,\"binding\":{\"instance_id\":\"runtime-1\",\"snapshot_id\":\"snapshot-1\",\"guidance_id\":\"guidance-1\"}},\"receipt_id\":\"ep-1-receipt-5\",\"revision\":5,\"previous_receipt\":{\"kind\":\"host_receipt\",\"id\":\"ep-1-receipt-4\",\"sha256\":\"909cff6e1df845706fe91a88cf997127049d78ae6d7942e928d0398ba762e092\"},\"descriptor_sha256\":\"ea7d1859f35b8dfd5851447519c93c9ca282e97a64b0ca760d118708e6050efb\",\"accepted_at\":\"2026-12-01T07:00:00.000Z\",\"usage\":{\"milestone_requests\":5,\"stage_events\":5,\"milestone_bytes\":3994,\"orientation_records\":0,\"orientation_bytes\":766,\"intent_revisions\":1,\"investigation_rounds\":1,\"reflection_bytes\":0,\"report_bytes\":0,\"candidate_bytes\":0,\"elapsed_ms\":0},\"kind\":\"milestone\",\"request_id\":\"request-milestone-5\",\"payload_sha256\":\"3ba3dc0ea26404edb28d57a848d916b11f7020a04a5264664a89fd1bbfaa8147\",\"milestone_sha256\":\"3ba3dc0ea26404edb28d57a848d916b11f7020a04a5264664a89fd1bbfaa8147\",\"stage\":\"Evaluation\",\"intent_revision\":1,\"invalidated_receipts\":[]}",
+              "instance_id": "runtime-1",
+              "delivered": true
+            },
+            {
+              "kind": "milestone",
+              "id": "milestone-5",
+              "utf8": "{\"protocol_version\":1,\"scope\":{\"episode_id\":\"ep-1\",\"task_id\":\"task-1\",\"task_revision\":1,\"work_id\":\"work-1\",\"attempt\":1,\"binding\":{\"instance_id\":\"runtime-1\",\"snapshot_id\":\"snapshot-1\",\"guidance_id\":\"guidance-1\"}},\"milestone_id\":\"milestone-5\",\"stage\":\"Evaluation\",\"disposition\":\"performed\",\"summary\":\"Synthetic Evaluation schema example; not a host acceptance record.\",\"prior_receipt\":{\"kind\":\"host_receipt\",\"id\":\"ep-1-receipt-4\",\"sha256\":\"909cff6e1df845706fe91a88cf997127049d78ae6d7942e928d0398ba762e092\"},\"intent_revision\":1,\"inputs\":[],\"details\":{\"assessments\":[{\"criterion_id\":\"criterion-1\",\"verdict\":\"unknown\",\"evidence\":[],\"explanation\":\"The available empty memory cannot establish capacity.\"}],\"fulfillment\":\"unknown\",\"uncertainty\":[\"Capacity remains unknown.\"]}}",
+              "instance_id": "runtime-1",
+              "delivered": true
+            },
+            {
+              "kind": "host_receipt",
+              "id": "ep-1-receipt-6",
+              "utf8": "{\"protocol_version\":1,\"scope\":{\"episode_id\":\"ep-1\",\"task_id\":\"task-1\",\"task_revision\":1,\"work_id\":\"work-1\",\"attempt\":1,\"binding\":{\"instance_id\":\"runtime-1\",\"snapshot_id\":\"snapshot-1\",\"guidance_id\":\"guidance-1\"}},\"receipt_id\":\"ep-1-receipt-6\",\"revision\":6,\"previous_receipt\":{\"kind\":\"host_receipt\",\"id\":\"ep-1-receipt-5\",\"sha256\":\"e1211bec05a2cf838c76ea7fbbdd18be167b1bf65183d49adc166ef6934da5c1\"},\"descriptor_sha256\":\"ea7d1859f35b8dfd5851447519c93c9ca282e97a64b0ca760d118708e6050efb\",\"accepted_at\":\"2026-12-01T07:00:00.000Z\",\"usage\":{\"milestone_requests\":6,\"stage_events\":6,\"milestone_bytes\":4674,\"orientation_records\":0,\"orientation_bytes\":766,\"intent_revisions\":1,\"investigation_rounds\":1,\"reflection_bytes\":680,\"report_bytes\":0,\"candidate_bytes\":0,\"elapsed_ms\":0},\"kind\":\"milestone\",\"request_id\":\"request-milestone-6\",\"payload_sha256\":\"20614bb7c5ee40fdfe82c6d283841835a151fb57e8788eb35f39ac2ca4c754c2\",\"milestone_sha256\":\"20614bb7c5ee40fdfe82c6d283841835a151fb57e8788eb35f39ac2ca4c754c2\",\"stage\":\"Reflection\",\"intent_revision\":1,\"invalidated_receipts\":[]}",
+              "instance_id": "runtime-1",
+              "delivered": true
+            },
+            {
+              "kind": "milestone",
+              "id": "milestone-6",
+              "utf8": "{\"protocol_version\":1,\"scope\":{\"episode_id\":\"ep-1\",\"task_id\":\"task-1\",\"task_revision\":1,\"work_id\":\"work-1\",\"attempt\":1,\"binding\":{\"instance_id\":\"runtime-1\",\"snapshot_id\":\"snapshot-1\",\"guidance_id\":\"guidance-1\"}},\"milestone_id\":\"milestone-6\",\"stage\":\"Reflection\",\"disposition\":\"performed\",\"summary\":\"Synthetic Reflection schema example; not a host acceptance record.\",\"prior_receipt\":{\"kind\":\"host_receipt\",\"id\":\"ep-1-receipt-5\",\"sha256\":\"e1211bec05a2cf838c76ea7fbbdd18be167b1bf65183d49adc166ef6934da5c1\"},\"intent_revision\":1,\"inputs\":[],\"details\":{\"method\":\"Checked available evidence and kept an explicit gap.\",\"limitations\":[\"No original source.\"],\"lessons\":[],\"follow_ups\":[]}}",
+              "instance_id": "runtime-1",
+              "delivered": true
+            },
+            {
+              "kind": "host_receipt",
+              "id": "ep-1-receipt-7",
+              "utf8": "{\"protocol_version\":1,\"scope\":{\"episode_id\":\"ep-1\",\"task_id\":\"task-1\",\"task_revision\":1,\"work_id\":\"work-1\",\"attempt\":1,\"binding\":{\"instance_id\":\"runtime-1\",\"snapshot_id\":\"snapshot-1\",\"guidance_id\":\"guidance-1\"}},\"receipt_id\":\"ep-1-receipt-7\",\"revision\":7,\"previous_receipt\":{\"kind\":\"host_receipt\",\"id\":\"ep-1-receipt-6\",\"sha256\":\"a91ae79adf824b3047916ff824818d87c7717c127f0ac67737ab34278566c1c0\"},\"descriptor_sha256\":\"ea7d1859f35b8dfd5851447519c93c9ca282e97a64b0ca760d118708e6050efb\",\"accepted_at\":\"2026-12-01T07:00:00.000Z\",\"usage\":{\"milestone_requests\":7,\"stage_events\":7,\"milestone_bytes\":5296,\"orientation_records\":0,\"orientation_bytes\":766,\"intent_revisions\":1,\"investigation_rounds\":1,\"reflection_bytes\":680,\"report_bytes\":0,\"candidate_bytes\":0,\"elapsed_ms\":0},\"kind\":\"milestone\",\"request_id\":\"request-milestone-7\",\"payload_sha256\":\"707e4d0b02f87427516e085ccc31345747a34dd606cc7814420b228fadc57deb\",\"milestone_sha256\":\"707e4d0b02f87427516e085ccc31345747a34dd606cc7814420b228fadc57deb\",\"stage\":\"Consolidation\",\"intent_revision\":1,\"invalidated_receipts\":[]}",
+              "instance_id": "runtime-1",
+              "delivered": true
+            },
+            {
+              "kind": "milestone",
+              "id": "milestone-7",
+              "utf8": "{\"protocol_version\":1,\"scope\":{\"episode_id\":\"ep-1\",\"task_id\":\"task-1\",\"task_revision\":1,\"work_id\":\"work-1\",\"attempt\":1,\"binding\":{\"instance_id\":\"runtime-1\",\"snapshot_id\":\"snapshot-1\",\"guidance_id\":\"guidance-1\"}},\"milestone_id\":\"milestone-7\",\"stage\":\"Consolidation\",\"disposition\":\"performed\",\"summary\":\"Synthetic Consolidation schema example; not a host acceptance record.\",\"prior_receipt\":{\"kind\":\"host_receipt\",\"id\":\"ep-1-receipt-6\",\"sha256\":\"a91ae79adf824b3047916ff824818d87c7717c127f0ac67737ab34278566c1c0\"},\"intent_revision\":1,\"inputs\":[],\"details\":{\"candidate_ids\":[],\"candidate_artifacts\":[],\"learning_sha256\":null}}",
+              "instance_id": "runtime-1",
+              "delivered": true
+            }
+          ],
+          "history": [
+            {
+              "payload_utf8": "{\"protocol_version\":1,\"scope\":{\"episode_id\":\"ep-1\",\"task_id\":\"task-1\",\"task_revision\":1,\"work_id\":\"work-1\",\"attempt\":1,\"binding\":{\"instance_id\":\"runtime-1\",\"snapshot_id\":\"snapshot-1\",\"guidance_id\":\"guidance-1\"}},\"milestone_id\":\"milestone-1\",\"stage\":\"Orientation\",\"disposition\":\"performed\",\"summary\":\"Synthetic Orientation schema example; not a host acceptance record.\",\"prior_receipt\":null,\"intent_revision\":0,\"inputs\":[],\"details\":{\"orientation\":{\"kind\":\"orientation\",\"id\":\"orientation-1\",\"sha256\":\"4c3aed5ce40e87fa96ce2608316ee793a982fb04467034b8639f00a67b43776d\"},\"gaps\":[\"Capacity source missing.\"]}}",
+              "receipt_utf8": "{\"protocol_version\":1,\"scope\":{\"episode_id\":\"ep-1\",\"task_id\":\"task-1\",\"task_revision\":1,\"work_id\":\"work-1\",\"attempt\":1,\"binding\":{\"instance_id\":\"runtime-1\",\"snapshot_id\":\"snapshot-1\",\"guidance_id\":\"guidance-1\"}},\"receipt_id\":\"ep-1-receipt-1\",\"revision\":1,\"previous_receipt\":null,\"descriptor_sha256\":\"ea7d1859f35b8dfd5851447519c93c9ca282e97a64b0ca760d118708e6050efb\",\"accepted_at\":\"2026-12-01T07:00:00.000Z\",\"usage\":{\"milestone_requests\":1,\"stage_events\":1,\"milestone_bytes\":604,\"orientation_records\":0,\"orientation_bytes\":766,\"intent_revisions\":0,\"investigation_rounds\":0,\"reflection_bytes\":0,\"report_bytes\":0,\"candidate_bytes\":0,\"elapsed_ms\":0},\"kind\":\"milestone\",\"request_id\":\"request-milestone-1\",\"payload_sha256\":\"f3ef7c998c3205bc5b08e237bc580113008d93a594b7870f14c68d9bdda7d91e\",\"milestone_sha256\":\"f3ef7c998c3205bc5b08e237bc580113008d93a594b7870f14c68d9bdda7d91e\",\"stage\":\"Orientation\",\"intent_revision\":0,\"invalidated_receipts\":[]}"
+            },
+            {
+              "payload_utf8": "{\"protocol_version\":1,\"scope\":{\"episode_id\":\"ep-1\",\"task_id\":\"task-1\",\"task_revision\":1,\"work_id\":\"work-1\",\"attempt\":1,\"binding\":{\"instance_id\":\"runtime-1\",\"snapshot_id\":\"snapshot-1\",\"guidance_id\":\"guidance-1\"}},\"milestone_id\":\"milestone-2\",\"stage\":\"IntentFormation\",\"disposition\":\"performed\",\"summary\":\"Synthetic IntentFormation schema example; not a host acceptance record.\",\"prior_receipt\":{\"kind\":\"host_receipt\",\"id\":\"ep-1-receipt-1\",\"sha256\":\"e0e7273245d4056056fbd72762c44739e18fba9f1bc39f5631058029622b7038\"},\"intent_revision\":1,\"inputs\":[],\"details\":{\"intent\":{\"protocol_version\":1,\"scope\":{\"episode_id\":\"ep-1\",\"task_id\":\"task-1\",\"task_revision\":1,\"work_id\":\"work-1\",\"attempt\":1,\"binding\":{\"instance_id\":\"runtime-1\",\"snapshot_id\":\"snapshot-1\",\"guidance_id\":\"guidance-1\"}},\"intent_id\":\"intent-1\",\"intent_revision\":1,\"supersedes\":null,\"change_reason\":null,\"original_message_ids\":[\"user-1\"],\"objective\":\"Report available evidence of room capacity.\",\"expected_fulfillment\":\"A capacity answer or explicit evidence gap.\",\"criteria\":[{\"id\":\"criterion-1\",\"description\":\"State only supported capacity or an explicit gap.\",\"verification\":\"Compare result to delivered source evidence and coverage.\"}],\"uncertainty\":[]}}}",
+              "receipt_utf8": "{\"protocol_version\":1,\"scope\":{\"episode_id\":\"ep-1\",\"task_id\":\"task-1\",\"task_revision\":1,\"work_id\":\"work-1\",\"attempt\":1,\"binding\":{\"instance_id\":\"runtime-1\",\"snapshot_id\":\"snapshot-1\",\"guidance_id\":\"guidance-1\"}},\"receipt_id\":\"ep-1-receipt-2\",\"revision\":2,\"previous_receipt\":{\"kind\":\"host_receipt\",\"id\":\"ep-1-receipt-1\",\"sha256\":\"e0e7273245d4056056fbd72762c44739e18fba9f1bc39f5631058029622b7038\"},\"descriptor_sha256\":\"ea7d1859f35b8dfd5851447519c93c9ca282e97a64b0ca760d118708e6050efb\",\"accepted_at\":\"2026-12-01T07:00:00.000Z\",\"usage\":{\"milestone_requests\":2,\"stage_events\":2,\"milestone_bytes\":1820,\"orientation_records\":0,\"orientation_bytes\":766,\"intent_revisions\":1,\"investigation_rounds\":0,\"reflection_bytes\":0,\"report_bytes\":0,\"candidate_bytes\":0,\"elapsed_ms\":0},\"kind\":\"milestone\",\"request_id\":\"request-milestone-2\",\"payload_sha256\":\"a041ff5b5e436d2d9329db5a860f00fd9b53eeef46c4f3d52d777e67ac5a153d\",\"milestone_sha256\":\"a041ff5b5e436d2d9329db5a860f00fd9b53eeef46c4f3d52d777e67ac5a153d\",\"stage\":\"IntentFormation\",\"intent_revision\":1,\"invalidated_receipts\":[]}"
+            },
+            {
+              "payload_utf8": "{\"protocol_version\":1,\"scope\":{\"episode_id\":\"ep-1\",\"task_id\":\"task-1\",\"task_revision\":1,\"work_id\":\"work-1\",\"attempt\":1,\"binding\":{\"instance_id\":\"runtime-1\",\"snapshot_id\":\"snapshot-1\",\"guidance_id\":\"guidance-1\"}},\"milestone_id\":\"milestone-3\",\"stage\":\"Investigation\",\"disposition\":\"performed\",\"summary\":\"Synthetic Investigation schema example; not a host acceptance record.\",\"prior_receipt\":{\"kind\":\"host_receipt\",\"id\":\"ep-1-receipt-2\",\"sha256\":\"91a0f5131c56b88c1509ee53a2b2c3fad43f9c8a4696e677b55501eb17531a5a\"},\"intent_revision\":1,\"inputs\":[],\"details\":{\"round\":1,\"findings\":[\"No claim-backed capacity source is available.\"],\"evidence\":[],\"contradictions\":[],\"uncertainty\":[\"Absence of evidence is not evidence of no capacity.\"],\"coverage\":\"Available empty memory only.\"}}",
+              "receipt_utf8": "{\"protocol_version\":1,\"scope\":{\"episode_id\":\"ep-1\",\"task_id\":\"task-1\",\"task_revision\":1,\"work_id\":\"work-1\",\"attempt\":1,\"binding\":{\"instance_id\":\"runtime-1\",\"snapshot_id\":\"snapshot-1\",\"guidance_id\":\"guidance-1\"}},\"receipt_id\":\"ep-1-receipt-3\",\"revision\":3,\"previous_receipt\":{\"kind\":\"host_receipt\",\"id\":\"ep-1-receipt-2\",\"sha256\":\"91a0f5131c56b88c1509ee53a2b2c3fad43f9c8a4696e677b55501eb17531a5a\"},\"descriptor_sha256\":\"ea7d1859f35b8dfd5851447519c93c9ca282e97a64b0ca760d118708e6050efb\",\"accepted_at\":\"2026-12-01T07:00:00.000Z\",\"usage\":{\"milestone_requests\":3,\"stage_events\":3,\"milestone_bytes\":2592,\"orientation_records\":0,\"orientation_bytes\":766,\"intent_revisions\":1,\"investigation_rounds\":1,\"reflection_bytes\":0,\"report_bytes\":0,\"candidate_bytes\":0,\"elapsed_ms\":0},\"kind\":\"milestone\",\"request_id\":\"request-milestone-3\",\"payload_sha256\":\"524a7555c57e574d0b69efb5939161502dd59e4eecafa6511e09116d476d4e8c\",\"milestone_sha256\":\"524a7555c57e574d0b69efb5939161502dd59e4eecafa6511e09116d476d4e8c\",\"stage\":\"Investigation\",\"intent_revision\":1,\"invalidated_receipts\":[]}"
+            },
+            {
+              "payload_utf8": "{\"protocol_version\":1,\"scope\":{\"episode_id\":\"ep-1\",\"task_id\":\"task-1\",\"task_revision\":1,\"work_id\":\"work-1\",\"attempt\":1,\"binding\":{\"instance_id\":\"runtime-1\",\"snapshot_id\":\"snapshot-1\",\"guidance_id\":\"guidance-1\"}},\"milestone_id\":\"milestone-4\",\"stage\":\"Execution\",\"disposition\":\"performed\",\"summary\":\"Synthetic Execution schema example; not a host acceptance record.\",\"prior_receipt\":{\"kind\":\"host_receipt\",\"id\":\"ep-1-receipt-3\",\"sha256\":\"49f57b7a0c9b27cb159fa8e72c9dc47e1f0b6f24a599869dd6cc04b24a55eb93\"},\"intent_revision\":1,\"inputs\":[],\"details\":{\"result_findings\":[],\"impediments\":[\"Missing capacity evidence.\"],\"action_receipts\":[]}}",
+              "receipt_utf8": "{\"protocol_version\":1,\"scope\":{\"episode_id\":\"ep-1\",\"task_id\":\"task-1\",\"task_revision\":1,\"work_id\":\"work-1\",\"attempt\":1,\"binding\":{\"instance_id\":\"runtime-1\",\"snapshot_id\":\"snapshot-1\",\"guidance_id\":\"guidance-1\"}},\"receipt_id\":\"ep-1-receipt-4\",\"revision\":4,\"previous_receipt\":{\"kind\":\"host_receipt\",\"id\":\"ep-1-receipt-3\",\"sha256\":\"49f57b7a0c9b27cb159fa8e72c9dc47e1f0b6f24a599869dd6cc04b24a55eb93\"},\"descriptor_sha256\":\"ea7d1859f35b8dfd5851447519c93c9ca282e97a64b0ca760d118708e6050efb\",\"accepted_at\":\"2026-12-01T07:00:00.000Z\",\"usage\":{\"milestone_requests\":4,\"stage_events\":4,\"milestone_bytes\":3226,\"orientation_records\":0,\"orientation_bytes\":766,\"intent_revisions\":1,\"investigation_rounds\":1,\"reflection_bytes\":0,\"report_bytes\":0,\"candidate_bytes\":0,\"elapsed_ms\":0},\"kind\":\"milestone\",\"request_id\":\"request-milestone-4\",\"payload_sha256\":\"58e17762848ecf33e331622189a4b3b23891870684c155cb68e0be4cf478c914\",\"milestone_sha256\":\"58e17762848ecf33e331622189a4b3b23891870684c155cb68e0be4cf478c914\",\"stage\":\"Execution\",\"intent_revision\":1,\"invalidated_receipts\":[]}"
+            },
+            {
+              "payload_utf8": "{\"protocol_version\":1,\"scope\":{\"episode_id\":\"ep-1\",\"task_id\":\"task-1\",\"task_revision\":1,\"work_id\":\"work-1\",\"attempt\":1,\"binding\":{\"instance_id\":\"runtime-1\",\"snapshot_id\":\"snapshot-1\",\"guidance_id\":\"guidance-1\"}},\"milestone_id\":\"milestone-5\",\"stage\":\"Evaluation\",\"disposition\":\"performed\",\"summary\":\"Synthetic Evaluation schema example; not a host acceptance record.\",\"prior_receipt\":{\"kind\":\"host_receipt\",\"id\":\"ep-1-receipt-4\",\"sha256\":\"909cff6e1df845706fe91a88cf997127049d78ae6d7942e928d0398ba762e092\"},\"intent_revision\":1,\"inputs\":[],\"details\":{\"assessments\":[{\"criterion_id\":\"criterion-1\",\"verdict\":\"unknown\",\"evidence\":[],\"explanation\":\"The available empty memory cannot establish capacity.\"}],\"fulfillment\":\"unknown\",\"uncertainty\":[\"Capacity remains unknown.\"]}}",
+              "receipt_utf8": "{\"protocol_version\":1,\"scope\":{\"episode_id\":\"ep-1\",\"task_id\":\"task-1\",\"task_revision\":1,\"work_id\":\"work-1\",\"attempt\":1,\"binding\":{\"instance_id\":\"runtime-1\",\"snapshot_id\":\"snapshot-1\",\"guidance_id\":\"guidance-1\"}},\"receipt_id\":\"ep-1-receipt-5\",\"revision\":5,\"previous_receipt\":{\"kind\":\"host_receipt\",\"id\":\"ep-1-receipt-4\",\"sha256\":\"909cff6e1df845706fe91a88cf997127049d78ae6d7942e928d0398ba762e092\"},\"descriptor_sha256\":\"ea7d1859f35b8dfd5851447519c93c9ca282e97a64b0ca760d118708e6050efb\",\"accepted_at\":\"2026-12-01T07:00:00.000Z\",\"usage\":{\"milestone_requests\":5,\"stage_events\":5,\"milestone_bytes\":3994,\"orientation_records\":0,\"orientation_bytes\":766,\"intent_revisions\":1,\"investigation_rounds\":1,\"reflection_bytes\":0,\"report_bytes\":0,\"candidate_bytes\":0,\"elapsed_ms\":0},\"kind\":\"milestone\",\"request_id\":\"request-milestone-5\",\"payload_sha256\":\"3ba3dc0ea26404edb28d57a848d916b11f7020a04a5264664a89fd1bbfaa8147\",\"milestone_sha256\":\"3ba3dc0ea26404edb28d57a848d916b11f7020a04a5264664a89fd1bbfaa8147\",\"stage\":\"Evaluation\",\"intent_revision\":1,\"invalidated_receipts\":[]}"
+            },
+            {
+              "payload_utf8": "{\"protocol_version\":1,\"scope\":{\"episode_id\":\"ep-1\",\"task_id\":\"task-1\",\"task_revision\":1,\"work_id\":\"work-1\",\"attempt\":1,\"binding\":{\"instance_id\":\"runtime-1\",\"snapshot_id\":\"snapshot-1\",\"guidance_id\":\"guidance-1\"}},\"milestone_id\":\"milestone-6\",\"stage\":\"Reflection\",\"disposition\":\"performed\",\"summary\":\"Synthetic Reflection schema example; not a host acceptance record.\",\"prior_receipt\":{\"kind\":\"host_receipt\",\"id\":\"ep-1-receipt-5\",\"sha256\":\"e1211bec05a2cf838c76ea7fbbdd18be167b1bf65183d49adc166ef6934da5c1\"},\"intent_revision\":1,\"inputs\":[],\"details\":{\"method\":\"Checked available evidence and kept an explicit gap.\",\"limitations\":[\"No original source.\"],\"lessons\":[],\"follow_ups\":[]}}",
+              "receipt_utf8": "{\"protocol_version\":1,\"scope\":{\"episode_id\":\"ep-1\",\"task_id\":\"task-1\",\"task_revision\":1,\"work_id\":\"work-1\",\"attempt\":1,\"binding\":{\"instance_id\":\"runtime-1\",\"snapshot_id\":\"snapshot-1\",\"guidance_id\":\"guidance-1\"}},\"receipt_id\":\"ep-1-receipt-6\",\"revision\":6,\"previous_receipt\":{\"kind\":\"host_receipt\",\"id\":\"ep-1-receipt-5\",\"sha256\":\"e1211bec05a2cf838c76ea7fbbdd18be167b1bf65183d49adc166ef6934da5c1\"},\"descriptor_sha256\":\"ea7d1859f35b8dfd5851447519c93c9ca282e97a64b0ca760d118708e6050efb\",\"accepted_at\":\"2026-12-01T07:00:00.000Z\",\"usage\":{\"milestone_requests\":6,\"stage_events\":6,\"milestone_bytes\":4674,\"orientation_records\":0,\"orientation_bytes\":766,\"intent_revisions\":1,\"investigation_rounds\":1,\"reflection_bytes\":680,\"report_bytes\":0,\"candidate_bytes\":0,\"elapsed_ms\":0},\"kind\":\"milestone\",\"request_id\":\"request-milestone-6\",\"payload_sha256\":\"20614bb7c5ee40fdfe82c6d283841835a151fb57e8788eb35f39ac2ca4c754c2\",\"milestone_sha256\":\"20614bb7c5ee40fdfe82c6d283841835a151fb57e8788eb35f39ac2ca4c754c2\",\"stage\":\"Reflection\",\"intent_revision\":1,\"invalidated_receipts\":[]}"
+            },
+            {
+              "payload_utf8": "{\"protocol_version\":1,\"scope\":{\"episode_id\":\"ep-1\",\"task_id\":\"task-1\",\"task_revision\":1,\"work_id\":\"work-1\",\"attempt\":1,\"binding\":{\"instance_id\":\"runtime-1\",\"snapshot_id\":\"snapshot-1\",\"guidance_id\":\"guidance-1\"}},\"milestone_id\":\"milestone-7\",\"stage\":\"Consolidation\",\"disposition\":\"performed\",\"summary\":\"Synthetic Consolidation schema example; not a host acceptance record.\",\"prior_receipt\":{\"kind\":\"host_receipt\",\"id\":\"ep-1-receipt-6\",\"sha256\":\"a91ae79adf824b3047916ff824818d87c7717c127f0ac67737ab34278566c1c0\"},\"intent_revision\":1,\"inputs\":[],\"details\":{\"candidate_ids\":[],\"candidate_artifacts\":[],\"learning_sha256\":null}}",
+              "receipt_utf8": "{\"protocol_version\":1,\"scope\":{\"episode_id\":\"ep-1\",\"task_id\":\"task-1\",\"task_revision\":1,\"work_id\":\"work-1\",\"attempt\":1,\"binding\":{\"instance_id\":\"runtime-1\",\"snapshot_id\":\"snapshot-1\",\"guidance_id\":\"guidance-1\"}},\"receipt_id\":\"ep-1-receipt-7\",\"revision\":7,\"previous_receipt\":{\"kind\":\"host_receipt\",\"id\":\"ep-1-receipt-6\",\"sha256\":\"a91ae79adf824b3047916ff824818d87c7717c127f0ac67737ab34278566c1c0\"},\"descriptor_sha256\":\"ea7d1859f35b8dfd5851447519c93c9ca282e97a64b0ca760d118708e6050efb\",\"accepted_at\":\"2026-12-01T07:00:00.000Z\",\"usage\":{\"milestone_requests\":7,\"stage_events\":7,\"milestone_bytes\":5296,\"orientation_records\":0,\"orientation_bytes\":766,\"intent_revisions\":1,\"investigation_rounds\":1,\"reflection_bytes\":680,\"report_bytes\":0,\"candidate_bytes\":0,\"elapsed_ms\":0},\"kind\":\"milestone\",\"request_id\":\"request-milestone-7\",\"payload_sha256\":\"707e4d0b02f87427516e085ccc31345747a34dd606cc7814420b228fadc57deb\",\"milestone_sha256\":\"707e4d0b02f87427516e085ccc31345747a34dd606cc7814420b228fadc57deb\",\"stage\":\"Consolidation\",\"intent_revision\":1,\"invalidated_receipts\":[]}"
+            }
+          ],
+          "openRound": null,
+          "result": {
+            "protocol_version": 1,
+            "task_id": "task-1",
+            "binding": {
+              "instance_id": "runtime-1",
+              "snapshot_id": "snapshot-1",
+              "guidance_id": "guidance-1"
+            },
+            "outcome": "insufficient",
+            "answer": "No capacity evidence is available.",
+            "findings": [],
+            "questions": [],
+            "uncertainty": [
+              "Empty delivery does not establish capacity."
+            ],
+            "stop_reason": "missing_evidence",
+            "coverage": {
+              "truncated": false,
+              "pending_count": 0,
+              "valid_at": null
+            },
+            "usage": {
+              "rounds": 1,
+              "context_requests": 0,
+              "source_bytes": 0,
+              "elapsed_ms": 0
+            },
+            "model": {
+              "requested": null,
+              "observed": null,
+              "configuration": "synthetic deterministic fixture; no inference",
+              "cost": null
+            }
+          },
+          "outputs": [
+            {
+              "slot_id": "slot-result",
+              "path": "result.json",
+              "revision": 1,
+              "sha256": "1b3d7bf0c36bf15c0f066fed28167e3c52b9b0250717ae7bf3a9f9688a2ad39d",
+              "byte_length": 586
+            }
+          ],
+          "trusted": {
+            "binding": {
+              "instance_id": "runtime-1",
+              "snapshot_id": "snapshot-1",
+              "guidance_id": "guidance-1"
+            },
+            "claims": [],
+            "sources": [],
+            "coverage": {
+              "truncated": false,
+              "pending_count": 0,
+              "valid_at": null
+            },
+            "usage": {
+              "rounds": 1,
+              "context_requests": 0,
+              "source_bytes": 0,
+              "elapsed_ms": 0
+            }
+          },
+          "cep_state": "completed",
+          "stop_reason": "missing_evidence",
+          "operationalFollowUps": []
+        }
+      },
+      "expected": {
+        "valid": true
+      }
+    },
+    {
+      "id": "cep-fabricated-ack",
+      "operation": "cep-report",
+      "input": {
+        "utf8": "{\"protocol_version\":1,\"scope\":{\"episode_id\":\"ep-1\",\"task_id\":\"task-1\",\"task_revision\":1,\"work_id\":\"work-1\",\"attempt\":1,\"binding\":{\"instance_id\":\"runtime-1\",\"snapshot_id\":\"snapshot-1\",\"guidance_id\":\"guidance-1\"}},\"report_id\":\"report-1\",\"descriptor_sha256\":\"ea7d1859f35b8dfd5851447519c93c9ca282e97a64b0ca760d118708e6050efb\",\"orientation_sha256\":\"4c3aed5ce40e87fa96ce2608316ee793a982fb04467034b8639f00a67b43776d\",\"accepted_receipts\":[{\"kind\":\"host_receipt\",\"id\":\"ep-1-receipt-1\",\"sha256\":\"e0e7273245d4056056fbd72762c44739e18fba9f1bc39f5631058029622b7038\"},{\"kind\":\"host_receipt\",\"id\":\"ep-1-receipt-2\",\"sha256\":\"91a0f5131c56b88c1509ee53a2b2c3fad43f9c8a4696e677b55501eb17531a5a\"},{\"kind\":\"host_receipt\",\"id\":\"fabricated\",\"sha256\":\"49f57b7a0c9b27cb159fa8e72c9dc47e1f0b6f24a599869dd6cc04b24a55eb93\"},{\"kind\":\"host_receipt\",\"id\":\"ep-1-receipt-4\",\"sha256\":\"909cff6e1df845706fe91a88cf997127049d78ae6d7942e928d0398ba762e092\"},{\"kind\":\"host_receipt\",\"id\":\"ep-1-receipt-5\",\"sha256\":\"e1211bec05a2cf838c76ea7fbbdd18be167b1bf65183d49adc166ef6934da5c1\"},{\"kind\":\"host_receipt\",\"id\":\"ep-1-receipt-6\",\"sha256\":\"a91ae79adf824b3047916ff824818d87c7717c127f0ac67737ab34278566c1c0\"},{\"kind\":\"host_receipt\",\"id\":\"ep-1-receipt-7\",\"sha256\":\"a2d423236b8e68176facc73763b92e7fef90b1d9911a79bac1c99536a26c79e8\"}],\"current_intent\":{\"kind\":\"intent\",\"id\":\"intent-1\",\"sha256\":\"ce42b4471dac0328a5fd48cf33677fbb2ca5b7b84c6e4e9d2f022b1914d1d6e7\"},\"intent_revision\":1,\"cep_state\":\"completed\",\"stop_reason\":\"missing_evidence\",\"fulfillment\":\"unknown\",\"assessments\":[{\"criterion_id\":\"criterion-1\",\"verdict\":\"unknown\",\"evidence\":[],\"explanation\":\"The available empty memory cannot establish capacity.\"}],\"impediments\":[\"No original source.\"],\"lesson_use\":[],\"reflection\":\"Checked available evidence and kept an explicit gap.\",\"follow_ups\":[],\"candidates\":[],\"outputs\":[{\"slot_id\":\"slot-result\",\"path\":\"result.json\",\"revision\":1,\"sha256\":\"1b3d7bf0c36bf15c0f066fed28167e3c52b9b0250717ae7bf3a9f9688a2ad39d\",\"byte_length\":586}]}",
+        "history": [
+          {
+            "payload_utf8": "{\"protocol_version\":1,\"scope\":{\"episode_id\":\"ep-1\",\"task_id\":\"task-1\",\"task_revision\":1,\"work_id\":\"work-1\",\"attempt\":1,\"binding\":{\"instance_id\":\"runtime-1\",\"snapshot_id\":\"snapshot-1\",\"guidance_id\":\"guidance-1\"}},\"milestone_id\":\"milestone-1\",\"stage\":\"Orientation\",\"disposition\":\"performed\",\"summary\":\"Synthetic Orientation schema example; not a host acceptance record.\",\"prior_receipt\":null,\"intent_revision\":0,\"inputs\":[],\"details\":{\"orientation\":{\"kind\":\"orientation\",\"id\":\"orientation-1\",\"sha256\":\"4c3aed5ce40e87fa96ce2608316ee793a982fb04467034b8639f00a67b43776d\"},\"gaps\":[\"Capacity source missing.\"]}}",
+            "receipt_utf8": "{\"protocol_version\":1,\"scope\":{\"episode_id\":\"ep-1\",\"task_id\":\"task-1\",\"task_revision\":1,\"work_id\":\"work-1\",\"attempt\":1,\"binding\":{\"instance_id\":\"runtime-1\",\"snapshot_id\":\"snapshot-1\",\"guidance_id\":\"guidance-1\"}},\"receipt_id\":\"ep-1-receipt-1\",\"revision\":1,\"previous_receipt\":null,\"descriptor_sha256\":\"ea7d1859f35b8dfd5851447519c93c9ca282e97a64b0ca760d118708e6050efb\",\"accepted_at\":\"2026-12-01T07:00:00.000Z\",\"usage\":{\"milestone_requests\":1,\"stage_events\":1,\"milestone_bytes\":604,\"orientation_records\":0,\"orientation_bytes\":766,\"intent_revisions\":0,\"investigation_rounds\":0,\"reflection_bytes\":0,\"report_bytes\":0,\"candidate_bytes\":0,\"elapsed_ms\":0},\"kind\":\"milestone\",\"request_id\":\"request-milestone-1\",\"payload_sha256\":\"f3ef7c998c3205bc5b08e237bc580113008d93a594b7870f14c68d9bdda7d91e\",\"milestone_sha256\":\"f3ef7c998c3205bc5b08e237bc580113008d93a594b7870f14c68d9bdda7d91e\",\"stage\":\"Orientation\",\"intent_revision\":0,\"invalidated_receipts\":[]}"
+          },
+          {
+            "payload_utf8": "{\"protocol_version\":1,\"scope\":{\"episode_id\":\"ep-1\",\"task_id\":\"task-1\",\"task_revision\":1,\"work_id\":\"work-1\",\"attempt\":1,\"binding\":{\"instance_id\":\"runtime-1\",\"snapshot_id\":\"snapshot-1\",\"guidance_id\":\"guidance-1\"}},\"milestone_id\":\"milestone-2\",\"stage\":\"IntentFormation\",\"disposition\":\"performed\",\"summary\":\"Synthetic IntentFormation schema example; not a host acceptance record.\",\"prior_receipt\":{\"kind\":\"host_receipt\",\"id\":\"ep-1-receipt-1\",\"sha256\":\"e0e7273245d4056056fbd72762c44739e18fba9f1bc39f5631058029622b7038\"},\"intent_revision\":1,\"inputs\":[],\"details\":{\"intent\":{\"protocol_version\":1,\"scope\":{\"episode_id\":\"ep-1\",\"task_id\":\"task-1\",\"task_revision\":1,\"work_id\":\"work-1\",\"attempt\":1,\"binding\":{\"instance_id\":\"runtime-1\",\"snapshot_id\":\"snapshot-1\",\"guidance_id\":\"guidance-1\"}},\"intent_id\":\"intent-1\",\"intent_revision\":1,\"supersedes\":null,\"change_reason\":null,\"original_message_ids\":[\"user-1\"],\"objective\":\"Report available evidence of room capacity.\",\"expected_fulfillment\":\"A capacity answer or explicit evidence gap.\",\"criteria\":[{\"id\":\"criterion-1\",\"description\":\"State only supported capacity or an explicit gap.\",\"verification\":\"Compare result to delivered source evidence and coverage.\"}],\"uncertainty\":[]}}}",
+            "receipt_utf8": "{\"protocol_version\":1,\"scope\":{\"episode_id\":\"ep-1\",\"task_id\":\"task-1\",\"task_revision\":1,\"work_id\":\"work-1\",\"attempt\":1,\"binding\":{\"instance_id\":\"runtime-1\",\"snapshot_id\":\"snapshot-1\",\"guidance_id\":\"guidance-1\"}},\"receipt_id\":\"ep-1-receipt-2\",\"revision\":2,\"previous_receipt\":{\"kind\":\"host_receipt\",\"id\":\"ep-1-receipt-1\",\"sha256\":\"e0e7273245d4056056fbd72762c44739e18fba9f1bc39f5631058029622b7038\"},\"descriptor_sha256\":\"ea7d1859f35b8dfd5851447519c93c9ca282e97a64b0ca760d118708e6050efb\",\"accepted_at\":\"2026-12-01T07:00:00.000Z\",\"usage\":{\"milestone_requests\":2,\"stage_events\":2,\"milestone_bytes\":1820,\"orientation_records\":0,\"orientation_bytes\":766,\"intent_revisions\":1,\"investigation_rounds\":0,\"reflection_bytes\":0,\"report_bytes\":0,\"candidate_bytes\":0,\"elapsed_ms\":0},\"kind\":\"milestone\",\"request_id\":\"request-milestone-2\",\"payload_sha256\":\"a041ff5b5e436d2d9329db5a860f00fd9b53eeef46c4f3d52d777e67ac5a153d\",\"milestone_sha256\":\"a041ff5b5e436d2d9329db5a860f00fd9b53eeef46c4f3d52d777e67ac5a153d\",\"stage\":\"IntentFormation\",\"intent_revision\":1,\"invalidated_receipts\":[]}"
+          },
+          {
+            "payload_utf8": "{\"protocol_version\":1,\"scope\":{\"episode_id\":\"ep-1\",\"task_id\":\"task-1\",\"task_revision\":1,\"work_id\":\"work-1\",\"attempt\":1,\"binding\":{\"instance_id\":\"runtime-1\",\"snapshot_id\":\"snapshot-1\",\"guidance_id\":\"guidance-1\"}},\"milestone_id\":\"milestone-3\",\"stage\":\"Investigation\",\"disposition\":\"performed\",\"summary\":\"Synthetic Investigation schema example; not a host acceptance record.\",\"prior_receipt\":{\"kind\":\"host_receipt\",\"id\":\"ep-1-receipt-2\",\"sha256\":\"91a0f5131c56b88c1509ee53a2b2c3fad43f9c8a4696e677b55501eb17531a5a\"},\"intent_revision\":1,\"inputs\":[],\"details\":{\"round\":1,\"findings\":[\"No claim-backed capacity source is available.\"],\"evidence\":[],\"contradictions\":[],\"uncertainty\":[\"Absence of evidence is not evidence of no capacity.\"],\"coverage\":\"Available empty memory only.\"}}",
+            "receipt_utf8": "{\"protocol_version\":1,\"scope\":{\"episode_id\":\"ep-1\",\"task_id\":\"task-1\",\"task_revision\":1,\"work_id\":\"work-1\",\"attempt\":1,\"binding\":{\"instance_id\":\"runtime-1\",\"snapshot_id\":\"snapshot-1\",\"guidance_id\":\"guidance-1\"}},\"receipt_id\":\"ep-1-receipt-3\",\"revision\":3,\"previous_receipt\":{\"kind\":\"host_receipt\",\"id\":\"ep-1-receipt-2\",\"sha256\":\"91a0f5131c56b88c1509ee53a2b2c3fad43f9c8a4696e677b55501eb17531a5a\"},\"descriptor_sha256\":\"ea7d1859f35b8dfd5851447519c93c9ca282e97a64b0ca760d118708e6050efb\",\"accepted_at\":\"2026-12-01T07:00:00.000Z\",\"usage\":{\"milestone_requests\":3,\"stage_events\":3,\"milestone_bytes\":2592,\"orientation_records\":0,\"orientation_bytes\":766,\"intent_revisions\":1,\"investigation_rounds\":1,\"reflection_bytes\":0,\"report_bytes\":0,\"candidate_bytes\":0,\"elapsed_ms\":0},\"kind\":\"milestone\",\"request_id\":\"request-milestone-3\",\"payload_sha256\":\"524a7555c57e574d0b69efb5939161502dd59e4eecafa6511e09116d476d4e8c\",\"milestone_sha256\":\"524a7555c57e574d0b69efb5939161502dd59e4eecafa6511e09116d476d4e8c\",\"stage\":\"Investigation\",\"intent_revision\":1,\"invalidated_receipts\":[]}"
+          },
+          {
+            "payload_utf8": "{\"protocol_version\":1,\"scope\":{\"episode_id\":\"ep-1\",\"task_id\":\"task-1\",\"task_revision\":1,\"work_id\":\"work-1\",\"attempt\":1,\"binding\":{\"instance_id\":\"runtime-1\",\"snapshot_id\":\"snapshot-1\",\"guidance_id\":\"guidance-1\"}},\"milestone_id\":\"milestone-4\",\"stage\":\"Execution\",\"disposition\":\"performed\",\"summary\":\"Synthetic Execution schema example; not a host acceptance record.\",\"prior_receipt\":{\"kind\":\"host_receipt\",\"id\":\"ep-1-receipt-3\",\"sha256\":\"49f57b7a0c9b27cb159fa8e72c9dc47e1f0b6f24a599869dd6cc04b24a55eb93\"},\"intent_revision\":1,\"inputs\":[],\"details\":{\"result_findings\":[],\"impediments\":[\"Missing capacity evidence.\"],\"action_receipts\":[]}}",
+            "receipt_utf8": "{\"protocol_version\":1,\"scope\":{\"episode_id\":\"ep-1\",\"task_id\":\"task-1\",\"task_revision\":1,\"work_id\":\"work-1\",\"attempt\":1,\"binding\":{\"instance_id\":\"runtime-1\",\"snapshot_id\":\"snapshot-1\",\"guidance_id\":\"guidance-1\"}},\"receipt_id\":\"ep-1-receipt-4\",\"revision\":4,\"previous_receipt\":{\"kind\":\"host_receipt\",\"id\":\"ep-1-receipt-3\",\"sha256\":\"49f57b7a0c9b27cb159fa8e72c9dc47e1f0b6f24a599869dd6cc04b24a55eb93\"},\"descriptor_sha256\":\"ea7d1859f35b8dfd5851447519c93c9ca282e97a64b0ca760d118708e6050efb\",\"accepted_at\":\"2026-12-01T07:00:00.000Z\",\"usage\":{\"milestone_requests\":4,\"stage_events\":4,\"milestone_bytes\":3226,\"orientation_records\":0,\"orientation_bytes\":766,\"intent_revisions\":1,\"investigation_rounds\":1,\"reflection_bytes\":0,\"report_bytes\":0,\"candidate_bytes\":0,\"elapsed_ms\":0},\"kind\":\"milestone\",\"request_id\":\"request-milestone-4\",\"payload_sha256\":\"58e17762848ecf33e331622189a4b3b23891870684c155cb68e0be4cf478c914\",\"milestone_sha256\":\"58e17762848ecf33e331622189a4b3b23891870684c155cb68e0be4cf478c914\",\"stage\":\"Execution\",\"intent_revision\":1,\"invalidated_receipts\":[]}"
+          },
+          {
+            "payload_utf8": "{\"protocol_version\":1,\"scope\":{\"episode_id\":\"ep-1\",\"task_id\":\"task-1\",\"task_revision\":1,\"work_id\":\"work-1\",\"attempt\":1,\"binding\":{\"instance_id\":\"runtime-1\",\"snapshot_id\":\"snapshot-1\",\"guidance_id\":\"guidance-1\"}},\"milestone_id\":\"milestone-5\",\"stage\":\"Evaluation\",\"disposition\":\"performed\",\"summary\":\"Synthetic Evaluation schema example; not a host acceptance record.\",\"prior_receipt\":{\"kind\":\"host_receipt\",\"id\":\"ep-1-receipt-4\",\"sha256\":\"909cff6e1df845706fe91a88cf997127049d78ae6d7942e928d0398ba762e092\"},\"intent_revision\":1,\"inputs\":[],\"details\":{\"assessments\":[{\"criterion_id\":\"criterion-1\",\"verdict\":\"unknown\",\"evidence\":[],\"explanation\":\"The available empty memory cannot establish capacity.\"}],\"fulfillment\":\"unknown\",\"uncertainty\":[\"Capacity remains unknown.\"]}}",
+            "receipt_utf8": "{\"protocol_version\":1,\"scope\":{\"episode_id\":\"ep-1\",\"task_id\":\"task-1\",\"task_revision\":1,\"work_id\":\"work-1\",\"attempt\":1,\"binding\":{\"instance_id\":\"runtime-1\",\"snapshot_id\":\"snapshot-1\",\"guidance_id\":\"guidance-1\"}},\"receipt_id\":\"ep-1-receipt-5\",\"revision\":5,\"previous_receipt\":{\"kind\":\"host_receipt\",\"id\":\"ep-1-receipt-4\",\"sha256\":\"909cff6e1df845706fe91a88cf997127049d78ae6d7942e928d0398ba762e092\"},\"descriptor_sha256\":\"ea7d1859f35b8dfd5851447519c93c9ca282e97a64b0ca760d118708e6050efb\",\"accepted_at\":\"2026-12-01T07:00:00.000Z\",\"usage\":{\"milestone_requests\":5,\"stage_events\":5,\"milestone_bytes\":3994,\"orientation_records\":0,\"orientation_bytes\":766,\"intent_revisions\":1,\"investigation_rounds\":1,\"reflection_bytes\":0,\"report_bytes\":0,\"candidate_bytes\":0,\"elapsed_ms\":0},\"kind\":\"milestone\",\"request_id\":\"request-milestone-5\",\"payload_sha256\":\"3ba3dc0ea26404edb28d57a848d916b11f7020a04a5264664a89fd1bbfaa8147\",\"milestone_sha256\":\"3ba3dc0ea26404edb28d57a848d916b11f7020a04a5264664a89fd1bbfaa8147\",\"stage\":\"Evaluation\",\"intent_revision\":1,\"invalidated_receipts\":[]}"
+          },
+          {
+            "payload_utf8": "{\"protocol_version\":1,\"scope\":{\"episode_id\":\"ep-1\",\"task_id\":\"task-1\",\"task_revision\":1,\"work_id\":\"work-1\",\"attempt\":1,\"binding\":{\"instance_id\":\"runtime-1\",\"snapshot_id\":\"snapshot-1\",\"guidance_id\":\"guidance-1\"}},\"milestone_id\":\"milestone-6\",\"stage\":\"Reflection\",\"disposition\":\"performed\",\"summary\":\"Synthetic Reflection schema example; not a host acceptance record.\",\"prior_receipt\":{\"kind\":\"host_receipt\",\"id\":\"ep-1-receipt-5\",\"sha256\":\"e1211bec05a2cf838c76ea7fbbdd18be167b1bf65183d49adc166ef6934da5c1\"},\"intent_revision\":1,\"inputs\":[],\"details\":{\"method\":\"Checked available evidence and kept an explicit gap.\",\"limitations\":[\"No original source.\"],\"lessons\":[],\"follow_ups\":[]}}",
+            "receipt_utf8": "{\"protocol_version\":1,\"scope\":{\"episode_id\":\"ep-1\",\"task_id\":\"task-1\",\"task_revision\":1,\"work_id\":\"work-1\",\"attempt\":1,\"binding\":{\"instance_id\":\"runtime-1\",\"snapshot_id\":\"snapshot-1\",\"guidance_id\":\"guidance-1\"}},\"receipt_id\":\"ep-1-receipt-6\",\"revision\":6,\"previous_receipt\":{\"kind\":\"host_receipt\",\"id\":\"ep-1-receipt-5\",\"sha256\":\"e1211bec05a2cf838c76ea7fbbdd18be167b1bf65183d49adc166ef6934da5c1\"},\"descriptor_sha256\":\"ea7d1859f35b8dfd5851447519c93c9ca282e97a64b0ca760d118708e6050efb\",\"accepted_at\":\"2026-12-01T07:00:00.000Z\",\"usage\":{\"milestone_requests\":6,\"stage_events\":6,\"milestone_bytes\":4674,\"orientation_records\":0,\"orientation_bytes\":766,\"intent_revisions\":1,\"investigation_rounds\":1,\"reflection_bytes\":680,\"report_bytes\":0,\"candidate_bytes\":0,\"elapsed_ms\":0},\"kind\":\"milestone\",\"request_id\":\"request-milestone-6\",\"payload_sha256\":\"20614bb7c5ee40fdfe82c6d283841835a151fb57e8788eb35f39ac2ca4c754c2\",\"milestone_sha256\":\"20614bb7c5ee40fdfe82c6d283841835a151fb57e8788eb35f39ac2ca4c754c2\",\"stage\":\"Reflection\",\"intent_revision\":1,\"invalidated_receipts\":[]}"
+          },
+          {
+            "payload_utf8": "{\"protocol_version\":1,\"scope\":{\"episode_id\":\"ep-1\",\"task_id\":\"task-1\",\"task_revision\":1,\"work_id\":\"work-1\",\"attempt\":1,\"binding\":{\"instance_id\":\"runtime-1\",\"snapshot_id\":\"snapshot-1\",\"guidance_id\":\"guidance-1\"}},\"milestone_id\":\"milestone-7\",\"stage\":\"Consolidation\",\"disposition\":\"performed\",\"summary\":\"Synthetic Consolidation schema example; not a host acceptance record.\",\"prior_receipt\":{\"kind\":\"host_receipt\",\"id\":\"ep-1-receipt-6\",\"sha256\":\"a91ae79adf824b3047916ff824818d87c7717c127f0ac67737ab34278566c1c0\"},\"intent_revision\":1,\"inputs\":[],\"details\":{\"candidate_ids\":[],\"candidate_artifacts\":[],\"learning_sha256\":null}}",
+            "receipt_utf8": "{\"protocol_version\":1,\"scope\":{\"episode_id\":\"ep-1\",\"task_id\":\"task-1\",\"task_revision\":1,\"work_id\":\"work-1\",\"attempt\":1,\"binding\":{\"instance_id\":\"runtime-1\",\"snapshot_id\":\"snapshot-1\",\"guidance_id\":\"guidance-1\"}},\"receipt_id\":\"ep-1-receipt-7\",\"revision\":7,\"previous_receipt\":{\"kind\":\"host_receipt\",\"id\":\"ep-1-receipt-6\",\"sha256\":\"a91ae79adf824b3047916ff824818d87c7717c127f0ac67737ab34278566c1c0\"},\"descriptor_sha256\":\"ea7d1859f35b8dfd5851447519c93c9ca282e97a64b0ca760d118708e6050efb\",\"accepted_at\":\"2026-12-01T07:00:00.000Z\",\"usage\":{\"milestone_requests\":7,\"stage_events\":7,\"milestone_bytes\":5296,\"orientation_records\":0,\"orientation_bytes\":766,\"intent_revisions\":1,\"investigation_rounds\":1,\"reflection_bytes\":680,\"report_bytes\":0,\"candidate_bytes\":0,\"elapsed_ms\":0},\"kind\":\"milestone\",\"request_id\":\"request-milestone-7\",\"payload_sha256\":\"707e4d0b02f87427516e085ccc31345747a34dd606cc7814420b228fadc57deb\",\"milestone_sha256\":\"707e4d0b02f87427516e085ccc31345747a34dd606cc7814420b228fadc57deb\",\"stage\":\"Consolidation\",\"intent_revision\":1,\"invalidated_receipts\":[]}"
+          }
+        ],
+        "trusted": {
+          "descriptor": {
+            "protocol_version": 1,
+            "contract_version": "1.0.0",
+            "capability": "cognitive-execution-v1",
+            "scope": {
+              "episode_id": "ep-1",
+              "task_id": "task-1",
+              "task_revision": 1,
+              "work_id": "work-1",
+              "attempt": 1,
+              "binding": {
+                "instance_id": "runtime-1",
+                "snapshot_id": "snapshot-1",
+                "guidance_id": "guidance-1"
+              }
+            },
+            "cognitive_system_id": "runtime-1",
+            "parent_episode": null,
+            "mode": "read_only",
+            "negotiation": {
+              "kind": "negotiation",
+              "id": "negotiation-1",
+              "sha256": "01f4cab7a00aa61fca666aef943a9e98c2cecb64e8030c27331f6e720d4b3b57"
+            },
+            "protocol_files": [
+              {
+                "path": "cognition/cep/CONSTITUTION.sudo.md",
+                "sha256": "17232cb1ac877b906a9425d17e717647036ce80c918141610f4d1516e2e5f20f",
+                "byte_length": 1109
+              },
+              {
+                "path": "cognition/cep/EXECUTION.sudo.md",
+                "sha256": "935c7da8be74449a54880e661280bbf0330d23296061a2bc036301f716efda70",
+                "byte_length": 3734
+              },
+              {
+                "path": "cognition/cep/FOUNDATIONS.md",
+                "sha256": "09469786d94787d8ae28de2c611151c757919709edcdd845171b85f15fa5e713",
+                "byte_length": 4183
+              },
+              {
+                "path": "cognition/cep/transitions.json",
+                "sha256": "f6563d1c12400eae653ef72d891e664728ff629e98db2bf995150dac752a6b1b",
+                "byte_length": 1878
+              },
+              {
+                "path": "docs/COGNITIVE_EXECUTION.md",
+                "sha256": "3ad3edce9ce1270f8befab100e32ccadb582d32ade8abe8f19aeb7be27e294a1",
+                "byte_length": 32752
+              },
+              {
+                "path": "integration/COGNITIVE_TASK.sudo.md",
+                "sha256": "c1e7227c702bbe89d20726858f15a5b4198f557df1895695bf6abe898fef88b0",
+                "byte_length": 3586
+              },
+              {
+                "path": "schemas/cognitive-task.schema.json",
+                "sha256": "d09c6f7c19402c5e441c78bf65e959d047a5bae99fcb3b04cec93604c201b8dd",
+                "byte_length": 5739
+              },
+              {
+                "path": "schemas/cognitive-context.schema.json",
+                "sha256": "56fafd43510b4d832b576036913db8a5f1773e00ddc5d35e2f643888fedc551b",
+                "byte_length": 11683
+              },
+              {
+                "path": "schemas/cognitive-result.schema.json",
+                "sha256": "1f6afd74a3764d883aea9b87dfe1d7bf7c9f02e9e74fc852f15e9bdd5e25dc03",
+                "byte_length": 9511
+              },
+              {
+                "path": "schemas/cognitive-learning.schema.json",
+                "sha256": "44d0f376bcdc6ba88bee09c377b1a87065509365c1c9f25e8593bd7a3c6c5079",
+                "byte_length": 2555
+              },
+              {
+                "path": "schemas/cep-common.schema.json",
+                "sha256": "5d80e18a3c81e1c44690d1a7009de8aad2852f079db94c6f96025f962d93782e",
+                "byte_length": 12411
+              },
+              {
+                "path": "schemas/cep-descriptor.schema.json",
+                "sha256": "786e098fd75954f620264eb26753ffedeae774a190fb053e2be333b6d1ede289",
+                "byte_length": 2779
+              },
+              {
+                "path": "schemas/cep-orientation.schema.json",
+                "sha256": "c7be1926b25a31ab2188465ab191e1b395931cd10521101936e5025b6da1dea0",
+                "byte_length": 2918
+              },
+              {
+                "path": "schemas/cep-milestone.schema.json",
+                "sha256": "8cebd0be085e268b1835994b2d6a1e4d077a40783e2369258bad7b4980cd8c10",
+                "byte_length": 24216
+              },
+              {
+                "path": "schemas/cep-intent.schema.json",
+                "sha256": "14623a82a0a43ab7d98bb5d6c1af8a22b451fb5c5317ccf59702507c457d9445",
+                "byte_length": 2033
+              },
+              {
+                "path": "schemas/cep-candidate.schema.json",
+                "sha256": "15811fbe78f5cf4658ca64de0a3a932ab5e17b07a39165542c1c9579afd5fe28",
+                "byte_length": 4528
+              },
+              {
+                "path": "schemas/cep-report.schema.json",
+                "sha256": "222d29ce66b99213cbe29000c76672db05429678fab1373a5cdd53340075d8f4",
+                "byte_length": 4381
+              },
+              {
+                "path": "schemas/cep-receipt.schema.json",
+                "sha256": "ac616a7315be37f295e2913665c64dafa2227925e4e2c497b23d0e8b46fdfb5c",
+                "byte_length": 5431
+              },
+              {
+                "path": "schemas/cep-request.schema.json",
+                "sha256": "9bb8dd4fdcc7ca90cc407012f99fabf4a259f8965b528fbf04ce6ddfeb209ada",
+                "byte_length": 1570
+              },
+              {
+                "path": "schemas/cep-status.schema.json",
+                "sha256": "ee46d7ace76361b24bd04d285067d2efdb086fc142e6bda00f1c3f4633d85fac",
+                "byte_length": 2020
+              },
+              {
+                "path": "schemas/cep-negotiation.schema.json",
+                "sha256": "0ddb1b16b0bca69921769616c82474f791c3bfe4dd5a7b8d65ec01cf9a9c24a2",
+                "byte_length": 1218
+              },
+              {
+                "path": "schemas/cep-retention.schema.json",
+                "sha256": "428ecc41d2243182213991ae9c0c81a56733d3161195c3bc435cfd81d31fb124",
+                "byte_length": 1182
+              },
+              {
+                "path": "application/guidance.md",
+                "sha256": "6171269140df2957c927838c565b1c6601d8c58db8b19a50e0009971d5cd347d",
+                "byte_length": 41
+              }
+            ],
+            "required_stages": [
+              "Orientation",
+              "IntentFormation",
+              "Investigation",
+              "Execution",
+              "Evaluation",
+              "Reflection",
+              "Consolidation"
+            ],
+            "limits": {
+              "milestone_requests": 32,
+              "stage_events": 16,
+              "milestone_bytes": 131072,
+              "orientation_records": 16,
+              "orientation_bytes": 32768,
+              "intent_revisions": 2,
+              "investigation_rounds": 4,
+              "reflection_bytes": 8192,
+              "report_bytes": 32768,
+              "candidate_bytes": 32768,
+              "elapsed_ms": 10000
+            },
+            "operations": [
+              "cep-status",
+              "cep-milestone"
+            ],
+            "issued_slots": [
+              {
+                "slot_id": "slot-result",
+                "path": "result.json",
+                "required": true
+              },
+              {
+                "slot_id": "slot-execution",
+                "path": "execution.json",
+                "required": true
+              }
+            ],
+            "authority_reference": "policy-1",
+            "created_at": "2026-12-01T07:00:00Z",
+            "deadline": "2026-12-01T07:00:10Z"
+          },
+          "orientation": {
+            "protocol_version": 1,
+            "scope": {
+              "episode_id": "ep-1",
+              "task_id": "task-1",
+              "task_revision": 1,
+              "work_id": "work-1",
+              "attempt": 1,
+              "binding": {
+                "instance_id": "runtime-1",
+                "snapshot_id": "snapshot-1",
+                "guidance_id": "guidance-1"
+              }
+            },
+            "orientation_id": "orientation-1",
+            "descriptor_sha256": "ea7d1859f35b8dfd5851447519c93c9ca282e97a64b0ca760d118708e6050efb",
+            "purpose": "Answer a synthetic question within the authorized snapshot.",
+            "current_capabilities": [
+              "cognitive-task-v1",
+              "cognitive-context-v1",
+              "cognitive-result-v1",
+              "cognitive-execution-v1"
+            ],
+            "constraints": [
+              "read_only; no external actions"
+            ],
+            "profile_references": [],
+            "records": [],
+            "memory_state": "empty",
+            "memory_required": false,
+            "truncated": false,
+            "coverage_notes": [
+              "No semantic records in this synthetic empty snapshot."
+            ],
+            "open_objectives": []
+          },
+          "descriptor_sha256": "ea7d1859f35b8dfd5851447519c93c9ca282e97a64b0ca760d118708e6050efb",
+          "orientation_sha256": "4c3aed5ce40e87fa96ce2608316ee793a982fb04467034b8639f00a67b43776d",
+          "orientationUtf8": "{\"protocol_version\":1,\"scope\":{\"episode_id\":\"ep-1\",\"task_id\":\"task-1\",\"task_revision\":1,\"work_id\":\"work-1\",\"attempt\":1,\"binding\":{\"instance_id\":\"runtime-1\",\"snapshot_id\":\"snapshot-1\",\"guidance_id\":\"guidance-1\"}},\"orientation_id\":\"orientation-1\",\"descriptor_sha256\":\"ea7d1859f35b8dfd5851447519c93c9ca282e97a64b0ca760d118708e6050efb\",\"purpose\":\"Answer a synthetic question within the authorized snapshot.\",\"current_capabilities\":[\"cognitive-task-v1\",\"cognitive-context-v1\",\"cognitive-result-v1\",\"cognitive-execution-v1\"],\"constraints\":[\"read_only; no external actions\"],\"profile_references\":[],\"records\":[],\"memory_state\":\"empty\",\"memory_required\":false,\"truncated\":false,\"coverage_notes\":[\"No semantic records in this synthetic empty snapshot.\"],\"open_objectives\":[]}",
+          "task": {
+            "protocol_version": 1,
+            "task_id": "task-1",
+            "conversation_id": "conversation-1",
+            "binding": {
+              "instance_id": "runtime-1",
+              "snapshot_id": "snapshot-1",
+              "guidance_id": "guidance-1"
+            },
+            "mode": "read_only",
+            "messages": [
+              {
+                "id": "user-1",
+                "kind": "user_question",
+                "author": "user",
+                "text": "What capacity is supported?",
+                "reply_to": [],
+                "intent": {
+                  "category": "ask",
+                  "origin": "user",
+                  "basis": "explicit",
+                  "description": "Ask about capacity.",
+                  "uncertainty": []
+                }
+              }
+            ],
+            "scope": {
+              "subject_ids": [],
+              "valid_at": null
+            },
+            "limits": {
+              "rounds": 4,
+              "context_requests": 8,
+              "claims": 10,
+              "source_bytes": 4000,
+              "expansion_budget": 100,
+              "elapsed_ms": 10000
+            }
+          },
+          "records": [
+            {
+              "kind": "negotiation",
+              "id": "negotiation-1",
+              "utf8": "{\"protocol_version\":1,\"request_id\":\"request-1\",\"requested\":\"cognitive-execution-v1\",\"requirement\":\"required\",\"allow_base_fallback\":false,\"selected\":\"cognitive-execution-v1\",\"reason\":\"Synthetic contract choice.\",\"authorization_reference\":null}",
+              "instance_id": "runtime-1",
+              "delivered": true
+            },
+            {
+              "kind": "orientation",
+              "id": "orientation-1",
+              "utf8": "{\"protocol_version\":1,\"scope\":{\"episode_id\":\"ep-1\",\"task_id\":\"task-1\",\"task_revision\":1,\"work_id\":\"work-1\",\"attempt\":1,\"binding\":{\"instance_id\":\"runtime-1\",\"snapshot_id\":\"snapshot-1\",\"guidance_id\":\"guidance-1\"}},\"orientation_id\":\"orientation-1\",\"descriptor_sha256\":\"ea7d1859f35b8dfd5851447519c93c9ca282e97a64b0ca760d118708e6050efb\",\"purpose\":\"Answer a synthetic question within the authorized snapshot.\",\"current_capabilities\":[\"cognitive-task-v1\",\"cognitive-context-v1\",\"cognitive-result-v1\",\"cognitive-execution-v1\"],\"constraints\":[\"read_only; no external actions\"],\"profile_references\":[],\"records\":[],\"memory_state\":\"empty\",\"memory_required\":false,\"truncated\":false,\"coverage_notes\":[\"No semantic records in this synthetic empty snapshot.\"],\"open_objectives\":[]}",
+              "instance_id": "runtime-1",
+              "delivered": true
+            },
+            {
+              "kind": "host_receipt",
+              "id": "ep-1-receipt-1",
+              "utf8": "{\"protocol_version\":1,\"scope\":{\"episode_id\":\"ep-1\",\"task_id\":\"task-1\",\"task_revision\":1,\"work_id\":\"work-1\",\"attempt\":1,\"binding\":{\"instance_id\":\"runtime-1\",\"snapshot_id\":\"snapshot-1\",\"guidance_id\":\"guidance-1\"}},\"receipt_id\":\"ep-1-receipt-1\",\"revision\":1,\"previous_receipt\":null,\"descriptor_sha256\":\"ea7d1859f35b8dfd5851447519c93c9ca282e97a64b0ca760d118708e6050efb\",\"accepted_at\":\"2026-12-01T07:00:00.000Z\",\"usage\":{\"milestone_requests\":1,\"stage_events\":1,\"milestone_bytes\":604,\"orientation_records\":0,\"orientation_bytes\":766,\"intent_revisions\":0,\"investigation_rounds\":0,\"reflection_bytes\":0,\"report_bytes\":0,\"candidate_bytes\":0,\"elapsed_ms\":0},\"kind\":\"milestone\",\"request_id\":\"request-milestone-1\",\"payload_sha256\":\"f3ef7c998c3205bc5b08e237bc580113008d93a594b7870f14c68d9bdda7d91e\",\"milestone_sha256\":\"f3ef7c998c3205bc5b08e237bc580113008d93a594b7870f14c68d9bdda7d91e\",\"stage\":\"Orientation\",\"intent_revision\":0,\"invalidated_receipts\":[]}",
+              "instance_id": "runtime-1",
+              "delivered": true
+            },
+            {
+              "kind": "milestone",
+              "id": "milestone-1",
+              "utf8": "{\"protocol_version\":1,\"scope\":{\"episode_id\":\"ep-1\",\"task_id\":\"task-1\",\"task_revision\":1,\"work_id\":\"work-1\",\"attempt\":1,\"binding\":{\"instance_id\":\"runtime-1\",\"snapshot_id\":\"snapshot-1\",\"guidance_id\":\"guidance-1\"}},\"milestone_id\":\"milestone-1\",\"stage\":\"Orientation\",\"disposition\":\"performed\",\"summary\":\"Synthetic Orientation schema example; not a host acceptance record.\",\"prior_receipt\":null,\"intent_revision\":0,\"inputs\":[],\"details\":{\"orientation\":{\"kind\":\"orientation\",\"id\":\"orientation-1\",\"sha256\":\"4c3aed5ce40e87fa96ce2608316ee793a982fb04467034b8639f00a67b43776d\"},\"gaps\":[\"Capacity source missing.\"]}}",
+              "instance_id": "runtime-1",
+              "delivered": true
+            },
+            {
+              "kind": "host_receipt",
+              "id": "ep-1-receipt-2",
+              "utf8": "{\"protocol_version\":1,\"scope\":{\"episode_id\":\"ep-1\",\"task_id\":\"task-1\",\"task_revision\":1,\"work_id\":\"work-1\",\"attempt\":1,\"binding\":{\"instance_id\":\"runtime-1\",\"snapshot_id\":\"snapshot-1\",\"guidance_id\":\"guidance-1\"}},\"receipt_id\":\"ep-1-receipt-2\",\"revision\":2,\"previous_receipt\":{\"kind\":\"host_receipt\",\"id\":\"ep-1-receipt-1\",\"sha256\":\"e0e7273245d4056056fbd72762c44739e18fba9f1bc39f5631058029622b7038\"},\"descriptor_sha256\":\"ea7d1859f35b8dfd5851447519c93c9ca282e97a64b0ca760d118708e6050efb\",\"accepted_at\":\"2026-12-01T07:00:00.000Z\",\"usage\":{\"milestone_requests\":2,\"stage_events\":2,\"milestone_bytes\":1820,\"orientation_records\":0,\"orientation_bytes\":766,\"intent_revisions\":1,\"investigation_rounds\":0,\"reflection_bytes\":0,\"report_bytes\":0,\"candidate_bytes\":0,\"elapsed_ms\":0},\"kind\":\"milestone\",\"request_id\":\"request-milestone-2\",\"payload_sha256\":\"a041ff5b5e436d2d9329db5a860f00fd9b53eeef46c4f3d52d777e67ac5a153d\",\"milestone_sha256\":\"a041ff5b5e436d2d9329db5a860f00fd9b53eeef46c4f3d52d777e67ac5a153d\",\"stage\":\"IntentFormation\",\"intent_revision\":1,\"invalidated_receipts\":[]}",
+              "instance_id": "runtime-1",
+              "delivered": true
+            },
+            {
+              "kind": "milestone",
+              "id": "milestone-2",
+              "utf8": "{\"protocol_version\":1,\"scope\":{\"episode_id\":\"ep-1\",\"task_id\":\"task-1\",\"task_revision\":1,\"work_id\":\"work-1\",\"attempt\":1,\"binding\":{\"instance_id\":\"runtime-1\",\"snapshot_id\":\"snapshot-1\",\"guidance_id\":\"guidance-1\"}},\"milestone_id\":\"milestone-2\",\"stage\":\"IntentFormation\",\"disposition\":\"performed\",\"summary\":\"Synthetic IntentFormation schema example; not a host acceptance record.\",\"prior_receipt\":{\"kind\":\"host_receipt\",\"id\":\"ep-1-receipt-1\",\"sha256\":\"e0e7273245d4056056fbd72762c44739e18fba9f1bc39f5631058029622b7038\"},\"intent_revision\":1,\"inputs\":[],\"details\":{\"intent\":{\"protocol_version\":1,\"scope\":{\"episode_id\":\"ep-1\",\"task_id\":\"task-1\",\"task_revision\":1,\"work_id\":\"work-1\",\"attempt\":1,\"binding\":{\"instance_id\":\"runtime-1\",\"snapshot_id\":\"snapshot-1\",\"guidance_id\":\"guidance-1\"}},\"intent_id\":\"intent-1\",\"intent_revision\":1,\"supersedes\":null,\"change_reason\":null,\"original_message_ids\":[\"user-1\"],\"objective\":\"Report available evidence of room capacity.\",\"expected_fulfillment\":\"A capacity answer or explicit evidence gap.\",\"criteria\":[{\"id\":\"criterion-1\",\"description\":\"State only supported capacity or an explicit gap.\",\"verification\":\"Compare result to delivered source evidence and coverage.\"}],\"uncertainty\":[]}}}",
+              "instance_id": "runtime-1",
+              "delivered": true
+            },
+            {
+              "kind": "intent",
+              "id": "intent-1",
+              "utf8": "{\"protocol_version\":1,\"scope\":{\"episode_id\":\"ep-1\",\"task_id\":\"task-1\",\"task_revision\":1,\"work_id\":\"work-1\",\"attempt\":1,\"binding\":{\"instance_id\":\"runtime-1\",\"snapshot_id\":\"snapshot-1\",\"guidance_id\":\"guidance-1\"}},\"intent_id\":\"intent-1\",\"intent_revision\":1,\"supersedes\":null,\"change_reason\":null,\"original_message_ids\":[\"user-1\"],\"objective\":\"Report available evidence of room capacity.\",\"expected_fulfillment\":\"A capacity answer or explicit evidence gap.\",\"criteria\":[{\"id\":\"criterion-1\",\"description\":\"State only supported capacity or an explicit gap.\",\"verification\":\"Compare result to delivered source evidence and coverage.\"}],\"uncertainty\":[]}",
+              "instance_id": "runtime-1",
+              "delivered": true
+            },
+            {
+              "kind": "host_receipt",
+              "id": "ep-1-receipt-3",
+              "utf8": "{\"protocol_version\":1,\"scope\":{\"episode_id\":\"ep-1\",\"task_id\":\"task-1\",\"task_revision\":1,\"work_id\":\"work-1\",\"attempt\":1,\"binding\":{\"instance_id\":\"runtime-1\",\"snapshot_id\":\"snapshot-1\",\"guidance_id\":\"guidance-1\"}},\"receipt_id\":\"ep-1-receipt-3\",\"revision\":3,\"previous_receipt\":{\"kind\":\"host_receipt\",\"id\":\"ep-1-receipt-2\",\"sha256\":\"91a0f5131c56b88c1509ee53a2b2c3fad43f9c8a4696e677b55501eb17531a5a\"},\"descriptor_sha256\":\"ea7d1859f35b8dfd5851447519c93c9ca282e97a64b0ca760d118708e6050efb\",\"accepted_at\":\"2026-12-01T07:00:00.000Z\",\"usage\":{\"milestone_requests\":3,\"stage_events\":3,\"milestone_bytes\":2592,\"orientation_records\":0,\"orientation_bytes\":766,\"intent_revisions\":1,\"investigation_rounds\":1,\"reflection_bytes\":0,\"report_bytes\":0,\"candidate_bytes\":0,\"elapsed_ms\":0},\"kind\":\"milestone\",\"request_id\":\"request-milestone-3\",\"payload_sha256\":\"524a7555c57e574d0b69efb5939161502dd59e4eecafa6511e09116d476d4e8c\",\"milestone_sha256\":\"524a7555c57e574d0b69efb5939161502dd59e4eecafa6511e09116d476d4e8c\",\"stage\":\"Investigation\",\"intent_revision\":1,\"invalidated_receipts\":[]}",
+              "instance_id": "runtime-1",
+              "delivered": true
+            },
+            {
+              "kind": "milestone",
+              "id": "milestone-3",
+              "utf8": "{\"protocol_version\":1,\"scope\":{\"episode_id\":\"ep-1\",\"task_id\":\"task-1\",\"task_revision\":1,\"work_id\":\"work-1\",\"attempt\":1,\"binding\":{\"instance_id\":\"runtime-1\",\"snapshot_id\":\"snapshot-1\",\"guidance_id\":\"guidance-1\"}},\"milestone_id\":\"milestone-3\",\"stage\":\"Investigation\",\"disposition\":\"performed\",\"summary\":\"Synthetic Investigation schema example; not a host acceptance record.\",\"prior_receipt\":{\"kind\":\"host_receipt\",\"id\":\"ep-1-receipt-2\",\"sha256\":\"91a0f5131c56b88c1509ee53a2b2c3fad43f9c8a4696e677b55501eb17531a5a\"},\"intent_revision\":1,\"inputs\":[],\"details\":{\"round\":1,\"findings\":[\"No claim-backed capacity source is available.\"],\"evidence\":[],\"contradictions\":[],\"uncertainty\":[\"Absence of evidence is not evidence of no capacity.\"],\"coverage\":\"Available empty memory only.\"}}",
+              "instance_id": "runtime-1",
+              "delivered": true
+            },
+            {
+              "kind": "host_receipt",
+              "id": "ep-1-receipt-4",
+              "utf8": "{\"protocol_version\":1,\"scope\":{\"episode_id\":\"ep-1\",\"task_id\":\"task-1\",\"task_revision\":1,\"work_id\":\"work-1\",\"attempt\":1,\"binding\":{\"instance_id\":\"runtime-1\",\"snapshot_id\":\"snapshot-1\",\"guidance_id\":\"guidance-1\"}},\"receipt_id\":\"ep-1-receipt-4\",\"revision\":4,\"previous_receipt\":{\"kind\":\"host_receipt\",\"id\":\"ep-1-receipt-3\",\"sha256\":\"49f57b7a0c9b27cb159fa8e72c9dc47e1f0b6f24a599869dd6cc04b24a55eb93\"},\"descriptor_sha256\":\"ea7d1859f35b8dfd5851447519c93c9ca282e97a64b0ca760d118708e6050efb\",\"accepted_at\":\"2026-12-01T07:00:00.000Z\",\"usage\":{\"milestone_requests\":4,\"stage_events\":4,\"milestone_bytes\":3226,\"orientation_records\":0,\"orientation_bytes\":766,\"intent_revisions\":1,\"investigation_rounds\":1,\"reflection_bytes\":0,\"report_bytes\":0,\"candidate_bytes\":0,\"elapsed_ms\":0},\"kind\":\"milestone\",\"request_id\":\"request-milestone-4\",\"payload_sha256\":\"58e17762848ecf33e331622189a4b3b23891870684c155cb68e0be4cf478c914\",\"milestone_sha256\":\"58e17762848ecf33e331622189a4b3b23891870684c155cb68e0be4cf478c914\",\"stage\":\"Execution\",\"intent_revision\":1,\"invalidated_receipts\":[]}",
+              "instance_id": "runtime-1",
+              "delivered": true
+            },
+            {
+              "kind": "milestone",
+              "id": "milestone-4",
+              "utf8": "{\"protocol_version\":1,\"scope\":{\"episode_id\":\"ep-1\",\"task_id\":\"task-1\",\"task_revision\":1,\"work_id\":\"work-1\",\"attempt\":1,\"binding\":{\"instance_id\":\"runtime-1\",\"snapshot_id\":\"snapshot-1\",\"guidance_id\":\"guidance-1\"}},\"milestone_id\":\"milestone-4\",\"stage\":\"Execution\",\"disposition\":\"performed\",\"summary\":\"Synthetic Execution schema example; not a host acceptance record.\",\"prior_receipt\":{\"kind\":\"host_receipt\",\"id\":\"ep-1-receipt-3\",\"sha256\":\"49f57b7a0c9b27cb159fa8e72c9dc47e1f0b6f24a599869dd6cc04b24a55eb93\"},\"intent_revision\":1,\"inputs\":[],\"details\":{\"result_findings\":[],\"impediments\":[\"Missing capacity evidence.\"],\"action_receipts\":[]}}",
+              "instance_id": "runtime-1",
+              "delivered": true
+            },
+            {
+              "kind": "host_receipt",
+              "id": "ep-1-receipt-5",
+              "utf8": "{\"protocol_version\":1,\"scope\":{\"episode_id\":\"ep-1\",\"task_id\":\"task-1\",\"task_revision\":1,\"work_id\":\"work-1\",\"attempt\":1,\"binding\":{\"instance_id\":\"runtime-1\",\"snapshot_id\":\"snapshot-1\",\"guidance_id\":\"guidance-1\"}},\"receipt_id\":\"ep-1-receipt-5\",\"revision\":5,\"previous_receipt\":{\"kind\":\"host_receipt\",\"id\":\"ep-1-receipt-4\",\"sha256\":\"909cff6e1df845706fe91a88cf997127049d78ae6d7942e928d0398ba762e092\"},\"descriptor_sha256\":\"ea7d1859f35b8dfd5851447519c93c9ca282e97a64b0ca760d118708e6050efb\",\"accepted_at\":\"2026-12-01T07:00:00.000Z\",\"usage\":{\"milestone_requests\":5,\"stage_events\":5,\"milestone_bytes\":3994,\"orientation_records\":0,\"orientation_bytes\":766,\"intent_revisions\":1,\"investigation_rounds\":1,\"reflection_bytes\":0,\"report_bytes\":0,\"candidate_bytes\":0,\"elapsed_ms\":0},\"kind\":\"milestone\",\"request_id\":\"request-milestone-5\",\"payload_sha256\":\"3ba3dc0ea26404edb28d57a848d916b11f7020a04a5264664a89fd1bbfaa8147\",\"milestone_sha256\":\"3ba3dc0ea26404edb28d57a848d916b11f7020a04a5264664a89fd1bbfaa8147\",\"stage\":\"Evaluation\",\"intent_revision\":1,\"invalidated_receipts\":[]}",
+              "instance_id": "runtime-1",
+              "delivered": true
+            },
+            {
+              "kind": "milestone",
+              "id": "milestone-5",
+              "utf8": "{\"protocol_version\":1,\"scope\":{\"episode_id\":\"ep-1\",\"task_id\":\"task-1\",\"task_revision\":1,\"work_id\":\"work-1\",\"attempt\":1,\"binding\":{\"instance_id\":\"runtime-1\",\"snapshot_id\":\"snapshot-1\",\"guidance_id\":\"guidance-1\"}},\"milestone_id\":\"milestone-5\",\"stage\":\"Evaluation\",\"disposition\":\"performed\",\"summary\":\"Synthetic Evaluation schema example; not a host acceptance record.\",\"prior_receipt\":{\"kind\":\"host_receipt\",\"id\":\"ep-1-receipt-4\",\"sha256\":\"909cff6e1df845706fe91a88cf997127049d78ae6d7942e928d0398ba762e092\"},\"intent_revision\":1,\"inputs\":[],\"details\":{\"assessments\":[{\"criterion_id\":\"criterion-1\",\"verdict\":\"unknown\",\"evidence\":[],\"explanation\":\"The available empty memory cannot establish capacity.\"}],\"fulfillment\":\"unknown\",\"uncertainty\":[\"Capacity remains unknown.\"]}}",
+              "instance_id": "runtime-1",
+              "delivered": true
+            },
+            {
+              "kind": "host_receipt",
+              "id": "ep-1-receipt-6",
+              "utf8": "{\"protocol_version\":1,\"scope\":{\"episode_id\":\"ep-1\",\"task_id\":\"task-1\",\"task_revision\":1,\"work_id\":\"work-1\",\"attempt\":1,\"binding\":{\"instance_id\":\"runtime-1\",\"snapshot_id\":\"snapshot-1\",\"guidance_id\":\"guidance-1\"}},\"receipt_id\":\"ep-1-receipt-6\",\"revision\":6,\"previous_receipt\":{\"kind\":\"host_receipt\",\"id\":\"ep-1-receipt-5\",\"sha256\":\"e1211bec05a2cf838c76ea7fbbdd18be167b1bf65183d49adc166ef6934da5c1\"},\"descriptor_sha256\":\"ea7d1859f35b8dfd5851447519c93c9ca282e97a64b0ca760d118708e6050efb\",\"accepted_at\":\"2026-12-01T07:00:00.000Z\",\"usage\":{\"milestone_requests\":6,\"stage_events\":6,\"milestone_bytes\":4674,\"orientation_records\":0,\"orientation_bytes\":766,\"intent_revisions\":1,\"investigation_rounds\":1,\"reflection_bytes\":680,\"report_bytes\":0,\"candidate_bytes\":0,\"elapsed_ms\":0},\"kind\":\"milestone\",\"request_id\":\"request-milestone-6\",\"payload_sha256\":\"20614bb7c5ee40fdfe82c6d283841835a151fb57e8788eb35f39ac2ca4c754c2\",\"milestone_sha256\":\"20614bb7c5ee40fdfe82c6d283841835a151fb57e8788eb35f39ac2ca4c754c2\",\"stage\":\"Reflection\",\"intent_revision\":1,\"invalidated_receipts\":[]}",
+              "instance_id": "runtime-1",
+              "delivered": true
+            },
+            {
+              "kind": "milestone",
+              "id": "milestone-6",
+              "utf8": "{\"protocol_version\":1,\"scope\":{\"episode_id\":\"ep-1\",\"task_id\":\"task-1\",\"task_revision\":1,\"work_id\":\"work-1\",\"attempt\":1,\"binding\":{\"instance_id\":\"runtime-1\",\"snapshot_id\":\"snapshot-1\",\"guidance_id\":\"guidance-1\"}},\"milestone_id\":\"milestone-6\",\"stage\":\"Reflection\",\"disposition\":\"performed\",\"summary\":\"Synthetic Reflection schema example; not a host acceptance record.\",\"prior_receipt\":{\"kind\":\"host_receipt\",\"id\":\"ep-1-receipt-5\",\"sha256\":\"e1211bec05a2cf838c76ea7fbbdd18be167b1bf65183d49adc166ef6934da5c1\"},\"intent_revision\":1,\"inputs\":[],\"details\":{\"method\":\"Checked available evidence and kept an explicit gap.\",\"limitations\":[\"No original source.\"],\"lessons\":[],\"follow_ups\":[]}}",
+              "instance_id": "runtime-1",
+              "delivered": true
+            },
+            {
+              "kind": "host_receipt",
+              "id": "ep-1-receipt-7",
+              "utf8": "{\"protocol_version\":1,\"scope\":{\"episode_id\":\"ep-1\",\"task_id\":\"task-1\",\"task_revision\":1,\"work_id\":\"work-1\",\"attempt\":1,\"binding\":{\"instance_id\":\"runtime-1\",\"snapshot_id\":\"snapshot-1\",\"guidance_id\":\"guidance-1\"}},\"receipt_id\":\"ep-1-receipt-7\",\"revision\":7,\"previous_receipt\":{\"kind\":\"host_receipt\",\"id\":\"ep-1-receipt-6\",\"sha256\":\"a91ae79adf824b3047916ff824818d87c7717c127f0ac67737ab34278566c1c0\"},\"descriptor_sha256\":\"ea7d1859f35b8dfd5851447519c93c9ca282e97a64b0ca760d118708e6050efb\",\"accepted_at\":\"2026-12-01T07:00:00.000Z\",\"usage\":{\"milestone_requests\":7,\"stage_events\":7,\"milestone_bytes\":5296,\"orientation_records\":0,\"orientation_bytes\":766,\"intent_revisions\":1,\"investigation_rounds\":1,\"reflection_bytes\":680,\"report_bytes\":0,\"candidate_bytes\":0,\"elapsed_ms\":0},\"kind\":\"milestone\",\"request_id\":\"request-milestone-7\",\"payload_sha256\":\"707e4d0b02f87427516e085ccc31345747a34dd606cc7814420b228fadc57deb\",\"milestone_sha256\":\"707e4d0b02f87427516e085ccc31345747a34dd606cc7814420b228fadc57deb\",\"stage\":\"Consolidation\",\"intent_revision\":1,\"invalidated_receipts\":[]}",
+              "instance_id": "runtime-1",
+              "delivered": true
+            },
+            {
+              "kind": "milestone",
+              "id": "milestone-7",
+              "utf8": "{\"protocol_version\":1,\"scope\":{\"episode_id\":\"ep-1\",\"task_id\":\"task-1\",\"task_revision\":1,\"work_id\":\"work-1\",\"attempt\":1,\"binding\":{\"instance_id\":\"runtime-1\",\"snapshot_id\":\"snapshot-1\",\"guidance_id\":\"guidance-1\"}},\"milestone_id\":\"milestone-7\",\"stage\":\"Consolidation\",\"disposition\":\"performed\",\"summary\":\"Synthetic Consolidation schema example; not a host acceptance record.\",\"prior_receipt\":{\"kind\":\"host_receipt\",\"id\":\"ep-1-receipt-6\",\"sha256\":\"a91ae79adf824b3047916ff824818d87c7717c127f0ac67737ab34278566c1c0\"},\"intent_revision\":1,\"inputs\":[],\"details\":{\"candidate_ids\":[],\"candidate_artifacts\":[],\"learning_sha256\":null}}",
+              "instance_id": "runtime-1",
+              "delivered": true
+            }
+          ],
+          "history": [
+            {
+              "payload_utf8": "{\"protocol_version\":1,\"scope\":{\"episode_id\":\"ep-1\",\"task_id\":\"task-1\",\"task_revision\":1,\"work_id\":\"work-1\",\"attempt\":1,\"binding\":{\"instance_id\":\"runtime-1\",\"snapshot_id\":\"snapshot-1\",\"guidance_id\":\"guidance-1\"}},\"milestone_id\":\"milestone-1\",\"stage\":\"Orientation\",\"disposition\":\"performed\",\"summary\":\"Synthetic Orientation schema example; not a host acceptance record.\",\"prior_receipt\":null,\"intent_revision\":0,\"inputs\":[],\"details\":{\"orientation\":{\"kind\":\"orientation\",\"id\":\"orientation-1\",\"sha256\":\"4c3aed5ce40e87fa96ce2608316ee793a982fb04467034b8639f00a67b43776d\"},\"gaps\":[\"Capacity source missing.\"]}}",
+              "receipt_utf8": "{\"protocol_version\":1,\"scope\":{\"episode_id\":\"ep-1\",\"task_id\":\"task-1\",\"task_revision\":1,\"work_id\":\"work-1\",\"attempt\":1,\"binding\":{\"instance_id\":\"runtime-1\",\"snapshot_id\":\"snapshot-1\",\"guidance_id\":\"guidance-1\"}},\"receipt_id\":\"ep-1-receipt-1\",\"revision\":1,\"previous_receipt\":null,\"descriptor_sha256\":\"ea7d1859f35b8dfd5851447519c93c9ca282e97a64b0ca760d118708e6050efb\",\"accepted_at\":\"2026-12-01T07:00:00.000Z\",\"usage\":{\"milestone_requests\":1,\"stage_events\":1,\"milestone_bytes\":604,\"orientation_records\":0,\"orientation_bytes\":766,\"intent_revisions\":0,\"investigation_rounds\":0,\"reflection_bytes\":0,\"report_bytes\":0,\"candidate_bytes\":0,\"elapsed_ms\":0},\"kind\":\"milestone\",\"request_id\":\"request-milestone-1\",\"payload_sha256\":\"f3ef7c998c3205bc5b08e237bc580113008d93a594b7870f14c68d9bdda7d91e\",\"milestone_sha256\":\"f3ef7c998c3205bc5b08e237bc580113008d93a594b7870f14c68d9bdda7d91e\",\"stage\":\"Orientation\",\"intent_revision\":0,\"invalidated_receipts\":[]}"
+            },
+            {
+              "payload_utf8": "{\"protocol_version\":1,\"scope\":{\"episode_id\":\"ep-1\",\"task_id\":\"task-1\",\"task_revision\":1,\"work_id\":\"work-1\",\"attempt\":1,\"binding\":{\"instance_id\":\"runtime-1\",\"snapshot_id\":\"snapshot-1\",\"guidance_id\":\"guidance-1\"}},\"milestone_id\":\"milestone-2\",\"stage\":\"IntentFormation\",\"disposition\":\"performed\",\"summary\":\"Synthetic IntentFormation schema example; not a host acceptance record.\",\"prior_receipt\":{\"kind\":\"host_receipt\",\"id\":\"ep-1-receipt-1\",\"sha256\":\"e0e7273245d4056056fbd72762c44739e18fba9f1bc39f5631058029622b7038\"},\"intent_revision\":1,\"inputs\":[],\"details\":{\"intent\":{\"protocol_version\":1,\"scope\":{\"episode_id\":\"ep-1\",\"task_id\":\"task-1\",\"task_revision\":1,\"work_id\":\"work-1\",\"attempt\":1,\"binding\":{\"instance_id\":\"runtime-1\",\"snapshot_id\":\"snapshot-1\",\"guidance_id\":\"guidance-1\"}},\"intent_id\":\"intent-1\",\"intent_revision\":1,\"supersedes\":null,\"change_reason\":null,\"original_message_ids\":[\"user-1\"],\"objective\":\"Report available evidence of room capacity.\",\"expected_fulfillment\":\"A capacity answer or explicit evidence gap.\",\"criteria\":[{\"id\":\"criterion-1\",\"description\":\"State only supported capacity or an explicit gap.\",\"verification\":\"Compare result to delivered source evidence and coverage.\"}],\"uncertainty\":[]}}}",
+              "receipt_utf8": "{\"protocol_version\":1,\"scope\":{\"episode_id\":\"ep-1\",\"task_id\":\"task-1\",\"task_revision\":1,\"work_id\":\"work-1\",\"attempt\":1,\"binding\":{\"instance_id\":\"runtime-1\",\"snapshot_id\":\"snapshot-1\",\"guidance_id\":\"guidance-1\"}},\"receipt_id\":\"ep-1-receipt-2\",\"revision\":2,\"previous_receipt\":{\"kind\":\"host_receipt\",\"id\":\"ep-1-receipt-1\",\"sha256\":\"e0e7273245d4056056fbd72762c44739e18fba9f1bc39f5631058029622b7038\"},\"descriptor_sha256\":\"ea7d1859f35b8dfd5851447519c93c9ca282e97a64b0ca760d118708e6050efb\",\"accepted_at\":\"2026-12-01T07:00:00.000Z\",\"usage\":{\"milestone_requests\":2,\"stage_events\":2,\"milestone_bytes\":1820,\"orientation_records\":0,\"orientation_bytes\":766,\"intent_revisions\":1,\"investigation_rounds\":0,\"reflection_bytes\":0,\"report_bytes\":0,\"candidate_bytes\":0,\"elapsed_ms\":0},\"kind\":\"milestone\",\"request_id\":\"request-milestone-2\",\"payload_sha256\":\"a041ff5b5e436d2d9329db5a860f00fd9b53eeef46c4f3d52d777e67ac5a153d\",\"milestone_sha256\":\"a041ff5b5e436d2d9329db5a860f00fd9b53eeef46c4f3d52d777e67ac5a153d\",\"stage\":\"IntentFormation\",\"intent_revision\":1,\"invalidated_receipts\":[]}"
+            },
+            {
+              "payload_utf8": "{\"protocol_version\":1,\"scope\":{\"episode_id\":\"ep-1\",\"task_id\":\"task-1\",\"task_revision\":1,\"work_id\":\"work-1\",\"attempt\":1,\"binding\":{\"instance_id\":\"runtime-1\",\"snapshot_id\":\"snapshot-1\",\"guidance_id\":\"guidance-1\"}},\"milestone_id\":\"milestone-3\",\"stage\":\"Investigation\",\"disposition\":\"performed\",\"summary\":\"Synthetic Investigation schema example; not a host acceptance record.\",\"prior_receipt\":{\"kind\":\"host_receipt\",\"id\":\"ep-1-receipt-2\",\"sha256\":\"91a0f5131c56b88c1509ee53a2b2c3fad43f9c8a4696e677b55501eb17531a5a\"},\"intent_revision\":1,\"inputs\":[],\"details\":{\"round\":1,\"findings\":[\"No claim-backed capacity source is available.\"],\"evidence\":[],\"contradictions\":[],\"uncertainty\":[\"Absence of evidence is not evidence of no capacity.\"],\"coverage\":\"Available empty memory only.\"}}",
+              "receipt_utf8": "{\"protocol_version\":1,\"scope\":{\"episode_id\":\"ep-1\",\"task_id\":\"task-1\",\"task_revision\":1,\"work_id\":\"work-1\",\"attempt\":1,\"binding\":{\"instance_id\":\"runtime-1\",\"snapshot_id\":\"snapshot-1\",\"guidance_id\":\"guidance-1\"}},\"receipt_id\":\"ep-1-receipt-3\",\"revision\":3,\"previous_receipt\":{\"kind\":\"host_receipt\",\"id\":\"ep-1-receipt-2\",\"sha256\":\"91a0f5131c56b88c1509ee53a2b2c3fad43f9c8a4696e677b55501eb17531a5a\"},\"descriptor_sha256\":\"ea7d1859f35b8dfd5851447519c93c9ca282e97a64b0ca760d118708e6050efb\",\"accepted_at\":\"2026-12-01T07:00:00.000Z\",\"usage\":{\"milestone_requests\":3,\"stage_events\":3,\"milestone_bytes\":2592,\"orientation_records\":0,\"orientation_bytes\":766,\"intent_revisions\":1,\"investigation_rounds\":1,\"reflection_bytes\":0,\"report_bytes\":0,\"candidate_bytes\":0,\"elapsed_ms\":0},\"kind\":\"milestone\",\"request_id\":\"request-milestone-3\",\"payload_sha256\":\"524a7555c57e574d0b69efb5939161502dd59e4eecafa6511e09116d476d4e8c\",\"milestone_sha256\":\"524a7555c57e574d0b69efb5939161502dd59e4eecafa6511e09116d476d4e8c\",\"stage\":\"Investigation\",\"intent_revision\":1,\"invalidated_receipts\":[]}"
+            },
+            {
+              "payload_utf8": "{\"protocol_version\":1,\"scope\":{\"episode_id\":\"ep-1\",\"task_id\":\"task-1\",\"task_revision\":1,\"work_id\":\"work-1\",\"attempt\":1,\"binding\":{\"instance_id\":\"runtime-1\",\"snapshot_id\":\"snapshot-1\",\"guidance_id\":\"guidance-1\"}},\"milestone_id\":\"milestone-4\",\"stage\":\"Execution\",\"disposition\":\"performed\",\"summary\":\"Synthetic Execution schema example; not a host acceptance record.\",\"prior_receipt\":{\"kind\":\"host_receipt\",\"id\":\"ep-1-receipt-3\",\"sha256\":\"49f57b7a0c9b27cb159fa8e72c9dc47e1f0b6f24a599869dd6cc04b24a55eb93\"},\"intent_revision\":1,\"inputs\":[],\"details\":{\"result_findings\":[],\"impediments\":[\"Missing capacity evidence.\"],\"action_receipts\":[]}}",
+              "receipt_utf8": "{\"protocol_version\":1,\"scope\":{\"episode_id\":\"ep-1\",\"task_id\":\"task-1\",\"task_revision\":1,\"work_id\":\"work-1\",\"attempt\":1,\"binding\":{\"instance_id\":\"runtime-1\",\"snapshot_id\":\"snapshot-1\",\"guidance_id\":\"guidance-1\"}},\"receipt_id\":\"ep-1-receipt-4\",\"revision\":4,\"previous_receipt\":{\"kind\":\"host_receipt\",\"id\":\"ep-1-receipt-3\",\"sha256\":\"49f57b7a0c9b27cb159fa8e72c9dc47e1f0b6f24a599869dd6cc04b24a55eb93\"},\"descriptor_sha256\":\"ea7d1859f35b8dfd5851447519c93c9ca282e97a64b0ca760d118708e6050efb\",\"accepted_at\":\"2026-12-01T07:00:00.000Z\",\"usage\":{\"milestone_requests\":4,\"stage_events\":4,\"milestone_bytes\":3226,\"orientation_records\":0,\"orientation_bytes\":766,\"intent_revisions\":1,\"investigation_rounds\":1,\"reflection_bytes\":0,\"report_bytes\":0,\"candidate_bytes\":0,\"elapsed_ms\":0},\"kind\":\"milestone\",\"request_id\":\"request-milestone-4\",\"payload_sha256\":\"58e17762848ecf33e331622189a4b3b23891870684c155cb68e0be4cf478c914\",\"milestone_sha256\":\"58e17762848ecf33e331622189a4b3b23891870684c155cb68e0be4cf478c914\",\"stage\":\"Execution\",\"intent_revision\":1,\"invalidated_receipts\":[]}"
+            },
+            {
+              "payload_utf8": "{\"protocol_version\":1,\"scope\":{\"episode_id\":\"ep-1\",\"task_id\":\"task-1\",\"task_revision\":1,\"work_id\":\"work-1\",\"attempt\":1,\"binding\":{\"instance_id\":\"runtime-1\",\"snapshot_id\":\"snapshot-1\",\"guidance_id\":\"guidance-1\"}},\"milestone_id\":\"milestone-5\",\"stage\":\"Evaluation\",\"disposition\":\"performed\",\"summary\":\"Synthetic Evaluation schema example; not a host acceptance record.\",\"prior_receipt\":{\"kind\":\"host_receipt\",\"id\":\"ep-1-receipt-4\",\"sha256\":\"909cff6e1df845706fe91a88cf997127049d78ae6d7942e928d0398ba762e092\"},\"intent_revision\":1,\"inputs\":[],\"details\":{\"assessments\":[{\"criterion_id\":\"criterion-1\",\"verdict\":\"unknown\",\"evidence\":[],\"explanation\":\"The available empty memory cannot establish capacity.\"}],\"fulfillment\":\"unknown\",\"uncertainty\":[\"Capacity remains unknown.\"]}}",
+              "receipt_utf8": "{\"protocol_version\":1,\"scope\":{\"episode_id\":\"ep-1\",\"task_id\":\"task-1\",\"task_revision\":1,\"work_id\":\"work-1\",\"attempt\":1,\"binding\":{\"instance_id\":\"runtime-1\",\"snapshot_id\":\"snapshot-1\",\"guidance_id\":\"guidance-1\"}},\"receipt_id\":\"ep-1-receipt-5\",\"revision\":5,\"previous_receipt\":{\"kind\":\"host_receipt\",\"id\":\"ep-1-receipt-4\",\"sha256\":\"909cff6e1df845706fe91a88cf997127049d78ae6d7942e928d0398ba762e092\"},\"descriptor_sha256\":\"ea7d1859f35b8dfd5851447519c93c9ca282e97a64b0ca760d118708e6050efb\",\"accepted_at\":\"2026-12-01T07:00:00.000Z\",\"usage\":{\"milestone_requests\":5,\"stage_events\":5,\"milestone_bytes\":3994,\"orientation_records\":0,\"orientation_bytes\":766,\"intent_revisions\":1,\"investigation_rounds\":1,\"reflection_bytes\":0,\"report_bytes\":0,\"candidate_bytes\":0,\"elapsed_ms\":0},\"kind\":\"milestone\",\"request_id\":\"request-milestone-5\",\"payload_sha256\":\"3ba3dc0ea26404edb28d57a848d916b11f7020a04a5264664a89fd1bbfaa8147\",\"milestone_sha256\":\"3ba3dc0ea26404edb28d57a848d916b11f7020a04a5264664a89fd1bbfaa8147\",\"stage\":\"Evaluation\",\"intent_revision\":1,\"invalidated_receipts\":[]}"
+            },
+            {
+              "payload_utf8": "{\"protocol_version\":1,\"scope\":{\"episode_id\":\"ep-1\",\"task_id\":\"task-1\",\"task_revision\":1,\"work_id\":\"work-1\",\"attempt\":1,\"binding\":{\"instance_id\":\"runtime-1\",\"snapshot_id\":\"snapshot-1\",\"guidance_id\":\"guidance-1\"}},\"milestone_id\":\"milestone-6\",\"stage\":\"Reflection\",\"disposition\":\"performed\",\"summary\":\"Synthetic Reflection schema example; not a host acceptance record.\",\"prior_receipt\":{\"kind\":\"host_receipt\",\"id\":\"ep-1-receipt-5\",\"sha256\":\"e1211bec05a2cf838c76ea7fbbdd18be167b1bf65183d49adc166ef6934da5c1\"},\"intent_revision\":1,\"inputs\":[],\"details\":{\"method\":\"Checked available evidence and kept an explicit gap.\",\"limitations\":[\"No original source.\"],\"lessons\":[],\"follow_ups\":[]}}",
+              "receipt_utf8": "{\"protocol_version\":1,\"scope\":{\"episode_id\":\"ep-1\",\"task_id\":\"task-1\",\"task_revision\":1,\"work_id\":\"work-1\",\"attempt\":1,\"binding\":{\"instance_id\":\"runtime-1\",\"snapshot_id\":\"snapshot-1\",\"guidance_id\":\"guidance-1\"}},\"receipt_id\":\"ep-1-receipt-6\",\"revision\":6,\"previous_receipt\":{\"kind\":\"host_receipt\",\"id\":\"ep-1-receipt-5\",\"sha256\":\"e1211bec05a2cf838c76ea7fbbdd18be167b1bf65183d49adc166ef6934da5c1\"},\"descriptor_sha256\":\"ea7d1859f35b8dfd5851447519c93c9ca282e97a64b0ca760d118708e6050efb\",\"accepted_at\":\"2026-12-01T07:00:00.000Z\",\"usage\":{\"milestone_requests\":6,\"stage_events\":6,\"milestone_bytes\":4674,\"orientation_records\":0,\"orientation_bytes\":766,\"intent_revisions\":1,\"investigation_rounds\":1,\"reflection_bytes\":680,\"report_bytes\":0,\"candidate_bytes\":0,\"elapsed_ms\":0},\"kind\":\"milestone\",\"request_id\":\"request-milestone-6\",\"payload_sha256\":\"20614bb7c5ee40fdfe82c6d283841835a151fb57e8788eb35f39ac2ca4c754c2\",\"milestone_sha256\":\"20614bb7c5ee40fdfe82c6d283841835a151fb57e8788eb35f39ac2ca4c754c2\",\"stage\":\"Reflection\",\"intent_revision\":1,\"invalidated_receipts\":[]}"
+            },
+            {
+              "payload_utf8": "{\"protocol_version\":1,\"scope\":{\"episode_id\":\"ep-1\",\"task_id\":\"task-1\",\"task_revision\":1,\"work_id\":\"work-1\",\"attempt\":1,\"binding\":{\"instance_id\":\"runtime-1\",\"snapshot_id\":\"snapshot-1\",\"guidance_id\":\"guidance-1\"}},\"milestone_id\":\"milestone-7\",\"stage\":\"Consolidation\",\"disposition\":\"performed\",\"summary\":\"Synthetic Consolidation schema example; not a host acceptance record.\",\"prior_receipt\":{\"kind\":\"host_receipt\",\"id\":\"ep-1-receipt-6\",\"sha256\":\"a91ae79adf824b3047916ff824818d87c7717c127f0ac67737ab34278566c1c0\"},\"intent_revision\":1,\"inputs\":[],\"details\":{\"candidate_ids\":[],\"candidate_artifacts\":[],\"learning_sha256\":null}}",
+              "receipt_utf8": "{\"protocol_version\":1,\"scope\":{\"episode_id\":\"ep-1\",\"task_id\":\"task-1\",\"task_revision\":1,\"work_id\":\"work-1\",\"attempt\":1,\"binding\":{\"instance_id\":\"runtime-1\",\"snapshot_id\":\"snapshot-1\",\"guidance_id\":\"guidance-1\"}},\"receipt_id\":\"ep-1-receipt-7\",\"revision\":7,\"previous_receipt\":{\"kind\":\"host_receipt\",\"id\":\"ep-1-receipt-6\",\"sha256\":\"a91ae79adf824b3047916ff824818d87c7717c127f0ac67737ab34278566c1c0\"},\"descriptor_sha256\":\"ea7d1859f35b8dfd5851447519c93c9ca282e97a64b0ca760d118708e6050efb\",\"accepted_at\":\"2026-12-01T07:00:00.000Z\",\"usage\":{\"milestone_requests\":7,\"stage_events\":7,\"milestone_bytes\":5296,\"orientation_records\":0,\"orientation_bytes\":766,\"intent_revisions\":1,\"investigation_rounds\":1,\"reflection_bytes\":680,\"report_bytes\":0,\"candidate_bytes\":0,\"elapsed_ms\":0},\"kind\":\"milestone\",\"request_id\":\"request-milestone-7\",\"payload_sha256\":\"707e4d0b02f87427516e085ccc31345747a34dd606cc7814420b228fadc57deb\",\"milestone_sha256\":\"707e4d0b02f87427516e085ccc31345747a34dd606cc7814420b228fadc57deb\",\"stage\":\"Consolidation\",\"intent_revision\":1,\"invalidated_receipts\":[]}"
+            }
+          ],
+          "openRound": null,
+          "result": {
+            "protocol_version": 1,
+            "task_id": "task-1",
+            "binding": {
+              "instance_id": "runtime-1",
+              "snapshot_id": "snapshot-1",
+              "guidance_id": "guidance-1"
+            },
+            "outcome": "insufficient",
+            "answer": "No capacity evidence is available.",
+            "findings": [],
+            "questions": [],
+            "uncertainty": [
+              "Empty delivery does not establish capacity."
+            ],
+            "stop_reason": "missing_evidence",
+            "coverage": {
+              "truncated": false,
+              "pending_count": 0,
+              "valid_at": null
+            },
+            "usage": {
+              "rounds": 1,
+              "context_requests": 0,
+              "source_bytes": 0,
+              "elapsed_ms": 0
+            },
+            "model": {
+              "requested": null,
+              "observed": null,
+              "configuration": "synthetic deterministic fixture; no inference",
+              "cost": null
+            }
+          },
+          "outputs": [
+            {
+              "slot_id": "slot-result",
+              "path": "result.json",
+              "revision": 1,
+              "sha256": "1b3d7bf0c36bf15c0f066fed28167e3c52b9b0250717ae7bf3a9f9688a2ad39d",
+              "byte_length": 586
+            }
+          ],
+          "trusted": {
+            "binding": {
+              "instance_id": "runtime-1",
+              "snapshot_id": "snapshot-1",
+              "guidance_id": "guidance-1"
+            },
+            "claims": [],
+            "sources": [],
+            "coverage": {
+              "truncated": false,
+              "pending_count": 0,
+              "valid_at": null
+            },
+            "usage": {
+              "rounds": 1,
+              "context_requests": 0,
+              "source_bytes": 0,
+              "elapsed_ms": 0
+            }
+          },
+          "cep_state": "completed",
+          "stop_reason": "missing_evidence",
+          "operationalFollowUps": []
+        }
+      },
+      "error": "reference_invalid"
+    },
+    {
+      "id": "cep-retained-inventory",
+      "operation": "cep-retention",
+      "input": {
+        "format_version": 1,
+        "instance_id": "runtime-1",
+        "records": [
+          {
+            "reference": {
+              "kind": "episode",
+              "id": "ep-synthetic",
+              "sha256": "bb63ea5d3c3d5b29cd5755e6879db3eb276bcc3fcb8a34492be13688da946c46"
+            },
+            "payload_utf8": "{\"episode\":\"synthetic-prior\"}"
+          }
+        ],
+        "required_references": [
+          {
+            "kind": "episode",
+            "id": "ep-synthetic",
+            "sha256": "bb63ea5d3c3d5b29cd5755e6879db3eb276bcc3fcb8a34492be13688da946c46"
+          }
+        ]
+      },
+      "expected": {
+        "valid": true
+      }
+    },
+    {
+      "id": "cep-missing-inventory-record",
+      "operation": "cep-retention",
+      "input": {
+        "format_version": 1,
+        "instance_id": "runtime-1",
+        "records": [],
+        "required_references": [
+          {
+            "kind": "episode",
+            "id": "ep-synthetic",
+            "sha256": "bb63ea5d3c3d5b29cd5755e6879db3eb276bcc3fcb8a34492be13688da946c46"
+          }
+        ]
+      },
+      "error": "reference_invalid"
+    },
+    {
+      "id": "cep-exact-submission-digest",
+      "operation": "cep-submission-digest",
+      "input": {
+        "scope": {
+          "episode_id": "ep-1",
+          "task_id": "task-1",
+          "task_revision": 1,
+          "work_id": "work-1",
+          "attempt": 1,
+          "binding": {
+            "instance_id": "runtime-1",
+            "snapshot_id": "snapshot-1",
+            "guidance_id": "guidance-1"
+          }
+        },
+        "descriptor_sha256": "194b520dc30384b3fc233e123778835e2adc362d91c6e33015ed3db2379d7ea1",
+        "orientation_sha256": "c59cf32b132c815c214c02a125da297903e6ff8d108526259b7d338c593500c6",
+        "last_receipt_sha256": "b9e8be61a195415d90f6453066a979ea13b30499b622f707ee5dbbe1ed58294a",
+        "audit_sha256": "334db0e189a66fdeefa9f09a1c5c716c6206f2a171c26254d50d9275353cd57f",
+        "outputs": [
+          {
+            "slot_id": "slot-result",
+            "path": "result.json",
+            "revision": 1,
+            "sha256": "c9a4b2b3ad44952c6e9bf3087f8f97cc6ad2b285ff2bdb97e304652a7468171d",
+            "byte_length": 36
+          },
+          {
+            "slot_id": "slot-execution",
+            "path": "execution.json",
+            "revision": 1,
+            "sha256": "08c9937e9ae3a62eb1db0b9c3c113fc6c330dba3752db3f5d7ee9180a4048ce8",
+            "byte_length": 29
+          }
+        ]
+      },
+      "expected": {
+        "sha256": "aa903edff74b0eda2e229e2923327a5a41016a527a2cd76ab355ff27c5c5a9f6"
+      }
     }
   ]
 }

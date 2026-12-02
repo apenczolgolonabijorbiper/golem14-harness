@@ -1,0 +1,31 @@
+{
+  "profile_version": "1.0.0",
+  "profile_id": "cep-foundations",
+  "active_by_default": false,
+  "selection_requires": "explicit host selection with exact descriptor profile/guidance bytes",
+  "vocabulary": "cognition/cep/vocabulary.json",
+  "guidance": "cognition/cep/PROFILE.md",
+  "mandatory_validator": "server/cognitive-execution.mjs",
+  "types": [
+    "Actant",
+    "CognitiveSystem",
+    "Cogitation",
+    "Enunciation",
+    "Phenomenon",
+    "Intent",
+    "Fulfillment",
+    "Impediment",
+    "Reflection",
+    "Lesson",
+    "Strategy",
+    "Capability",
+    "Limitation",
+    "SelfModel",
+    "KnowledgeGap",
+    "OpenQuestion",
+    "ImprovementHypothesis",
+    "Experiment"
+  ],
+  "authority": "current authenticated host policy and governing instructions",
+  "semantic_publication": "independently authorized reviewed v1 hypothesis only"
+}

@@ -24,6 +24,7 @@ FILES = (
     'docs/MEMORY_PROVIDERS.md', 'docs/MEMORY_PROVIDER_ACCEPTANCE.md',
     'docs/validation/memory-providers-linux-2026-11-24.log',
     'server/cognitive-task.mjs', 'server/cognitive-reference.mjs', 'server/cognitive-task.test.mjs',
+    'server/cognitive-execution.mjs', 'server/cep-json.mjs',
     'processor/cognitive-tool.mjs', 'integration/COGNITIVE_TASK.sudo.md',
     'server/cognitive-evaluation.test.mjs',
     'docs/COGNITIVE_TASKS.md', 'docs/COGNITIVE_CONFORMANCE.md',
@@ -148,7 +149,7 @@ def build(output):
         subprocess.run(['node', '--test', 'tools/portability/scenarios.test.mjs'], cwd=stage, check=True,
                        env={**os.environ, 'GOLEM_PYTHON': os.environ.get('GOLEM_PYTHON', sys.executable)})
         subprocess.run(['node', '--test', 'processor/indexer.test.mjs', 'server/memory-core.test.mjs', 'server/cognitive-task.test.mjs',
-                        'server/cognitive-evaluation.test.mjs', 'cognition/cep/contract.test.mjs', 'server/application-source.test.mjs', 'server/processed-transfer.test.mjs',
+                        'server/cognitive-evaluation.test.mjs', 'cognition/cep/contract.test.mjs', 'cognition/cep/runtime.test.mjs', 'server/application-source.test.mjs', 'server/processed-transfer.test.mjs',
                         'server/profile-inspection.test.mjs',
                         'server/software-development-template.test.mjs',
                         'server/purpose-guidance.test.mjs',

@@ -1,7 +1,9 @@
 # Cognitive Execution Protocol 1.0.0 (CEP-01)
 
-**Frozen specification; not an implemented or advertised capability.** This is
-issue [#102](https://github.com/apenczolgolonabijorbiper/golem14-harness/issues/102),
+**Frozen protocol; optional validators implemented, production bindings inactive.**
+The architecture is issue [#102](https://github.com/apenczolgolonabijorbiper/golem14-harness/issues/102);
+the validators and independent test host are
+[#103](https://github.com/apenczolgolonabijorbiper/golem14-harness/issues/103),
 under [#101](https://github.com/apenczolgolonabijorbiper/golem14-harness/issues/101).
 `cognitive-execution-v1`, `cep-status`, `cep-milestone` and `execution.json` become
 usable only after separately negotiated host, Harness validator and executor
@@ -11,8 +13,10 @@ remain unchanged. A package version or this document alone grants no capability.
 The decision and current-code review are in
 [ADR 0001](adr/0001-cognitive-execution.md); [contract inventory](../cognition/cep/contract.json)
 pins the schemas, constitution, procedure, transitions and fixture design.
-MUST/SHALL are requirements on future conforming implementations, not claims that
-the current runtime enforces them. Implementations freeze exact contract inputs;
+MUST/SHALL remain requirements on complete conforming bindings; the public
+deterministic validators implement the subset documented in
+[validation coverage](../cognition/cep/VALIDATION.md). They do not authenticate a
+caller, persist a production assignment or dispatch inference. Implementations freeze exact contract inputs;
 changed accepted semantics require another contract version and explicit agreement.
 
 ## Ownership, authority and identity

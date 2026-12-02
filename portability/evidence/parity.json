@@ -7,7 +7,7 @@
       "rationale": "Replace Python runtime entrypoints with Node; initialization has direct source validation and index uses crash-recoverable per-process bakery exclusion. Updated specification and stateful fixture bind new Node entrypoints/locking; retained exact evidence goldens plus real-process fault/concurrency suite verify persisted formats.",
       "reference_digest": "5d78f85fd6f63baa31dd4b04e8546158e8d720e3078daba5473c7f252595ee84",
       "spec_digest": "a8e5558476894f38a4c4c130ba5b8835eb9a1c27776929ad7eb41a9a7e037b92",
-      "fixture_digest": "5728552e70c4451aab2854aeae56c7d48c54e53651c5d5f39625c748cad6a839",
+      "fixture_digest": "34c539620c70109a3adad73b15bdf740c59262cfa99fd3ad216586d4099b145b",
       "previous_reference_digest": "3062e5bb6c564f2fa55f8bde4ed8d2f06320d04f4e1e2cf829210025d532c724"
     },
     {
@@ -16,7 +16,7 @@
       "rationale": "Replace Python runtime entrypoints with Node; initialization has direct source validation and index uses crash-recoverable per-process bakery exclusion. Updated specification and stateful fixture bind new Node entrypoints/locking; retained exact evidence goldens plus real-process fault/concurrency suite verify persisted formats.",
       "reference_digest": "795f90ff2b5fddc8afaf9a5098ab547dad4587610a8e0f618625df73fe16a623",
       "spec_digest": "a8e5558476894f38a4c4c130ba5b8835eb9a1c27776929ad7eb41a9a7e037b92",
-      "fixture_digest": "5728552e70c4451aab2854aeae56c7d48c54e53651c5d5f39625c748cad6a839",
+      "fixture_digest": "34c539620c70109a3adad73b15bdf740c59262cfa99fd3ad216586d4099b145b",
       "previous_reference_digest": "a74c86ce09b4ecb14bad857cbbb891d7538e86358c40b26ca063116d26f3b590"
     },
     {
@@ -25,7 +25,7 @@
       "rationale": "Initial language-neutral contract for unchanged reference core; retained goldens and stateful conformance cover the pinned operations. Human PR review required; no complete alternate-language implementation is certified.",
       "reference_digest": "ba62e9e4ea44e519689759fa7aa34d57144c7f2e049859a69f1605a4360007c0",
       "spec_digest": "a8e5558476894f38a4c4c130ba5b8835eb9a1c27776929ad7eb41a9a7e037b92",
-      "fixture_digest": "5728552e70c4451aab2854aeae56c7d48c54e53651c5d5f39625c748cad6a839"
+      "fixture_digest": "34c539620c70109a3adad73b15bdf740c59262cfa99fd3ad216586d4099b145b"
     },
     {
       "operation": "schema",
@@ -33,7 +33,7 @@
       "rationale": "Initial language-neutral contract for unchanged reference core; retained goldens and stateful conformance cover the pinned operations. Human PR review required; no complete alternate-language implementation is certified.",
       "reference_digest": "5921d669c531fdd6fb151f2d5b30cbe1c34a477d0f400d8de91ba7025a44653c",
       "spec_digest": "4e6944d4bd8c9b210bddf281caf2f9e54621e7179bf39289bca12d5e2e2efdbd",
-      "fixture_digest": "5728552e70c4451aab2854aeae56c7d48c54e53651c5d5f39625c748cad6a839"
+      "fixture_digest": "34c539620c70109a3adad73b15bdf740c59262cfa99fd3ad216586d4099b145b"
     },
     {
       "operation": "validate",
@@ -41,7 +41,7 @@
       "rationale": "Initial language-neutral contract for unchanged reference core; retained goldens and stateful conformance cover the pinned operations. Human PR review required; no complete alternate-language implementation is certified.",
       "reference_digest": "5921d669c531fdd6fb151f2d5b30cbe1c34a477d0f400d8de91ba7025a44653c",
       "spec_digest": "4e6944d4bd8c9b210bddf281caf2f9e54621e7179bf39289bca12d5e2e2efdbd",
-      "fixture_digest": "5728552e70c4451aab2854aeae56c7d48c54e53651c5d5f39625c748cad6a839"
+      "fixture_digest": "34c539620c70109a3adad73b15bdf740c59262cfa99fd3ad216586d4099b145b"
     },
     {
       "operation": "context",
@@ -49,7 +49,7 @@
       "rationale": "Initial language-neutral contract for unchanged reference core; retained goldens and stateful conformance cover the pinned operations. Human PR review required; no complete alternate-language implementation is certified.",
       "reference_digest": "5921d669c531fdd6fb151f2d5b30cbe1c34a477d0f400d8de91ba7025a44653c",
       "spec_digest": "4e6944d4bd8c9b210bddf281caf2f9e54621e7179bf39289bca12d5e2e2efdbd",
-      "fixture_digest": "5728552e70c4451aab2854aeae56c7d48c54e53651c5d5f39625c748cad6a839"
+      "fixture_digest": "34c539620c70109a3adad73b15bdf740c59262cfa99fd3ad216586d4099b145b"
     },
     {
       "operation": "stats",
@@ -57,7 +57,7 @@
       "rationale": "Initial language-neutral contract for unchanged reference core; retained goldens and stateful conformance cover the pinned operations. Human PR review required; no complete alternate-language implementation is certified.",
       "reference_digest": "5921d669c531fdd6fb151f2d5b30cbe1c34a477d0f400d8de91ba7025a44653c",
       "spec_digest": "4e6944d4bd8c9b210bddf281caf2f9e54621e7179bf39289bca12d5e2e2efdbd",
-      "fixture_digest": "5728552e70c4451aab2854aeae56c7d48c54e53651c5d5f39625c748cad6a839"
+      "fixture_digest": "34c539620c70109a3adad73b15bdf740c59262cfa99fd3ad216586d4099b145b"
     },
     {
       "operation": "warnings",
@@ -65,7 +65,7 @@
       "rationale": "Initial language-neutral contract for unchanged reference core; retained goldens and stateful conformance cover the pinned operations. Human PR review required; no complete alternate-language implementation is certified.",
       "reference_digest": "5921d669c531fdd6fb151f2d5b30cbe1c34a477d0f400d8de91ba7025a44653c",
       "spec_digest": "4e6944d4bd8c9b210bddf281caf2f9e54621e7179bf39289bca12d5e2e2efdbd",
-      "fixture_digest": "5728552e70c4451aab2854aeae56c7d48c54e53651c5d5f39625c748cad6a839"
+      "fixture_digest": "34c539620c70109a3adad73b15bdf740c59262cfa99fd3ad216586d4099b145b"
     },
     {
       "operation": "dependencies",
@@ -73,7 +73,7 @@
       "rationale": "Initial language-neutral contract for unchanged reference core; retained goldens and stateful conformance cover the pinned operations. Human PR review required; no complete alternate-language implementation is certified.",
       "reference_digest": "5921d669c531fdd6fb151f2d5b30cbe1c34a477d0f400d8de91ba7025a44653c",
       "spec_digest": "4e6944d4bd8c9b210bddf281caf2f9e54621e7179bf39289bca12d5e2e2efdbd",
-      "fixture_digest": "5728552e70c4451aab2854aeae56c7d48c54e53651c5d5f39625c748cad6a839"
+      "fixture_digest": "34c539620c70109a3adad73b15bdf740c59262cfa99fd3ad216586d4099b145b"
     },
     {
       "operation": "capabilities",
@@ -81,7 +81,7 @@
       "rationale": "Initial language-neutral contract for unchanged reference core; retained goldens and stateful conformance cover the pinned operations. Human PR review required; no complete alternate-language implementation is certified.",
       "reference_digest": "5921d669c531fdd6fb151f2d5b30cbe1c34a477d0f400d8de91ba7025a44653c",
       "spec_digest": "4e6944d4bd8c9b210bddf281caf2f9e54621e7179bf39289bca12d5e2e2efdbd",
-      "fixture_digest": "5728552e70c4451aab2854aeae56c7d48c54e53651c5d5f39625c748cad6a839"
+      "fixture_digest": "34c539620c70109a3adad73b15bdf740c59262cfa99fd3ad216586d4099b145b"
     },
     {
       "operation": "hypotheses",
@@ -89,7 +89,7 @@
       "rationale": "Initial language-neutral contract for unchanged reference core; retained goldens and stateful conformance cover the pinned operations. Human PR review required; no complete alternate-language implementation is certified.",
       "reference_digest": "34686c0de0874cf7f7fa93dc39ef979049d4c2ca6c554c13f080eda976e4bed7",
       "spec_digest": "4e6944d4bd8c9b210bddf281caf2f9e54621e7179bf39289bca12d5e2e2efdbd",
-      "fixture_digest": "5728552e70c4451aab2854aeae56c7d48c54e53651c5d5f39625c748cad6a839"
+      "fixture_digest": "34c539620c70109a3adad73b15bdf740c59262cfa99fd3ad216586d4099b145b"
     },
     {
       "operation": "vocabulary",
@@ -97,7 +97,7 @@
       "rationale": "Initial language-neutral contract for unchanged reference core; retained goldens and stateful conformance cover the pinned operations. Human PR review required; no complete alternate-language implementation is certified.",
       "reference_digest": "d5449334f954d4610a588ba5e73497d29878b504e3d684eec9b7300d97ee1f3a",
       "spec_digest": "88281b101511b8167026348266110ca57ac934ad5c2c908e3ecac3cb34889212",
-      "fixture_digest": "5728552e70c4451aab2854aeae56c7d48c54e53651c5d5f39625c748cad6a839"
+      "fixture_digest": "34c539620c70109a3adad73b15bdf740c59262cfa99fd3ad216586d4099b145b"
     },
     {
       "operation": "guidance",
@@ -105,7 +105,7 @@
       "rationale": "Initial language-neutral contract for unchanged reference core; retained goldens and stateful conformance cover the pinned operations. Human PR review required; no complete alternate-language implementation is certified.",
       "reference_digest": "19b38536461f2665bf09aa6a5cf2e29754165875edd401dadc12765c53dd252e",
       "spec_digest": "88281b101511b8167026348266110ca57ac934ad5c2c908e3ecac3cb34889212",
-      "fixture_digest": "5728552e70c4451aab2854aeae56c7d48c54e53651c5d5f39625c748cad6a839"
+      "fixture_digest": "34c539620c70109a3adad73b15bdf740c59262cfa99fd3ad216586d4099b145b"
     },
     {
       "operation": "path",
@@ -113,7 +113,7 @@
       "rationale": "Initial language-neutral contract for unchanged reference core; retained goldens and stateful conformance cover the pinned operations. Human PR review required; no complete alternate-language implementation is certified.",
       "reference_digest": "215306a5853554847c7f7a43e5bd461769121e57b669d96ad24c41a0c07e5525",
       "spec_digest": "88281b101511b8167026348266110ca57ac934ad5c2c908e3ecac3cb34889212",
-      "fixture_digest": "5728552e70c4451aab2854aeae56c7d48c54e53651c5d5f39625c748cad6a839"
+      "fixture_digest": "34c539620c70109a3adad73b15bdf740c59262cfa99fd3ad216586d4099b145b"
     },
     {
       "operation": "profile-check",
@@ -121,7 +121,7 @@
       "rationale": "Initial language-neutral contract for unchanged reference core; retained goldens and stateful conformance cover the pinned operations. Human PR review required; no complete alternate-language implementation is certified.",
       "reference_digest": "913baed782c93146e97943d188cd2c05e100656ed46bc12216449f0f4e0f8c24",
       "spec_digest": "88281b101511b8167026348266110ca57ac934ad5c2c908e3ecac3cb34889212",
-      "fixture_digest": "5728552e70c4451aab2854aeae56c7d48c54e53651c5d5f39625c748cad6a839"
+      "fixture_digest": "34c539620c70109a3adad73b15bdf740c59262cfa99fd3ad216586d4099b145b"
     },
     {
       "operation": "vocabulary-survey",
@@ -129,7 +129,7 @@
       "rationale": "Initial language-neutral contract for unchanged reference core; retained goldens and stateful conformance cover the pinned operations. Human PR review required; no complete alternate-language implementation is certified.",
       "reference_digest": "913baed782c93146e97943d188cd2c05e100656ed46bc12216449f0f4e0f8c24",
       "spec_digest": "88281b101511b8167026348266110ca57ac934ad5c2c908e3ecac3cb34889212",
-      "fixture_digest": "5728552e70c4451aab2854aeae56c7d48c54e53651c5d5f39625c748cad6a839"
+      "fixture_digest": "34c539620c70109a3adad73b15bdf740c59262cfa99fd3ad216586d4099b145b"
     },
     {
       "operation": "source-bundle",
@@ -137,7 +137,7 @@
       "rationale": "Reviewed helper comment only: source capture, validation, exact bytes, metadata and public result are unchanged.",
       "reference_digest": "6a321d9a39c9e067a4f1bc42649e0f9eca8fcbc5a54ce32d7eaafffa43be9e58",
       "spec_digest": "88281b101511b8167026348266110ca57ac934ad5c2c908e3ecac3cb34889212",
-      "fixture_digest": "5728552e70c4451aab2854aeae56c7d48c54e53651c5d5f39625c748cad6a839",
+      "fixture_digest": "34c539620c70109a3adad73b15bdf740c59262cfa99fd3ad216586d4099b145b",
       "reviewer": "Codex",
       "review_reference": "https://github.com/apenczolgolonabijorbiper/golem14-harness/tree/feat/node-only-runtime",
       "previous_reference_digest": "a3fa0730113e06cd18f76c871639cf26e82a5486570458fbc62789a89f2b6258"
@@ -151,7 +151,7 @@
       "previous_reference_digest": "dd3037141ece56cac63937d4d365158ea0caae5b716a50a36f7aec438f16ca87",
       "reference_digest": "d9f9f23eed75970b694b0a00a3d0201b8a8c88a38dfb8b6c501819fe2a1f3ba4",
       "spec_digest": "4845f45985f9db781aa08aef7f042f26e30b53fb26594abfca10c99061eabe4f",
-      "fixture_digest": "5728552e70c4451aab2854aeae56c7d48c54e53651c5d5f39625c748cad6a839"
+      "fixture_digest": "34c539620c70109a3adad73b15bdf740c59262cfa99fd3ad216586d4099b145b"
     },
     {
       "operation": "render-queue",
@@ -159,7 +159,7 @@
       "rationale": "Initial language-neutral contract for unchanged reference core; retained goldens and stateful conformance cover the pinned operations. Human PR review required; no complete alternate-language implementation is certified.",
       "reference_digest": "eef4dbcd313f35d75a113714214bbc4ee9a77833d71fd368bec60a86fbd656cf",
       "spec_digest": "1c5b31eb509ad498998b7c5a09d9ca9a7ec4174fbff8ba26dd648b93c04b8554",
-      "fixture_digest": "5728552e70c4451aab2854aeae56c7d48c54e53651c5d5f39625c748cad6a839"
+      "fixture_digest": "34c539620c70109a3adad73b15bdf740c59262cfa99fd3ad216586d4099b145b"
     },
     {
       "operation": "cycle-artifacts",
@@ -167,7 +167,7 @@
       "rationale": "Initial language-neutral contract for unchanged reference core; retained goldens and stateful conformance cover the pinned operations. Human PR review required; no complete alternate-language implementation is certified.",
       "reference_digest": "eef4dbcd313f35d75a113714214bbc4ee9a77833d71fd368bec60a86fbd656cf",
       "spec_digest": "1c5b31eb509ad498998b7c5a09d9ca9a7ec4174fbff8ba26dd648b93c04b8554",
-      "fixture_digest": "5728552e70c4451aab2854aeae56c7d48c54e53651c5d5f39625c748cad6a839"
+      "fixture_digest": "34c539620c70109a3adad73b15bdf740c59262cfa99fd3ad216586d4099b145b"
     },
     {
       "operation": "merge",
@@ -175,7 +175,7 @@
       "rationale": "Initial language-neutral contract for unchanged reference core; retained goldens and stateful conformance cover the pinned operations. Human PR review required; no complete alternate-language implementation is certified.",
       "reference_digest": "5921d669c531fdd6fb151f2d5b30cbe1c34a477d0f400d8de91ba7025a44653c",
       "spec_digest": "1c5b31eb509ad498998b7c5a09d9ca9a7ec4174fbff8ba26dd648b93c04b8554",
-      "fixture_digest": "5728552e70c4451aab2854aeae56c7d48c54e53651c5d5f39625c748cad6a839"
+      "fixture_digest": "34c539620c70109a3adad73b15bdf740c59262cfa99fd3ad216586d4099b145b"
     },
     {
       "operation": "adapter-status",
@@ -186,7 +186,7 @@
       "previous_reference_digest": "a93b1fe736792cc31f7c86175beeb5732bd9aaba3c12546b360c91fe632b9026",
       "reference_digest": "bcd782f0968d2b6e778c0d0ded97cd021740520f7d04d8c58d35d625b107f14c",
       "spec_digest": "0e837455266b74e4b30dcdaffb63d7434fb88f00faeff479bf30fb140ce48ea5",
-      "fixture_digest": "5728552e70c4451aab2854aeae56c7d48c54e53651c5d5f39625c748cad6a839"
+      "fixture_digest": "34c539620c70109a3adad73b15bdf740c59262cfa99fd3ad216586d4099b145b"
     },
     {
       "operation": "adapter-claim",
@@ -197,7 +197,7 @@
       "previous_reference_digest": "a93b1fe736792cc31f7c86175beeb5732bd9aaba3c12546b360c91fe632b9026",
       "reference_digest": "bcd782f0968d2b6e778c0d0ded97cd021740520f7d04d8c58d35d625b107f14c",
       "spec_digest": "0e837455266b74e4b30dcdaffb63d7434fb88f00faeff479bf30fb140ce48ea5",
-      "fixture_digest": "5728552e70c4451aab2854aeae56c7d48c54e53651c5d5f39625c748cad6a839"
+      "fixture_digest": "34c539620c70109a3adad73b15bdf740c59262cfa99fd3ad216586d4099b145b"
     },
     {
       "operation": "adapter-renew",
@@ -208,7 +208,7 @@
       "previous_reference_digest": "a93b1fe736792cc31f7c86175beeb5732bd9aaba3c12546b360c91fe632b9026",
       "reference_digest": "bcd782f0968d2b6e778c0d0ded97cd021740520f7d04d8c58d35d625b107f14c",
       "spec_digest": "0e837455266b74e4b30dcdaffb63d7434fb88f00faeff479bf30fb140ce48ea5",
-      "fixture_digest": "5728552e70c4451aab2854aeae56c7d48c54e53651c5d5f39625c748cad6a839"
+      "fixture_digest": "34c539620c70109a3adad73b15bdf740c59262cfa99fd3ad216586d4099b145b"
     },
     {
       "operation": "adapter-release-error",
@@ -219,7 +219,7 @@
       "previous_reference_digest": "a93b1fe736792cc31f7c86175beeb5732bd9aaba3c12546b360c91fe632b9026",
       "reference_digest": "bcd782f0968d2b6e778c0d0ded97cd021740520f7d04d8c58d35d625b107f14c",
       "spec_digest": "0e837455266b74e4b30dcdaffb63d7434fb88f00faeff479bf30fb140ce48ea5",
-      "fixture_digest": "5728552e70c4451aab2854aeae56c7d48c54e53651c5d5f39625c748cad6a839"
+      "fixture_digest": "34c539620c70109a3adad73b15bdf740c59262cfa99fd3ad216586d4099b145b"
     },
     {
       "operation": "adapter-validate",
@@ -230,7 +230,7 @@
       "previous_reference_digest": "a93b1fe736792cc31f7c86175beeb5732bd9aaba3c12546b360c91fe632b9026",
       "reference_digest": "bcd782f0968d2b6e778c0d0ded97cd021740520f7d04d8c58d35d625b107f14c",
       "spec_digest": "0e837455266b74e4b30dcdaffb63d7434fb88f00faeff479bf30fb140ce48ea5",
-      "fixture_digest": "5728552e70c4451aab2854aeae56c7d48c54e53651c5d5f39625c748cad6a839"
+      "fixture_digest": "34c539620c70109a3adad73b15bdf740c59262cfa99fd3ad216586d4099b145b"
     },
     {
       "operation": "adapter-commit",
@@ -241,7 +241,7 @@
       "previous_reference_digest": "a93b1fe736792cc31f7c86175beeb5732bd9aaba3c12546b360c91fe632b9026",
       "reference_digest": "bcd782f0968d2b6e778c0d0ded97cd021740520f7d04d8c58d35d625b107f14c",
       "spec_digest": "0e837455266b74e4b30dcdaffb63d7434fb88f00faeff479bf30fb140ce48ea5",
-      "fixture_digest": "5728552e70c4451aab2854aeae56c7d48c54e53651c5d5f39625c748cad6a839"
+      "fixture_digest": "34c539620c70109a3adad73b15bdf740c59262cfa99fd3ad216586d4099b145b"
     },
     {
       "operation": "adapter-profile-status",
@@ -252,7 +252,7 @@
       "previous_reference_digest": "a93b1fe736792cc31f7c86175beeb5732bd9aaba3c12546b360c91fe632b9026",
       "reference_digest": "bcd782f0968d2b6e778c0d0ded97cd021740520f7d04d8c58d35d625b107f14c",
       "spec_digest": "0e837455266b74e4b30dcdaffb63d7434fb88f00faeff479bf30fb140ce48ea5",
-      "fixture_digest": "5728552e70c4451aab2854aeae56c7d48c54e53651c5d5f39625c748cad6a839"
+      "fixture_digest": "34c539620c70109a3adad73b15bdf740c59262cfa99fd3ad216586d4099b145b"
     },
     {
       "operation": "adapter-profile-install",
@@ -263,7 +263,7 @@
       "previous_reference_digest": "a93b1fe736792cc31f7c86175beeb5732bd9aaba3c12546b360c91fe632b9026",
       "reference_digest": "bcd782f0968d2b6e778c0d0ded97cd021740520f7d04d8c58d35d625b107f14c",
       "spec_digest": "0e837455266b74e4b30dcdaffb63d7434fb88f00faeff479bf30fb140ce48ea5",
-      "fixture_digest": "5728552e70c4451aab2854aeae56c7d48c54e53651c5d5f39625c748cad6a839"
+      "fixture_digest": "34c539620c70109a3adad73b15bdf740c59262cfa99fd3ad216586d4099b145b"
     },
     {
       "operation": "adapter-recovery",
@@ -274,7 +274,7 @@
       "previous_reference_digest": "a93b1fe736792cc31f7c86175beeb5732bd9aaba3c12546b360c91fe632b9026",
       "reference_digest": "bcd782f0968d2b6e778c0d0ded97cd021740520f7d04d8c58d35d625b107f14c",
       "spec_digest": "0e837455266b74e4b30dcdaffb63d7434fb88f00faeff479bf30fb140ce48ea5",
-      "fixture_digest": "5728552e70c4451aab2854aeae56c7d48c54e53651c5d5f39625c748cad6a839"
+      "fixture_digest": "34c539620c70109a3adad73b15bdf740c59262cfa99fd3ad216586d4099b145b"
     },
     {
       "operation": "adapter-concurrency",
@@ -285,7 +285,7 @@
       "previous_reference_digest": "a93b1fe736792cc31f7c86175beeb5732bd9aaba3c12546b360c91fe632b9026",
       "reference_digest": "bcd782f0968d2b6e778c0d0ded97cd021740520f7d04d8c58d35d625b107f14c",
       "spec_digest": "0e837455266b74e4b30dcdaffb63d7434fb88f00faeff479bf30fb140ce48ea5",
-      "fixture_digest": "5728552e70c4451aab2854aeae56c7d48c54e53651c5d5f39625c748cad6a839"
+      "fixture_digest": "34c539620c70109a3adad73b15bdf740c59262cfa99fd3ad216586d4099b145b"
     },
     {
       "operation": "provider-open",
@@ -296,7 +296,7 @@
       "previous_reference_digest": "88752e8c2c6e970072948e636631b0a17c1708fb117d8ee23bec7c9bd45d0e0b",
       "reference_digest": "825a59a475ef0d7ef574879bea65e870b61ee7a8e2d7027ccc1ce60a4218962a",
       "spec_digest": "9a0568c98357b6a099d36f3d732f42deb56ef98acd0984126c852894c88c413c",
-      "fixture_digest": "5728552e70c4451aab2854aeae56c7d48c54e53651c5d5f39625c748cad6a839"
+      "fixture_digest": "34c539620c70109a3adad73b15bdf740c59262cfa99fd3ad216586d4099b145b"
     },
     {
       "operation": "provider-read",
@@ -307,7 +307,7 @@
       "previous_reference_digest": "88752e8c2c6e970072948e636631b0a17c1708fb117d8ee23bec7c9bd45d0e0b",
       "reference_digest": "825a59a475ef0d7ef574879bea65e870b61ee7a8e2d7027ccc1ce60a4218962a",
       "spec_digest": "9a0568c98357b6a099d36f3d732f42deb56ef98acd0984126c852894c88c413c",
-      "fixture_digest": "5728552e70c4451aab2854aeae56c7d48c54e53651c5d5f39625c748cad6a839"
+      "fixture_digest": "34c539620c70109a3adad73b15bdf740c59262cfa99fd3ad216586d4099b145b"
     },
     {
       "operation": "provider-scan",
@@ -318,7 +318,7 @@
       "previous_reference_digest": "88752e8c2c6e970072948e636631b0a17c1708fb117d8ee23bec7c9bd45d0e0b",
       "reference_digest": "825a59a475ef0d7ef574879bea65e870b61ee7a8e2d7027ccc1ce60a4218962a",
       "spec_digest": "9a0568c98357b6a099d36f3d732f42deb56ef98acd0984126c852894c88c413c",
-      "fixture_digest": "5728552e70c4451aab2854aeae56c7d48c54e53651c5d5f39625c748cad6a839"
+      "fixture_digest": "34c539620c70109a3adad73b15bdf740c59262cfa99fd3ad216586d4099b145b"
     },
     {
       "operation": "provider-counts",
@@ -329,7 +329,7 @@
       "previous_reference_digest": "88752e8c2c6e970072948e636631b0a17c1708fb117d8ee23bec7c9bd45d0e0b",
       "reference_digest": "825a59a475ef0d7ef574879bea65e870b61ee7a8e2d7027ccc1ce60a4218962a",
       "spec_digest": "9a0568c98357b6a099d36f3d732f42deb56ef98acd0984126c852894c88c413c",
-      "fixture_digest": "5728552e70c4451aab2854aeae56c7d48c54e53651c5d5f39625c748cad6a839"
+      "fixture_digest": "34c539620c70109a3adad73b15bdf740c59262cfa99fd3ad216586d4099b145b"
     },
     {
       "operation": "provider-evidence",
@@ -340,7 +340,7 @@
       "previous_reference_digest": "88752e8c2c6e970072948e636631b0a17c1708fb117d8ee23bec7c9bd45d0e0b",
       "reference_digest": "825a59a475ef0d7ef574879bea65e870b61ee7a8e2d7027ccc1ce60a4218962a",
       "spec_digest": "9a0568c98357b6a099d36f3d732f42deb56ef98acd0984126c852894c88c413c",
-      "fixture_digest": "5728552e70c4451aab2854aeae56c7d48c54e53651c5d5f39625c748cad6a839"
+      "fixture_digest": "34c539620c70109a3adad73b15bdf740c59262cfa99fd3ad216586d4099b145b"
     },
     {
       "operation": "provider-context",
@@ -351,7 +351,7 @@
       "previous_reference_digest": "88752e8c2c6e970072948e636631b0a17c1708fb117d8ee23bec7c9bd45d0e0b",
       "reference_digest": "825a59a475ef0d7ef574879bea65e870b61ee7a8e2d7027ccc1ce60a4218962a",
       "spec_digest": "9a0568c98357b6a099d36f3d732f42deb56ef98acd0984126c852894c88c413c",
-      "fixture_digest": "5728552e70c4451aab2854aeae56c7d48c54e53651c5d5f39625c748cad6a839"
+      "fixture_digest": "34c539620c70109a3adad73b15bdf740c59262cfa99fd3ad216586d4099b145b"
     },
     {
       "operation": "provider-stats",
@@ -362,7 +362,7 @@
       "previous_reference_digest": "88752e8c2c6e970072948e636631b0a17c1708fb117d8ee23bec7c9bd45d0e0b",
       "reference_digest": "825a59a475ef0d7ef574879bea65e870b61ee7a8e2d7027ccc1ce60a4218962a",
       "spec_digest": "9a0568c98357b6a099d36f3d732f42deb56ef98acd0984126c852894c88c413c",
-      "fixture_digest": "5728552e70c4451aab2854aeae56c7d48c54e53651c5d5f39625c748cad6a839"
+      "fixture_digest": "34c539620c70109a3adad73b15bdf740c59262cfa99fd3ad216586d4099b145b"
     },
     {
       "operation": "provider-warnings",
@@ -373,7 +373,7 @@
       "previous_reference_digest": "88752e8c2c6e970072948e636631b0a17c1708fb117d8ee23bec7c9bd45d0e0b",
       "reference_digest": "825a59a475ef0d7ef574879bea65e870b61ee7a8e2d7027ccc1ce60a4218962a",
       "spec_digest": "9a0568c98357b6a099d36f3d732f42deb56ef98acd0984126c852894c88c413c",
-      "fixture_digest": "5728552e70c4451aab2854aeae56c7d48c54e53651c5d5f39625c748cad6a839"
+      "fixture_digest": "34c539620c70109a3adad73b15bdf740c59262cfa99fd3ad216586d4099b145b"
     },
     {
       "operation": "provider-audit",
@@ -384,7 +384,7 @@
       "previous_reference_digest": "88752e8c2c6e970072948e636631b0a17c1708fb117d8ee23bec7c9bd45d0e0b",
       "reference_digest": "825a59a475ef0d7ef574879bea65e870b61ee7a8e2d7027ccc1ce60a4218962a",
       "spec_digest": "9a0568c98357b6a099d36f3d732f42deb56ef98acd0984126c852894c88c413c",
-      "fixture_digest": "5728552e70c4451aab2854aeae56c7d48c54e53651c5d5f39625c748cad6a839"
+      "fixture_digest": "34c539620c70109a3adad73b15bdf740c59262cfa99fd3ad216586d4099b145b"
     },
     {
       "operation": "provider-prepare",
@@ -395,7 +395,7 @@
       "previous_reference_digest": "88752e8c2c6e970072948e636631b0a17c1708fb117d8ee23bec7c9bd45d0e0b",
       "reference_digest": "825a59a475ef0d7ef574879bea65e870b61ee7a8e2d7027ccc1ce60a4218962a",
       "spec_digest": "9a0568c98357b6a099d36f3d732f42deb56ef98acd0984126c852894c88c413c",
-      "fixture_digest": "5728552e70c4451aab2854aeae56c7d48c54e53651c5d5f39625c748cad6a839"
+      "fixture_digest": "34c539620c70109a3adad73b15bdf740c59262cfa99fd3ad216586d4099b145b"
     },
     {
       "operation": "provider-publish",
@@ -406,7 +406,7 @@
       "previous_reference_digest": "88752e8c2c6e970072948e636631b0a17c1708fb117d8ee23bec7c9bd45d0e0b",
       "reference_digest": "825a59a475ef0d7ef574879bea65e870b61ee7a8e2d7027ccc1ce60a4218962a",
       "spec_digest": "9a0568c98357b6a099d36f3d732f42deb56ef98acd0984126c852894c88c413c",
-      "fixture_digest": "5728552e70c4451aab2854aeae56c7d48c54e53651c5d5f39625c748cad6a839"
+      "fixture_digest": "34c539620c70109a3adad73b15bdf740c59262cfa99fd3ad216586d4099b145b"
     },
     {
       "operation": "provider-abort",
@@ -417,7 +417,7 @@
       "previous_reference_digest": "88752e8c2c6e970072948e636631b0a17c1708fb117d8ee23bec7c9bd45d0e0b",
       "reference_digest": "825a59a475ef0d7ef574879bea65e870b61ee7a8e2d7027ccc1ce60a4218962a",
       "spec_digest": "9a0568c98357b6a099d36f3d732f42deb56ef98acd0984126c852894c88c413c",
-      "fixture_digest": "5728552e70c4451aab2854aeae56c7d48c54e53651c5d5f39625c748cad6a839"
+      "fixture_digest": "34c539620c70109a3adad73b15bdf740c59262cfa99fd3ad216586d4099b145b"
     },
     {
       "operation": "provider-recover",
@@ -428,7 +428,7 @@
       "previous_reference_digest": "88752e8c2c6e970072948e636631b0a17c1708fb117d8ee23bec7c9bd45d0e0b",
       "reference_digest": "825a59a475ef0d7ef574879bea65e870b61ee7a8e2d7027ccc1ce60a4218962a",
       "spec_digest": "9a0568c98357b6a099d36f3d732f42deb56ef98acd0984126c852894c88c413c",
-      "fixture_digest": "5728552e70c4451aab2854aeae56c7d48c54e53651c5d5f39625c748cad6a839"
+      "fixture_digest": "34c539620c70109a3adad73b15bdf740c59262cfa99fd3ad216586d4099b145b"
     },
     {
       "operation": "provider-rebase",
@@ -439,7 +439,7 @@
       "previous_reference_digest": "88752e8c2c6e970072948e636631b0a17c1708fb117d8ee23bec7c9bd45d0e0b",
       "reference_digest": "825a59a475ef0d7ef574879bea65e870b61ee7a8e2d7027ccc1ce60a4218962a",
       "spec_digest": "9a0568c98357b6a099d36f3d732f42deb56ef98acd0984126c852894c88c413c",
-      "fixture_digest": "5728552e70c4451aab2854aeae56c7d48c54e53651c5d5f39625c748cad6a839"
+      "fixture_digest": "34c539620c70109a3adad73b15bdf740c59262cfa99fd3ad216586d4099b145b"
     },
     {
       "operation": "provider-export",
@@ -450,7 +450,7 @@
       "previous_reference_digest": "88752e8c2c6e970072948e636631b0a17c1708fb117d8ee23bec7c9bd45d0e0b",
       "reference_digest": "825a59a475ef0d7ef574879bea65e870b61ee7a8e2d7027ccc1ce60a4218962a",
       "spec_digest": "9a0568c98357b6a099d36f3d732f42deb56ef98acd0984126c852894c88c413c",
-      "fixture_digest": "5728552e70c4451aab2854aeae56c7d48c54e53651c5d5f39625c748cad6a839"
+      "fixture_digest": "34c539620c70109a3adad73b15bdf740c59262cfa99fd3ad216586d4099b145b"
     },
     {
       "operation": "provider-import",
@@ -461,7 +461,7 @@
       "previous_reference_digest": "88752e8c2c6e970072948e636631b0a17c1708fb117d8ee23bec7c9bd45d0e0b",
       "reference_digest": "825a59a475ef0d7ef574879bea65e870b61ee7a8e2d7027ccc1ce60a4218962a",
       "spec_digest": "9a0568c98357b6a099d36f3d732f42deb56ef98acd0984126c852894c88c413c",
-      "fixture_digest": "5728552e70c4451aab2854aeae56c7d48c54e53651c5d5f39625c748cad6a839"
+      "fixture_digest": "34c539620c70109a3adad73b15bdf740c59262cfa99fd3ad216586d4099b145b"
     },
     {
       "operation": "canonical",
@@ -469,7 +469,7 @@
       "rationale": "Initial language-neutral contract for unchanged reference core; retained goldens and stateful conformance cover the pinned operations. Human PR review required; no complete alternate-language implementation is certified.",
       "reference_digest": "e553136418e14a9ec1c3c5b2f7fc3cc683de43adf3c1472049d971648eced6a7",
       "spec_digest": "d541472af541c2a83d27dcfd47c74110f79f31b1a882d96d2d22212649c9cccc",
-      "fixture_digest": "5728552e70c4451aab2854aeae56c7d48c54e53651c5d5f39625c748cad6a839"
+      "fixture_digest": "34c539620c70109a3adad73b15bdf740c59262cfa99fd3ad216586d4099b145b"
     },
     {
       "operation": "selector",
@@ -477,7 +477,7 @@
       "rationale": "Initial language-neutral contract for unchanged reference core; retained goldens and stateful conformance cover the pinned operations. Human PR review required; no complete alternate-language implementation is certified.",
       "reference_digest": "e553136418e14a9ec1c3c5b2f7fc3cc683de43adf3c1472049d971648eced6a7",
       "spec_digest": "d541472af541c2a83d27dcfd47c74110f79f31b1a882d96d2d22212649c9cccc",
-      "fixture_digest": "5728552e70c4451aab2854aeae56c7d48c54e53651c5d5f39625c748cad6a839"
+      "fixture_digest": "34c539620c70109a3adad73b15bdf740c59262cfa99fd3ad216586d4099b145b"
     },
     {
       "operation": "page",
@@ -485,7 +485,7 @@
       "rationale": "Initial language-neutral contract for unchanged reference core; retained goldens and stateful conformance cover the pinned operations. Human PR review required; no complete alternate-language implementation is certified.",
       "reference_digest": "e553136418e14a9ec1c3c5b2f7fc3cc683de43adf3c1472049d971648eced6a7",
       "spec_digest": "d541472af541c2a83d27dcfd47c74110f79f31b1a882d96d2d22212649c9cccc",
-      "fixture_digest": "5728552e70c4451aab2854aeae56c7d48c54e53651c5d5f39625c748cad6a839"
+      "fixture_digest": "34c539620c70109a3adad73b15bdf740c59262cfa99fd3ad216586d4099b145b"
     },
     {
       "operation": "change-identity",
@@ -493,7 +493,7 @@
       "rationale": "Initial language-neutral contract for unchanged reference core; retained goldens and stateful conformance cover the pinned operations. Human PR review required; no complete alternate-language implementation is certified.",
       "reference_digest": "e553136418e14a9ec1c3c5b2f7fc3cc683de43adf3c1472049d971648eced6a7",
       "spec_digest": "d541472af541c2a83d27dcfd47c74110f79f31b1a882d96d2d22212649c9cccc",
-      "fixture_digest": "5728552e70c4451aab2854aeae56c7d48c54e53651c5d5f39625c748cad6a839"
+      "fixture_digest": "34c539620c70109a3adad73b15bdf740c59262cfa99fd3ad216586d4099b145b"
     },
     {
       "operation": "cognition-open",
@@ -504,7 +504,7 @@
       "previous_reference_digest": "9ca24e73a2d4abe74363cc09607323a21008023dddb2c26958d1209edf1a8692",
       "reference_digest": "03b31f75e0ea0f1bbfaa83f4aa67cb9c3b6ac3d1eab7e38d1e7ecc06509a655f",
       "spec_digest": "bdf0b6c08cffe82a3778b475a4841a22e6b0af251bba0118431cf424dd5498b3",
-      "fixture_digest": "5728552e70c4451aab2854aeae56c7d48c54e53651c5d5f39625c748cad6a839"
+      "fixture_digest": "34c539620c70109a3adad73b15bdf740c59262cfa99fd3ad216586d4099b145b"
     },
     {
       "operation": "cognition-round",
@@ -515,7 +515,7 @@
       "previous_reference_digest": "9ca24e73a2d4abe74363cc09607323a21008023dddb2c26958d1209edf1a8692",
       "reference_digest": "03b31f75e0ea0f1bbfaa83f4aa67cb9c3b6ac3d1eab7e38d1e7ecc06509a655f",
       "spec_digest": "bdf0b6c08cffe82a3778b475a4841a22e6b0af251bba0118431cf424dd5498b3",
-      "fixture_digest": "5728552e70c4451aab2854aeae56c7d48c54e53651c5d5f39625c748cad6a839"
+      "fixture_digest": "34c539620c70109a3adad73b15bdf740c59262cfa99fd3ad216586d4099b145b"
     },
     {
       "operation": "cognition-context",
@@ -526,7 +526,7 @@
       "previous_reference_digest": "9ca24e73a2d4abe74363cc09607323a21008023dddb2c26958d1209edf1a8692",
       "reference_digest": "03b31f75e0ea0f1bbfaa83f4aa67cb9c3b6ac3d1eab7e38d1e7ecc06509a655f",
       "spec_digest": "bdf0b6c08cffe82a3778b475a4841a22e6b0af251bba0118431cf424dd5498b3",
-      "fixture_digest": "5728552e70c4451aab2854aeae56c7d48c54e53651c5d5f39625c748cad6a839"
+      "fixture_digest": "34c539620c70109a3adad73b15bdf740c59262cfa99fd3ad216586d4099b145b"
     },
     {
       "operation": "cognition-source",
@@ -537,7 +537,7 @@
       "previous_reference_digest": "9ca24e73a2d4abe74363cc09607323a21008023dddb2c26958d1209edf1a8692",
       "reference_digest": "03b31f75e0ea0f1bbfaa83f4aa67cb9c3b6ac3d1eab7e38d1e7ecc06509a655f",
       "spec_digest": "bdf0b6c08cffe82a3778b475a4841a22e6b0af251bba0118431cf424dd5498b3",
-      "fixture_digest": "5728552e70c4451aab2854aeae56c7d48c54e53651c5d5f39625c748cad6a839"
+      "fixture_digest": "34c539620c70109a3adad73b15bdf740c59262cfa99fd3ad216586d4099b145b"
     },
     {
       "operation": "cognition-receipt",
@@ -548,7 +548,7 @@
       "previous_reference_digest": "9ca24e73a2d4abe74363cc09607323a21008023dddb2c26958d1209edf1a8692",
       "reference_digest": "03b31f75e0ea0f1bbfaa83f4aa67cb9c3b6ac3d1eab7e38d1e7ecc06509a655f",
       "spec_digest": "bdf0b6c08cffe82a3778b475a4841a22e6b0af251bba0118431cf424dd5498b3",
-      "fixture_digest": "5728552e70c4451aab2854aeae56c7d48c54e53651c5d5f39625c748cad6a839"
+      "fixture_digest": "34c539620c70109a3adad73b15bdf740c59262cfa99fd3ad216586d4099b145b"
     },
     {
       "operation": "cognition-finish",
@@ -559,7 +559,7 @@
       "previous_reference_digest": "9ca24e73a2d4abe74363cc09607323a21008023dddb2c26958d1209edf1a8692",
       "reference_digest": "03b31f75e0ea0f1bbfaa83f4aa67cb9c3b6ac3d1eab7e38d1e7ecc06509a655f",
       "spec_digest": "bdf0b6c08cffe82a3778b475a4841a22e6b0af251bba0118431cf424dd5498b3",
-      "fixture_digest": "5728552e70c4451aab2854aeae56c7d48c54e53651c5d5f39625c748cad6a839"
+      "fixture_digest": "34c539620c70109a3adad73b15bdf740c59262cfa99fd3ad216586d4099b145b"
     },
     {
       "operation": "validate-task",
@@ -567,7 +567,7 @@
       "rationale": "Initial language-neutral contract for unchanged reference core; retained goldens and stateful conformance cover the pinned operations. Human PR review required; no complete alternate-language implementation is certified.",
       "reference_digest": "692f470a3285b1b10ba8b217d248ee7dad35969d95fe45e355ed0b2dbe342c1a",
       "spec_digest": "15da55771e520b713894eefbf822f458d41b9c583b2d72326f1617aff91260f9",
-      "fixture_digest": "5728552e70c4451aab2854aeae56c7d48c54e53651c5d5f39625c748cad6a839"
+      "fixture_digest": "34c539620c70109a3adad73b15bdf740c59262cfa99fd3ad216586d4099b145b"
     },
     {
       "operation": "validate-context",
@@ -575,7 +575,7 @@
       "rationale": "Initial language-neutral contract for unchanged reference core; retained goldens and stateful conformance cover the pinned operations. Human PR review required; no complete alternate-language implementation is certified.",
       "reference_digest": "692f470a3285b1b10ba8b217d248ee7dad35969d95fe45e355ed0b2dbe342c1a",
       "spec_digest": "15da55771e520b713894eefbf822f458d41b9c583b2d72326f1617aff91260f9",
-      "fixture_digest": "5728552e70c4451aab2854aeae56c7d48c54e53651c5d5f39625c748cad6a839"
+      "fixture_digest": "34c539620c70109a3adad73b15bdf740c59262cfa99fd3ad216586d4099b145b"
     },
     {
       "operation": "validate-result",
@@ -583,7 +583,7 @@
       "rationale": "Initial language-neutral contract for unchanged reference core; retained goldens and stateful conformance cover the pinned operations. Human PR review required; no complete alternate-language implementation is certified.",
       "reference_digest": "692f470a3285b1b10ba8b217d248ee7dad35969d95fe45e355ed0b2dbe342c1a",
       "spec_digest": "15da55771e520b713894eefbf822f458d41b9c583b2d72326f1617aff91260f9",
-      "fixture_digest": "5728552e70c4451aab2854aeae56c7d48c54e53651c5d5f39625c748cad6a839"
+      "fixture_digest": "34c539620c70109a3adad73b15bdf740c59262cfa99fd3ad216586d4099b145b"
     },
     {
       "operation": "validate-learning",
@@ -591,7 +591,7 @@
       "rationale": "Initial language-neutral contract for unchanged reference core; retained goldens and stateful conformance cover the pinned operations. Human PR review required; no complete alternate-language implementation is certified.",
       "reference_digest": "692f470a3285b1b10ba8b217d248ee7dad35969d95fe45e355ed0b2dbe342c1a",
       "spec_digest": "15da55771e520b713894eefbf822f458d41b9c583b2d72326f1617aff91260f9",
-      "fixture_digest": "5728552e70c4451aab2854aeae56c7d48c54e53651c5d5f39625c748cad6a839"
+      "fixture_digest": "34c539620c70109a3adad73b15bdf740c59262cfa99fd3ad216586d4099b145b"
     },
     {
       "operation": "learning-publish",
@@ -602,7 +602,7 @@
       "previous_reference_digest": "daa98cd2fa6410c51b6539001ec98b8cf766a4bb2a35eb014c540d93e3edcddb",
       "reference_digest": "93b932cf6927a1526bff07923f732adea5b6faa6cd9af09813091bdb026de7f8",
       "spec_digest": "0e837455266b74e4b30dcdaffb63d7434fb88f00faeff479bf30fb140ce48ea5",
-      "fixture_digest": "5728552e70c4451aab2854aeae56c7d48c54e53651c5d5f39625c748cad6a839"
+      "fixture_digest": "34c539620c70109a3adad73b15bdf740c59262cfa99fd3ad216586d4099b145b"
     },
     {
       "operation": "processed-export",
@@ -612,7 +612,7 @@
       "review_reference": "https://github.com/apenczolgolonabijorbiper/golem14-harness/issues/18",
       "reference_digest": "825a59a475ef0d7ef574879bea65e870b61ee7a8e2d7027ccc1ce60a4218962a",
       "spec_digest": "9a0568c98357b6a099d36f3d732f42deb56ef98acd0984126c852894c88c413c",
-      "fixture_digest": "5728552e70c4451aab2854aeae56c7d48c54e53651c5d5f39625c748cad6a839"
+      "fixture_digest": "34c539620c70109a3adad73b15bdf740c59262cfa99fd3ad216586d4099b145b"
     },
     {
       "operation": "processed-inspect",
@@ -622,7 +622,7 @@
       "review_reference": "https://github.com/apenczolgolonabijorbiper/golem14-harness/issues/18",
       "reference_digest": "825a59a475ef0d7ef574879bea65e870b61ee7a8e2d7027ccc1ce60a4218962a",
       "spec_digest": "9a0568c98357b6a099d36f3d732f42deb56ef98acd0984126c852894c88c413c",
-      "fixture_digest": "5728552e70c4451aab2854aeae56c7d48c54e53651c5d5f39625c748cad6a839"
+      "fixture_digest": "34c539620c70109a3adad73b15bdf740c59262cfa99fd3ad216586d4099b145b"
     },
     {
       "operation": "processed-import",
@@ -632,7 +632,7 @@
       "review_reference": "https://github.com/apenczolgolonabijorbiper/golem14-harness/issues/18",
       "reference_digest": "825a59a475ef0d7ef574879bea65e870b61ee7a8e2d7027ccc1ce60a4218962a",
       "spec_digest": "9a0568c98357b6a099d36f3d732f42deb56ef98acd0984126c852894c88c413c",
-      "fixture_digest": "5728552e70c4451aab2854aeae56c7d48c54e53651c5d5f39625c748cad6a839"
+      "fixture_digest": "34c539620c70109a3adad73b15bdf740c59262cfa99fd3ad216586d4099b145b"
     },
     {
       "operation": "processed-recover",
@@ -642,7 +642,71 @@
       "review_reference": "https://github.com/apenczolgolonabijorbiper/golem14-harness/issues/18",
       "reference_digest": "825a59a475ef0d7ef574879bea65e870b61ee7a8e2d7027ccc1ce60a4218962a",
       "spec_digest": "9a0568c98357b6a099d36f3d732f42deb56ef98acd0984126c852894c88c413c",
-      "fixture_digest": "5728552e70c4451aab2854aeae56c7d48c54e53651c5d5f39625c748cad6a839"
+      "fixture_digest": "34c539620c70109a3adad73b15bdf740c59262cfa99fd3ad216586d4099b145b"
+    },
+    {
+      "operation": "cep-parse",
+      "decision": "changed",
+      "rationale": "CEP-02 adds opt-in deterministic validation with strict byte parsing, typed delivered-reference checks, host-accepted transitions, intent/report/output bindings and retained inventory integrity. New portable positive/negative goldens and independent volatile test-host scenarios exercise these rules. Production bindings and semantic learning are not claimed.",
+      "reference_digest": "67a31abc9723e90b7821ed8df86a6eb6173953fdb9920183a6cec60773dac9fc",
+      "spec_digest": "289d724a81a0ff24936170f81fd87f40eb77bf14c0d9a34150e34f307ade10f4",
+      "fixture_digest": "656b2fe79a474c70e4bd88006c75f98de042a90be8538803c37d233d9db08714"
+    },
+    {
+      "operation": "cep-shape",
+      "decision": "changed",
+      "rationale": "CEP-02 adds opt-in deterministic validation with strict byte parsing, typed delivered-reference checks, host-accepted transitions, intent/report/output bindings and retained inventory integrity. New portable positive/negative goldens and independent volatile test-host scenarios exercise these rules. Production bindings and semantic learning are not claimed.",
+      "reference_digest": "67a31abc9723e90b7821ed8df86a6eb6173953fdb9920183a6cec60773dac9fc",
+      "spec_digest": "289d724a81a0ff24936170f81fd87f40eb77bf14c0d9a34150e34f307ade10f4",
+      "fixture_digest": "656b2fe79a474c70e4bd88006c75f98de042a90be8538803c37d233d9db08714"
+    },
+    {
+      "operation": "cep-negotiation",
+      "decision": "changed",
+      "rationale": "CEP-02 adds opt-in deterministic validation with strict byte parsing, typed delivered-reference checks, host-accepted transitions, intent/report/output bindings and retained inventory integrity. New portable positive/negative goldens and independent volatile test-host scenarios exercise these rules. Production bindings and semantic learning are not claimed.",
+      "reference_digest": "67a31abc9723e90b7821ed8df86a6eb6173953fdb9920183a6cec60773dac9fc",
+      "spec_digest": "289d724a81a0ff24936170f81fd87f40eb77bf14c0d9a34150e34f307ade10f4",
+      "fixture_digest": "656b2fe79a474c70e4bd88006c75f98de042a90be8538803c37d233d9db08714"
+    },
+    {
+      "operation": "cep-milestone",
+      "decision": "changed",
+      "rationale": "CEP-02 adds opt-in deterministic validation with strict byte parsing, typed delivered-reference checks, host-accepted transitions, intent/report/output bindings and retained inventory integrity. New portable positive/negative goldens and independent volatile test-host scenarios exercise these rules. Production bindings and semantic learning are not claimed.",
+      "reference_digest": "67a31abc9723e90b7821ed8df86a6eb6173953fdb9920183a6cec60773dac9fc",
+      "spec_digest": "289d724a81a0ff24936170f81fd87f40eb77bf14c0d9a34150e34f307ade10f4",
+      "fixture_digest": "656b2fe79a474c70e4bd88006c75f98de042a90be8538803c37d233d9db08714"
+    },
+    {
+      "operation": "cep-candidate",
+      "decision": "changed",
+      "rationale": "CEP-02 adds opt-in deterministic validation with strict byte parsing, typed delivered-reference checks, host-accepted transitions, intent/report/output bindings and retained inventory integrity. New portable positive/negative goldens and independent volatile test-host scenarios exercise these rules. Production bindings and semantic learning are not claimed.",
+      "reference_digest": "67a31abc9723e90b7821ed8df86a6eb6173953fdb9920183a6cec60773dac9fc",
+      "spec_digest": "289d724a81a0ff24936170f81fd87f40eb77bf14c0d9a34150e34f307ade10f4",
+      "fixture_digest": "656b2fe79a474c70e4bd88006c75f98de042a90be8538803c37d233d9db08714"
+    },
+    {
+      "operation": "cep-report",
+      "decision": "changed",
+      "rationale": "CEP-02 adds opt-in deterministic validation with strict byte parsing, typed delivered-reference checks, host-accepted transitions, intent/report/output bindings and retained inventory integrity. New portable positive/negative goldens and independent volatile test-host scenarios exercise these rules. Production bindings and semantic learning are not claimed.",
+      "reference_digest": "67a31abc9723e90b7821ed8df86a6eb6173953fdb9920183a6cec60773dac9fc",
+      "spec_digest": "289d724a81a0ff24936170f81fd87f40eb77bf14c0d9a34150e34f307ade10f4",
+      "fixture_digest": "656b2fe79a474c70e4bd88006c75f98de042a90be8538803c37d233d9db08714"
+    },
+    {
+      "operation": "cep-retention",
+      "decision": "changed",
+      "rationale": "CEP-02 adds opt-in deterministic validation with strict byte parsing, typed delivered-reference checks, host-accepted transitions, intent/report/output bindings and retained inventory integrity. New portable positive/negative goldens and independent volatile test-host scenarios exercise these rules. Production bindings and semantic learning are not claimed.",
+      "reference_digest": "67a31abc9723e90b7821ed8df86a6eb6173953fdb9920183a6cec60773dac9fc",
+      "spec_digest": "289d724a81a0ff24936170f81fd87f40eb77bf14c0d9a34150e34f307ade10f4",
+      "fixture_digest": "656b2fe79a474c70e4bd88006c75f98de042a90be8538803c37d233d9db08714"
+    },
+    {
+      "operation": "cep-submission-digest",
+      "decision": "changed",
+      "rationale": "CEP-02 adds opt-in deterministic validation with strict byte parsing, typed delivered-reference checks, host-accepted transitions, intent/report/output bindings and retained inventory integrity. New portable positive/negative goldens and independent volatile test-host scenarios exercise these rules. Production bindings and semantic learning are not claimed.",
+      "reference_digest": "67a31abc9723e90b7821ed8df86a6eb6173953fdb9920183a6cec60773dac9fc",
+      "spec_digest": "289d724a81a0ff24936170f81fd87f40eb77bf14c0d9a34150e34f307ade10f4",
+      "fixture_digest": "656b2fe79a474c70e4bd88006c75f98de042a90be8538803c37d233d9db08714"
     }
   ],
   "cep01_design_assessment": {
@@ -650,5 +714,13 @@
     "reference": "https://github.com/apenczolgolonabijorbiper/golem14-harness/issues/102",
     "rationale": "Reviewed current Harness/host/cognizer source. New versioned CEP schemas/prescriptions/transition and fixture design remain inactive; base schema bytes, advertised capabilities, local operations and runtime source are unchanged. Existing COGNITION/task guidance adds only an explicit negotiation boundary. No new runtime conformance claim; CEP-02 supplies validators and executable cases. Full base conformance and release builder are required.",
     "inventory": "cognition/cep/contract.json"
+  },
+  "cep02_implementation_assessment": {
+    "issue": 103,
+    "date": "2026-12-02",
+    "status": "deterministic_validators_only_production_bindings_inactive",
+    "specification": "portability/specs/CEP.sudo.md",
+    "coverage": "cognition/cep/VALIDATION.md",
+    "base_v1": "unchanged schema bytes and capability list; retained 18-case corpus"
   }
 }
